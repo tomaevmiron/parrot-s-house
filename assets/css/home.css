@@ -137,13 +137,9 @@ html.intro-pending body { overflow: hidden; }
 .bcard__go .ico { transition: transform .3s; }
 .bcard:hover .bcard__go .ico { transform: translateX(5px); }
 
-/* Breeze — griego, playero: blanco cal, azul Egeo, greca */
+/* Breeze — playero: blanco cal y azul Egeo (sin la greca, a petición de la dueña) */
 .bcard--breeze { background: var(--card); border: 1px solid #d3e2f1; border-radius: 3px; color: #18406b; }
 .bcard--breeze .bcard__media { margin: 12px 12px 0; }
-.bcard--breeze .bcard__body::before {
-  content: ''; height: 16px; margin: 2px 0 6px;
-  background: var(--meander) repeat-x left center / 20px 16px;
-}
 .bcard--breeze .bcard__name { font-family: 'Marcellus', 'Forum', serif; font-weight: 400; text-transform: uppercase; letter-spacing: .14em; color: #1b5fa6; }
 .bcard--breeze .bcard__kind { color: #3b7fc4; }
 .bcard--breeze .bcard__perks li { border: 1px solid #bcd3ea; color: #1b5fa6; }

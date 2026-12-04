@@ -131,7 +131,7 @@
         <p class="bcard__tag">${b.tagline}</p>
         <ul class="bcard__perks">${b.perks.map((p) => `<li>${p}</li>`).join('')}</ul>
         <div class="bcard__foot">
-          <span><b>${apts.length}</b> ${tn('u.flats', apts.length)} · ${t('u.from')} <b>${PH.eur(PH.minPrice(apts))}</b>${t('u.perNight')}</span>
+          <span>${t('u.from')} <b>${PH.eur(PH.minPrice(apts))}</b>${t('u.perNight')}</span>
           <span class="bcard__go">${t('card.see')} ${PH.icon('arrow')}</span>
         </div>
       </div>
