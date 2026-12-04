@@ -57,7 +57,7 @@
   const isDark = () => root.getAttribute('data-theme') === 'dark';
   let themeBtn = null;
   function paintThemeBtn() {
-    if (metaTheme) metaTheme.content = isDark() ? '#0b1826' : lightThemeColor;
+    if (metaTheme) metaTheme.content = isDark() ? '#1a0f12' : lightThemeColor;
     if (!themeBtn) return;
     const label = t(isDark() ? 'theme.toLight' : 'theme.toDark');
     themeBtn.setAttribute('aria-label', label);

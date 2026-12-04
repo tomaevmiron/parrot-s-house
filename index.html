@@ -6,7 +6,7 @@
   <title data-i18n="meta.title">Parrot's House · Apartamentos en Lloret de Mar</title>
   <meta name="description" data-i18n-attr="content:meta.desc" content="Parrot's House: 16 apartamentos turísticos en Lloret de Mar, Costa Brava. Aparthotel Breeze junto a la playa, Pare Claret en el centro con parking y Fenals con piscina.">
   <link rel="icon" type="image/png" href="assets/img/logo-original.png">
-  <meta name="theme-color" content="#0f70b7">
+  <meta name="theme-color" content="#fcefed">
   <script>
     try {
       var h = document.documentElement;
@@ -62,34 +62,22 @@
 
 <!-- ============ INICIO ============ -->
 <section class="hero" id="inicio">
-  <svg class="hero__arcs" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <path d="M760 -40 C 980 120 1060 330 1240 420" stroke="#0f70b7" />
-    <path d="M700 820 C 760 600 900 470 1240 470" style="stroke: var(--black)" />
-    <path d="M640 820 C 640 650 700 520 820 440" stroke="#c7c5c6" />
-  </svg>
-  <div class="wrap hero__grid">
+  <!-- Vídeo de fondo: amanecer en el mar → cala → el pueblo → la mesa (clips libres de Pexels).
+       Ordenador: data-src · móvil (vertical): data-src-m. Se cargan uno a uno, al ir haciendo falta. -->
+  <div class="hero__video" id="hero-video" aria-hidden="true">
+    <video class="is-on" muted playsinline preload="none" data-poster="assets/video/lloret-1-mar.jpg" data-poster-m="assets/video/lloret-1-mar-m.jpg" data-src="assets/video/lloret-1-mar.mp4" data-src-m="assets/video/lloret-1-mar-m.mp4"></video>
+    <video muted playsinline preload="none" data-poster="assets/video/lloret-2-cala.jpg" data-poster-m="assets/video/lloret-2-cala-m.jpg" data-src="assets/video/lloret-2-cala.mp4" data-src-m="assets/video/lloret-2-cala-m.mp4"></video>
+    <video muted playsinline preload="none" data-poster="assets/video/lloret-3-pueblo.jpg" data-poster-m="assets/video/lloret-3-pueblo-m.jpg" data-src="assets/video/lloret-3-pueblo.mp4" data-src-m="assets/video/lloret-3-pueblo-m.mp4"></video>
+    <video muted playsinline preload="none" data-poster="assets/video/lloret-4-mesa.jpg" data-poster-m="assets/video/lloret-4-mesa-m.jpg" data-src="assets/video/lloret-4-mesa.mp4" data-src-m="assets/video/lloret-4-mesa-m.mp4"></video>
+  </div>
+  <div class="hero__veil" aria-hidden="true"></div>
+
+  <div class="wrap hero__inner">
     <div class="hero__text">
-      <span class="plume rise">Holiday apartments · Lloret de Mar</span>
-      <h1 class="hero__title rise" style="--d:.08s" data-i18n-html="hero.title">Tu nido en la <em>Costa&nbsp;Brava</em></h1>
-      <p class="hero__lead rise" style="--d:.16s" data-i18n="hero.lead">16 apartamentos en tres puntos de Lloret de Mar: un aparthotel de estilo griego a pasos de la playa central, un edificio con parking en pleno centro y dos apartamentos con piscina en la tranquila Fenals. A 45 minutos del aeropuerto de Barcelona y 20 del de Girona.</p>
-      <div class="hero__ctas rise" style="--d:.24s">
-        <a class="btn" href="#apartamentos"><span data-i18n="hero.cta1">Elegir apartamento</span> <i data-ico="arrow"></i></a>
-        <a class="btn btn--ghost" href="#alrededores" data-i18n="hero.cta2">Qué hay cerca</a>
-      </div>
-      <dl class="hero__facts rise" style="--d:.32s">
-        <div><dt>16</dt><dd data-i18n="fact.apts">apartamentos</dd></div>
-        <div><dt>3</dt><dd data-i18n="fact.locs">ubicaciones</dd></div>
-        <div><dt>50 m</dt><dd data-i18n="fact.beach">de la playa central</dd></div>
-        <div><dt>24/7</dt><dd data-i18n="fact.care">atención al huésped</dd></div>
-      </dl>
-    </div>
-    <div class="hero__media rise" style="--d:.12s">
-      <figure class="hero__photo hero__photo--main"><img src="assets/img/lloret/06.jpg" data-i18n-attr="alt:alt.heroMain" alt="Vista aérea de la bahía de Lloret de Mar"></figure>
-      <figure class="hero__photo hero__photo--small"><img src="assets/img/apt/19/01.jpg" data-i18n-attr="alt:alt.heroSmall" alt="Salón de un apartamento del aparthotel Breeze"></figure>
-      <div class="hero__badge">
-        <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
-          <text><textPath href="#circ">PARROT'S HOUSE · LLORET DE MAR · </textPath></text></svg>
-        <img src="assets/img/logo-original.png" alt="">
+      <h1 class="hero__kicker rise" data-i18n="hero.kicker">Apartamentos turísticos en Lloret de Mar</h1>
+      <p class="hero__quote rise" style="--d:.1s" data-i18n="hero.quote">Un lugar donde recibir el amanecer con el rumor sereno de las olas y el canto de las gaviotas, nadar de día en las aguas cristalinas de calas esmeralda y, al caer la noche, sumergirse en un torbellino de luces, música y hospitalidad catalana.</p>
+      <div class="hero__ctas rise" style="--d:.22s">
+        <a class="btn btn--red" href="#apartamentos"><span data-i18n="hero.cta1">Elegir apartamento</span> <i data-ico="arrow"></i></a>
       </div>
     </div>
   </div>
@@ -107,7 +95,7 @@
     <label class="quick__f"><span data-i18n="q.out">Salida</span><input type="date" name="out" id="q-out" required></label>
     <label class="quick__f quick__f--s"><span data-i18n="q.guests">Huéspedes</span>
       <select name="g" id="q-g"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
-    <button class="btn btn--dark" type="submit" data-i18n="q.go">Ver disponibilidad</button>
+    <button class="btn btn--red" type="submit" data-i18n="q.go">Ver disponibilidad</button>
   </form>
 </section>
 

@@ -5,24 +5,28 @@
 :root {
   --blue: #0f70b7;
   --blue-deep: #0a4f84;
-  --blue-ink: #0c2e4a;
+  --blue-ink: #4a1a26;          /* títulos oscuros: vino profundo (antes azul marino) */
   --blue-soft: #e6f0f9;
-  --blue-mist: #f2f7fc;
+  --blue-mist: #f8e4e0;         /* paneles tintados: ahora rosa niebla */
   --red: #e7302a;
   --red-deep: #c0241f;
   --red-soft: #fdecea;
+  --red-btn: #d42a24;           /* rojo del logo un punto más oscuro: botones principales, el texto blanco se lee bien */
+  --red-btn-hover: #b8211c;
+  --rose: #f2b3ab;              /* rosa: el rojo del logo muy suavizado */
+  --rose-soft: #fbe2de;
   --black: #16191d;             /* negro del ojo del loro: sustituye al rojo donde coinciden rojo, azul y blanco */
-  --black-soft: #ebebec;
+  --black-soft: #efe5e4;
   --grey: #c7c5c6;
-  --grey-soft: #eeeded;
-  --ink: #15212d;
-  --ink-2: #44515e;
-  --ink-3: #6f7b87;
-  --paper: #fbfcfd;
-  --card: #ffffff;
-  --line: #dfe5eb;
-  --shadow: 0 1px 2px rgba(12, 46, 74, .06), 0 10px 30px -12px rgba(12, 46, 74, .18);
-  --shadow-lg: 0 2px 4px rgba(12, 46, 74, .05), 0 30px 60px -24px rgba(12, 46, 74, .3);
+  --grey-soft: #f2e7e5;
+  --ink: #2a1b20;               /* tinta cálida (antes azul marino) */
+  --ink-2: #5a464b;
+  --ink-3: #8a7478;
+  --paper: #fcefed;             /* fondo rosado y acogedor (antes blanco) */
+  --card: #fffbfa;
+  --line: #eed7d3;
+  --shadow: 0 1px 2px rgba(74, 24, 34, .06), 0 10px 30px -12px rgba(74, 24, 34, .18);
+  --shadow-lg: 0 2px 4px rgba(74, 24, 34, .05), 0 30px 60px -24px rgba(74, 24, 34, .28);
   --r-leaf: 4px 20px;           /* forma "hoja/pluma" de botones y chips */
   --r-card: 6px 26px 6px 26px;
   --font-display: 'Bricolage Grotesque', 'Onest', 'Segoe UI', system-ui, sans-serif;
@@ -31,46 +35,48 @@
   --header-h: 74px;
   --meander: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='16' viewBox='0 0 20 16'%3E%3Cpath d='M0 15H20M2 15V1H16V11H6V5H12' fill='none' stroke='%231b5fa6' stroke-width='1.6'/%3E%3C/svg%3E");
   /* superficies y detalles que cambian con el tema */
-  --surface: #ffffff;
-  --header-bg: rgba(255, 255, 255, .86);
-  --footer-bg: #0c2e4a;
+  --surface: #fff6f4;
+  --header-bg: rgba(252, 239, 237, .88);
+  --footer-bg: #3b1820;         /* vino (antes azul marino) */
   --on-black: #ffffff;
-  --intro-a: #ffffff; --intro-b: #f2f7fc; --intro-c: #e2edf8;
-  --busy-a: #f3f4f5; --busy-b: #e9ebed; --busy-ink: #a9b1b9; --day-off: #b7bfc7;
+  --intro-a: #fffaf9; --intro-b: #fcefed; --intro-c: #f6dcd7;
+  --busy-a: #f6eae8; --busy-b: #eedfdc; --busy-ink: #b7a29f; --day-off: #c8b3b0;
   color-scheme: light;
 }
 
 /* =========================================================
-   MODO OSCURO — fondo azul marino, mismos acentos de marca
+   MODO OSCURO — fondo vino muy oscuro (antes azul marino), mismos acentos de marca
    Se activa con el botón luna/sol (data-theme="dark" en <html>)
    ========================================================= */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --blue: #2f85cf;
   --blue-deep: #9cc8f0;
-  --blue-ink: #e3eefa;          /* en oscuro hace de texto claro */
+  --blue-ink: #f7e6e8;          /* en oscuro hace de texto claro */
   --blue-soft: #15304c;
-  --blue-mist: #0f2135;
+  --blue-mist: #2b161c;         /* paneles tintados: vino oscuro */
   --red: #ff5a4f;
   --red-deep: #ff8a7f;
   --red-soft: #3a1d23;
-  --black: #eef1f4;             /* el "negro" se invierte para seguir contrastando */
-  --black-soft: #22303f;
-  --on-black: #0b1826;
-  --grey-soft: #1b2b3d;
-  --ink: #e8eef5;
-  --ink-2: #b7c4d2;
-  --ink-3: #8c9cb0;
-  --paper: #0b1826;
-  --card: #12233a;
-  --surface: #0e1e30;
-  --line: #243a52;
+  --rose: #8c3b45;
+  --rose-soft: #3a1d24;
+  --black: #f3ecec;             /* el "negro" se invierte para seguir contrastando */
+  --black-soft: #3a252a;
+  --on-black: #1a0f12;
+  --grey-soft: #33222a;
+  --ink: #f7eaeb;
+  --ink-2: #d6c1c4;
+  --ink-3: #a99194;
+  --paper: #1a0f12;
+  --card: #2a181d;
+  --surface: #211317;
+  --line: #45282f;
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px -12px rgba(0, 0, 0, .6);
   --shadow-lg: 0 2px 4px rgba(0, 0, 0, .25), 0 30px 60px -24px rgba(0, 0, 0, .75);
-  --header-bg: rgba(11, 24, 38, .86);
-  --footer-bg: #06111c;
-  --intro-a: #15293f; --intro-b: #0d1c2d; --intro-c: #07121e;
-  --busy-a: #15253a; --busy-b: #1b2d44; --busy-ink: #56687d; --day-off: #46586c;
+  --header-bg: rgba(26, 15, 18, .86);
+  --footer-bg: #110a0c;
+  --intro-a: #2e1820; --intro-b: #201115; --intro-c: #12090c;
+  --busy-a: #2b1a1f; --busy-b: #352127; --busy-ink: #6f5559; --day-off: #5b4549;
   --meander: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='16' viewBox='0 0 20 16'%3E%3Cpath d='M0 15H20M2 15V1H16V11H6V5H12' fill='none' stroke='%236aa7e8' stroke-width='1.6'/%3E%3C/svg%3E");
 }
 /* transición suave al cambiar de tema (solo durante el cambio, sin coste después) */
@@ -127,6 +133,8 @@ p { margin: 0; }
 .btn .ico { transition: transform .2s; }
 .btn:hover .ico { transform: translateX(3px); }
 .btn--dark { --b: var(--black); --f: var(--on-black); }
+.btn--red { --b: var(--red-btn); --f: #fff; }
+.btn--red:hover { --b: var(--red-btn-hover); }
 .btn--ghost { background: transparent; color: var(--b); }
 .btn--ghost:hover { background: var(--b); color: var(--f); }
 .btn--light { --b: #fff; --f: var(--blue-ink); }
@@ -232,20 +240,20 @@ a.tm:hover, a.tm:focus-visible { color: var(--red); transform: scale(1.25); }
 }
 
 /* ---------- Footer ---------- */
-.footer { background: var(--footer-bg); color: #d6e3ef; padding: 70px 0 30px; margin-top: 0; position: relative; overflow: hidden; }
+.footer { background: var(--footer-bg); color: #f3dfe1; padding: 70px 0 30px; margin-top: 0; position: relative; overflow: hidden; }
 .footer::before {
   content: ''; position: absolute; right: -120px; top: -120px; width: 420px; height: 420px; border-radius: 50%;
   background: url('../img/logo-original.png') center / contain no-repeat; opacity: .06;
 }
 .footer .grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; }
 .footer h4 { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: #fff; margin-bottom: 14px; font-family: var(--font-body); }
-.footer a { text-decoration: none; color: #d6e3ef; }
+.footer a { text-decoration: none; color: #f3dfe1; }
 .footer a:hover { color: #fff; }
 .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .footer .brand b { color: #fff; }
-.footer .brand small { color: #9fb6cb; }
-.footer p.about { margin-top: 16px; max-width: 34ch; color: #a9bfd3; font-size: .95rem; }
-.footer .legal { margin-top: 50px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .12); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: .85rem; color: #8ea7bd; }
+.footer .brand small { color: #d9b3b8; }
+.footer p.about { margin-top: 16px; max-width: 34ch; color: #dcbfc3; font-size: .95rem; }
+.footer .legal { margin-top: 50px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .14); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: .85rem; color: #c9a7ac; }
 .footer .contact-line { display: flex; align-items: center; gap: 10px; }
 @media (max-width: 860px) { .footer .grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .footer .grid { grid-template-columns: 1fr; } }

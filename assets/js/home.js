@@ -51,15 +51,64 @@
   }
 
   /* =====================================================
-     2 · SERVICIOS
+     1b · PORTADA — vídeos de Lloret en cadena (amanecer → cala → pueblo → mesa)
+     Se carga solo el vídeo que toca y el siguiente; en el móvil, versiones verticales.
+     Sin movimiento (prefers-reduced-motion) o con ahorro de datos: solo la imagen fija.
+     ===================================================== */
+  (function heroVideos() {
+    const box = $('#hero-video');
+    if (!box) return;
+    const vids = $$('video', box);
+    const mobile = window.matchMedia('(max-width: 720px)').matches;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      (navigator.connection && navigator.connection.saveData);
+    const pick = (v, d, m) => (mobile && v.dataset[m]) || v.dataset[d];
+    vids.forEach((v) => { v.poster = pick(v, 'poster', 'posterM'); v.loop = true; v.muted = true; });
+    if (still) return;
+
+    const SCENE = 7600;            // ms por escena (los clips duran 8 s)
+    let cur = 0, timer = 0, visible = true;
+    const load = (v) => { if (!v.getAttribute('src')) { v.src = pick(v, 'src', 'srcM'); v.load(); } };
+    const ready = (v) => new Promise((ok) => {
+      if (v.readyState >= 3) return ok();
+      v.addEventListener('canplay', ok, { once: true });
+      setTimeout(ok, 6000);        // si tarda mucho, se pasa igualmente
+    });
+    function show(i) {
+      const v = vids[i];
+      load(v);
+      ready(v).then(() => {
+        if (!visible) return;
+        try { v.currentTime = 0; } catch (e) {}
+        v.play().catch(() => {});
+        vids.forEach((x, j) => x.classList.toggle('is-on', j === i));
+        vids.forEach((x, j) => { if (j !== i) setTimeout(() => { if (!x.classList.contains('is-on')) x.pause(); }, 1500); });
+        cur = i;
+        const next = (i + 1) % vids.length;
+        setTimeout(() => load(vids[next]), 2500);   // el siguiente, ya en camino
+        clearTimeout(timer);
+        timer = setTimeout(() => show(next), SCENE);
+      });
+    }
+    // Solo se reproduce mientras la portada está a la vista y la pestaña activa
+    const resume = () => { if (visible && !document.hidden) show(cur); };
+    const stop = () => { clearTimeout(timer); vids.forEach((v) => v.pause()); };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? resume() : stop(); }, { threshold: 0.05 }).observe(box);
+    } else show(0);
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : resume()));
+  })();
+
+  /* =====================================================
+     2 · SERVICIOS (con las cifras clave como iconos: 16 apartamentos, 3 ubicaciones…)
      ===================================================== */
   const PERKS = [
-    ['beach', 'perk.beach'], ['parking', 'perk.parking'], ['wifi', 'perk.wifi'],
-    ['family', 'perk.family'], ['plane', 'perk.transfer'], ['clock', 'perk.247'],
+    ['home', 'fact.apts', '16'], ['pin', 'fact.locs', '3'], ['beach', 'fact.beach', PH.fmtDist(50)], ['clock', 'fact.care', '24/7'],
+    ['parking', 'perk.parking'], ['wifi', 'perk.wifi'], ['family', 'perk.family'], ['plane', 'perk.transfer'],
     ['crib', 'perk.crib'], ['towel', 'perk.linen'], ['nosmoke', 'perk.nosmoke'],
   ];
-  $('#perks').innerHTML = PERKS.map(([i, k], n) =>
-    `<li class="rise" style="--d:${n * 0.04}s">${PH.icon(i)}<span>${t(k)}</span></li>`).join('');
+  $('#perks').innerHTML = PERKS.map(([i, k, num], n) =>
+    `<li class="rise${num ? ' is-fact' : ''}" style="--d:${n * 0.04}s">${PH.icon(i)}<span>${num ? `<b>${num}</b> ` : ''}${t(k)}</span></li>`).join('');
 
   /* =====================================================
      3 · EDIFICIOS (cada tarjeta con su mini diseño)
