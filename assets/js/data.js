@@ -21,7 +21,7 @@ PH.BUILDINGS = {
     tagline: 'El descanso perfecto: alojamiento cómodo y el mar a la puerta del hotel.',
     address: 'Carrer Emili Martínez, 8 · Lloret de Mar',
     lat: 41.69932, lng: 2.84826, mapGroup: 'centro-playa',
-    perks: ['A 50 m de la playa del centro de Lloret', 'Parking gratis'],
+    perks: ['A 2 minutos de la playa del centro de Lloret', 'Parking gratis'],
     cover: 'assets/img/apt/19/01.jpg',
   },
   pareclaret: {
