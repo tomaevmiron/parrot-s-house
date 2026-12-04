@@ -118,7 +118,7 @@
     breeze: '<svg class="bc-sun" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="22"/><g>' +
       Array.from({ length: 12 }, (_, i) => `<line x1="50" y1="12" x2="50" y2="22" transform="rotate(${i * 30} 50 50)"/>`).join('') + '</g></svg>',
     pareclaret: '<span class="bc-blob" aria-hidden="true"></span>',
-    fenals: '<svg class="bc-wave" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 Q 25 5 50 20 T 100 20 T 150 20 T 200 20 T 250 20 T 300 20 T 350 20 T 400 20 V40 H0Z"/></svg>',
+    fenals: '',   // la ola cortaba la foto a lo ancho; con la foto enmarcada como en Pare Claret ya no hace falta
   };
   $('#bgrid').innerHTML = order.map((id, k) => {
     const b = PH.BUILDINGS[id], apts = PH.aptsOf(id);
