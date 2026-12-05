@@ -21,10 +21,10 @@ const ALLOWED_ORIGINS = ['https://tomaevmiron.github.io', 'http://localhost:8765
 // ⚠️ Mantener igual que assets/js/data.js (PH.APTS, PH.season, PH.CLEANING, PH.TOURIST_TAX).
 // Precios de prueba: cuando el cobro pase por Beds24, los precios saldrán de allí.
 const APTS = {
-  18: { name: 'Apartamento N1', b: 'Breeze', cap: 2, base: 50 },
-  17: { name: 'Apartamento N2', b: 'Breeze', cap: 2, base: 50 },
-  16: { name: 'Apartamento N4', b: 'Breeze', cap: 2, base: 50 },
-  19: { name: 'Apartamento 2 hab.', b: 'Breeze', cap: 4, base: 70 },
+  18: { name: 'Apartamento N1', b: 'Breeze', cap: 4, base: 50 },
+  17: { name: 'Apartamento N2', b: 'Breeze', cap: 4, base: 50 },
+  16: { name: 'Apartamento N4', b: 'Breeze', cap: 4, base: 50 },
+  19: { name: 'Apartamento N3', b: 'Breeze', cap: 6, base: 70 },
   3: { name: 'White Orchid', b: 'Pare Claret', cap: 4, base: 50 },
   4: { name: 'Beige Rose', b: 'Pare Claret', cap: 2, base: 45 },
   7: { name: 'Sunflower', b: 'Pare Claret', cap: 3, base: 45 },

@@ -278,8 +278,9 @@
     $$('#bk-bfilter button').forEach((x) => x.setAttribute('aria-pressed', x === b));
     renderApts();
   });
+  const MAX_G = Math.max(...PH.APTS.map((a) => a.cap)); // el piso más grande (Breeze N3) admite 6
   $$('.stepper button').forEach((b) => b.addEventListener('click', () => {
-    st.guests = Math.min(4, Math.max(1, st.guests + Number(b.dataset.g)));
+    st.guests = Math.min(MAX_G, Math.max(1, st.guests + Number(b.dataset.g)));
     $('#bk-guests').textContent = st.guests;
     if (st.apt && st.apt.cap < st.guests) st.apt = null;
     renderApts(); renderSum();

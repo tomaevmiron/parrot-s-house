@@ -53,15 +53,15 @@ PH.LOCATIONS = [
 
 /* Pisos. base = precio/noche en temporada baja (simulación). */
 PH.APTS = [
-  // Breeze (4 pisos)
-  { id: 18, b: 'breeze', name: 'Apartamento N1', code: 'N1', m2: 39, beds: 1, cap: 2, base: 50,
+  // Breeze (4 pisos, N1–N4). Según la dueña: todos hasta 4 huéspedes; el de 2 habitaciones (N3), hasta 6
+  { id: 18, b: 'breeze', name: 'Apartamento N1', code: 'N1', m2: 39, beds: 1, cap: 4, base: 50,
     note: 'Rayas arena y azul marino, sofá de terciopelo y cocina abierta con frente de azulejo azul.', photos: 9 },
-  { id: 17, b: 'breeze', name: 'Apartamento N2', code: 'N2', m2: 43, beds: 1, cap: 2, base: 50,
+  { id: 17, b: 'breeze', name: 'Apartamento N2', code: 'N2', m2: 43, beds: 1, cap: 4, base: 50,
     note: 'Papel pintado de azulejo azul, cocina negra mate y salón luminoso con balcón a la calle.', photos: 10 },
-  { id: 16, b: 'breeze', name: 'Apartamento N4', code: 'N4', m2: 43, beds: 1, cap: 2, base: 50,
-    note: 'Mesa redonda, sofá azul y baño de azulejo metro con detalles marineros.', photos: 9 },
-  { id: 19, b: 'breeze', name: 'Apartamento 2 hab.', code: '2H', m2: 59, beds: 2, cap: 4, base: 70,
+  { id: 19, b: 'breeze', name: 'Apartamento N3', code: 'N3', m2: 59, beds: 2, cap: 6, base: 70,
     note: 'Dos dormitorios con cabeceros de ratán, salón con sofá azul y suelo hidráulico geométrico.', photos: 10 },
+  { id: 16, b: 'breeze', name: 'Apartamento N4', code: 'N4', m2: 43, beds: 1, cap: 4, base: 50,
+    note: 'Mesa redonda, sofá azul y baño de azulejo metro con detalles marineros.', photos: 9 },
   // Pare Claret
   { id: 3, b: 'pareclaret', name: 'White Orchid', m2: 75, beds: 2, cap: 4, base: 50, swatch: '#f4efe6',
     note: 'El más amplio: dos dormitorios, salón con sofá cama y terraza con toldo.', photos: 10 },

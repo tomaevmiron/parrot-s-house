@@ -20,8 +20,18 @@
     fenals: [PH.photo(PH.aptById(15), 4), PH.photo(PH.aptById(11), 1, true), PH.photo(PH.aptById(15), 6, true)],
   };
 
+  // Breeze (petición de la dueña, dic. 2026): ficha del piso más sencilla, sin descripción ni tabla de precios
+  const simple = bid === 'breeze';
+
   /* ---------- HERO ---------- */
   const min = PH.minPrice(apts);
+  const loc = PH.LOCATIONS.find((l) => l.buildings.includes(bid));
+  const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(loc ? loc.address : B.address.replace(' · ', ', '));
+  // olas en lugar del sol (Breeze); cada línea se desplaza una longitud de onda (40) y vuelve a empezar sin saltos
+  const wave = (y) => `M-40 ${y} q10 -8 20 0${' t20 0'.repeat(11)}`;
+  const DECO = {
+    breeze: `<svg viewBox="0 0 160 60">${[10, 30, 50].map((y, i) => `<path class="wv wv--${i + 1}" d="${wave(y)}"/>`).join('')}</svg>`,
+  };
   $('#bh').innerHTML = `
     <div class="wrap bh__grid">
       <div class="bh__text">
@@ -29,7 +39,7 @@
         <span class="bh__kind">${B.kind} · Parrot's House</span>
         <h1 class="bh__name">${B.name}</h1>
         <p class="bh__about">${t('about.' + bid)}</p>
-        <p class="bh__addr">${PH.icon('pin')} ${B.address}</p>
+        <a class="bh__addr" href="${mapUrl}" target="_blank" rel="noopener" title="${t('bh.map')}" aria-label="${B.address} · ${t('bh.map')}">${PH.icon('pin')} <span>${B.address}</span></a>
         <div class="bh__row">
           <a class="btn bh__btn" href="#pisos">${t('bh.choose')} ${PH.icon('arrow')}</a>
           <span class="bh__from"><b>${apts.length}</b> ${tn('u.flats', apts.length)} · ${t('u.from')} <b>${PH.eur(min)}</b>${t('u.perNight')}</span>
@@ -37,60 +47,15 @@
       </div>
       <div class="bh__media">
         ${HERO_IMGS[bid].map((src, i) => `<figure class="bh__ph bh__ph--${i + 1}"><img src="${src}" alt="${B.name} · ${B.kind}" ${i ? 'loading="lazy"' : ''}></figure>`).join('')}
-        <span class="bh__deco" aria-hidden="true"></span>
+        <span class="bh__deco" aria-hidden="true">${DECO[bid] || ''}</span>
       </div>
     </div>`;
 
   /* ---------- SELECTOR (distinto en cada edificio) ---------- */
-  $('#sel-title').textContent = t(`sel.${bid}.t`);
-  $('#sel-sub').textContent = t(`sel.${bid}.s`);
-
-  function facadeSVG() {
-    // edificio de 4 plantas, 2 ventanas por planta. Los pisos se iluminan.
-    const isB = bid === 'breeze';
-    const W = 360, top = 70, fh = 72;
-    // [planta desde arriba, columna] para cada piso (en el orden de PH.APTS)
-    const slots = [[3, 0], [2, 1], [0, 0], [1, 1]]; // N1, N2, N4, 2H
-    let s = `<svg viewBox="0 0 ${W} 430" class="facade" role="group" aria-label="${t('aria.facade', { b: B.name })}">`;
-    if (isB) {
-      s += `<circle cx="96" cy="70" r="40" class="f-dome"/><rect x="50" y="68" width="92" height="10" class="f-wall"/>
-            <line x1="96" y1="20" x2="96" y2="30" class="f-cross"/><line x1="91" y1="25" x2="101" y2="25" class="f-cross"/>`;
-    } else {
-      s += `<rect x="40" y="56" width="280" height="10" class="f-rail"/>` +
-        Array.from({ length: 15 }, (_, i) => `<line x1="${48 + i * 19}" y1="42" x2="${48 + i * 19}" y2="58" class="f-rail-l"/>`).join('') +
-        `<line x1="40" y1="42" x2="320" y2="42" class="f-rail-l"/>`;
-    }
-    s += `<rect x="40" y="${top}" width="280" height="${fh * 4 + 60}" class="f-wall"/>`;
-    for (let f = 0; f < 4; f++) {
-      for (let c = 0; c < 2; c++) {
-        const x = c ? 210 : 70, y = top + 16 + f * fh;
-        const idx = slots.findIndex(([ff, cc]) => ff === f && cc === c);
-        const a = idx >= 0 ? apts[idx] : null;
-        if (a) {
-          s += `<g class="win is-apt" data-id="${a.id}" tabindex="0" role="button" aria-label="${a.name}">
-            <rect x="${x - 14}" y="${y - 2}" width="108" height="${fh - 18}" class="win__glow"/>
-            <rect x="${x - 10}" y="${y + 2}" width="16" height="${fh - 26}" class="shut"/>
-            <rect x="${x + 64}" y="${y + 2}" width="16" height="${fh - 26}" class="shut"/>
-            <rect x="${x + 8}" y="${y + 2}" width="54" height="${fh - 26}" class="pane"/>
-            <line x1="${x + 35}" y1="${y + 2}" x2="${x + 35}" y2="${y + fh - 24}" class="mull"/>
-            <text x="${x + 35}" y="${y + fh / 2}" class="win__code">${a.code}</text>
-          </g>`;
-        } else {
-          s += `<g class="win">
-            <rect x="${x - 10}" y="${y + 2}" width="16" height="${fh - 26}" class="shut"/>
-            <rect x="${x + 64}" y="${y + 2}" width="16" height="${fh - 26}" class="shut"/>
-            <rect x="${x + 8}" y="${y + 2}" width="54" height="${fh - 26}" class="pane pane--off"/>
-            <line x1="${x + 35}" y1="${y + 2}" x2="${x + 35}" y2="${y + fh - 24}" class="mull"/></g>`;
-        }
-      }
-    }
-    const gy = top + fh * 4 + 6;
-    s += `<rect x="150" y="${gy}" width="60" height="54" class="door"/><circle cx="200" cy="${gy + 30}" r="2.5" class="knob"/>
-          <text x="180" y="${gy - 8}" class="f-sign">${B.name.toUpperCase()}</text>
-          <rect x="0" y="${gy + 54}" width="${W}" height="6" class="f-ground"/>`;
-    if (isB) s += `<rect x="66" y="${gy + 18}" width="34" height="30" class="pot"/><path d="M70 ${gy + 18} q13 -30 26 0" class="leaf"/>`;
-    s += '</svg>';
-    return s;
+  // Breeze ya no lleva título ni dibujo de la fachada: solo las tarjetas de los pisos
+  if ($('#sel-title')) {
+    $('#sel-title').textContent = t(`sel.${bid}.t`);
+    $('#sel-sub').textContent = t(`sel.${bid}.s`);
   }
 
   function listHTML() {
@@ -124,7 +89,7 @@
   }
 
   const sel = $('#sel');
-  if (bid === 'breeze') sel.innerHTML = `<div class="sel-facade">${facadeSVG()}${listHTML()}</div>`;
+  if (bid === 'breeze') sel.innerHTML = listHTML();
   else if (bid === 'pareclaret') sel.innerHTML = gardenHTML();
   else sel.innerHTML = lanesHTML();
 
@@ -150,20 +115,19 @@
       <div class="pd__info">
         <span class="pd__code">${B.name} · ${String(i + 1).padStart(2, '0')}/${String(apts.length).padStart(2, '0')}</span>
         <h2 class="pd__name">${a.name}</h2>
-        <p class="pd__note">${a.note}</p>
+        ${simple ? '' : `<p class="pd__note">${a.note}</p>`}
         <dl class="pd__specs">
           <div>${PH.icon('size')}<dt>${t('spec.size')}</dt><dd>${a.m2} m²</dd></div>
           <div>${PH.icon('bed')}<dt>${t('spec.beds')}</dt><dd>${a.beds}</dd></div>
           <div>${PH.icon('users')}<dt>${t('q.guests')}</dt><dd>${a.cap}</dd></div>
         </dl>
         <ul class="pd__amen">${amen.map(([ic, label]) => `<li>${PH.icon(ic)}${label}</li>`).join('')}</ul>
-        <div class="pd__price">
+        ${simple ? '' : `<div class="pd__price">
           ${priceRange(a).map(([k, v]) => `<span><small>${k}</small><b>${PH.eur(v)}</b></span>`).join('')}
           <em>${t('price.note')}</em>
-        </div>
+        </div>`}
         <div class="pd__ctas">
           <a class="btn pd__book" href="index.html?apt=${a.id}#reserva" data-wing>${t('pd.book', { name: a.name })} ${PH.icon('arrow')}</a>
-          <a class="btn btn--ghost pd__ask" href="https://api.whatsapp.com/send?phone=${PH.CONTACT.phoneRaw}&text=${encodeURIComponent(t('pd.wa', { a: a.name, b: B.name }))}" target="_blank" rel="noopener">${PH.icon('whatsapp')} ${t('pd.ask')}</a>
         </div>
         ${apts.length > 2 ? `<div class="pd__nav">
           <button type="button" data-id="${prev.id}">${PH.icon('back')} ${prev.name}</button>
