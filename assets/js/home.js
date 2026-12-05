@@ -103,7 +103,7 @@
      2 · SERVICIOS (con las cifras clave como iconos: 16 apartamentos, 3 ubicaciones…)
      ===================================================== */
   const PERKS = [
-    ['home', 'fact.apts', '16'], ['pin', 'fact.locs', '3'], ['beach', 'fact.beach', PH.fmtDist(50)], ['clock', 'fact.care', '24/7'],
+    ['home', 'fact.apts', '16'], ['pin', 'fact.locs', '3'], ['beach', 'fact.beach', '2'], ['clock', 'fact.care', '24/7'],
     ['parking', 'perk.parking'], ['wifi', 'perk.wifi'], ['family', 'perk.family'], ['plane', 'perk.transfer'],
     ['crib', 'perk.crib'], ['towel', 'perk.linen'], ['nosmoke', 'perk.nosmoke'],
   ];
