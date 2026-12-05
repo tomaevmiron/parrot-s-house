@@ -33,7 +33,6 @@
   --font-body: 'Figtree', 'Onest', 'Segoe UI', system-ui, sans-serif;
   --wrap: 1220px;
   --header-h: 74px;
-  --meander: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='16' viewBox='0 0 20 16'%3E%3Cpath d='M0 15H20M2 15V1H16V11H6V5H12' fill='none' stroke='%231b5fa6' stroke-width='1.6'/%3E%3C/svg%3E");
   /* superficies y detalles que cambian con el tema */
   --surface: #fff6f4;
   --header-bg: rgba(252, 239, 237, .88);
@@ -77,7 +76,6 @@
   --footer-bg: #110a0c;
   --intro-a: #2e1820; --intro-b: #201115; --intro-c: #12090c;
   --busy-a: #2b1a1f; --busy-b: #352127; --busy-ink: #6f5559; --day-off: #5b4549;
-  --meander: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='16' viewBox='0 0 20 16'%3E%3Cpath d='M0 15H20M2 15V1H16V11H6V5H12' fill='none' stroke='%236aa7e8' stroke-width='1.6'/%3E%3C/svg%3E");
 }
 /* transición suave al cambiar de tema (solo durante el cambio, sin coste después) */
 html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {

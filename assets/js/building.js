@@ -25,8 +25,8 @@
 
   /* ---------- HERO ---------- */
   const min = PH.minPrice(apts);
-  const loc = PH.LOCATIONS.find((l) => l.buildings.includes(bid));
-  const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(loc ? loc.address : B.address.replace(' · ', ', '));
+  // la dirección lleva directamente a Google Maps con la ruta («Cómo llegar») hasta el edificio
+  const mapUrl = `https://www.google.com/maps/dir/?api=1&destination=${B.lat},${B.lng}`;
   // olas en lugar del sol (Breeze); cada línea se desplaza una longitud de onda (40) y vuelve a empezar sin saltos
   const wave = (y) => `M-40 ${y} q10 -8 20 0${' t20 0'.repeat(11)}`;
   const DECO = {
@@ -39,7 +39,7 @@
         <span class="bh__kind">${B.kind} · Parrot's House</span>
         <h1 class="bh__name">${B.name}</h1>
         <p class="bh__about">${t('about.' + bid)}</p>
-        <a class="bh__addr" href="${mapUrl}" target="_blank" rel="noopener" title="${t('bh.map')}" aria-label="${B.address} · ${t('bh.map')}">${PH.icon('pin')} <span>${B.address}</span></a>
+        <a class="bh__addr" href="${mapUrl}" target="_blank" rel="noopener" title="${t('loc.route')}">${PH.icon('pin')} <span>${B.address}</span> <b class="bh__route">${t('nav.reach')} ${PH.icon('arrow')}</b></a>
         <div class="bh__row">
           <a class="btn bh__btn" href="#pisos">${t('bh.choose')} ${PH.icon('arrow')}</a>
           <span class="bh__from"><b>${apts.length}</b> ${tn('u.flats', apts.length)} · ${t('u.from')} <b>${PH.eur(min)}</b>${t('u.perNight')}</span>
