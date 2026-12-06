@@ -3,6 +3,8 @@
    Paleta tomada del logo: azul #0F70B7 · rojo #E7302A · gris #C7C5C6 · negro del ojo
    ========================================================= */
 :root {
+  /* patrón de Fenals: ramitas de pino y puntitos (sustituye a la cuadrícula) */
+  --pine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%2311786b' stroke-opacity='.16' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M22 44V12M22 17l-6-6M22 17l6-6M22 25l-8-7M22 25l8-7M22 33l-8-7M22 33l8-7M22 41l-7-6M22 41l7-6' transform='rotate(-24 22 28)'/%3E%3Cpath d='M86 106V76M86 81l-6-6M86 81l6-6M86 89l-8-7M86 89l8-7M86 97l-7-6M86 97l7-6' transform='rotate(30 86 91)'/%3E%3Ccircle cx='88' cy='30' r='4'/%3E%3C/g%3E%3Cg fill='%2311786b' fill-opacity='.14'%3E%3Ccircle cx='50' cy='78' r='2.2'/%3E%3Ccircle cx='108' cy='58' r='1.6'/%3E%3Ccircle cx='58' cy='14' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
   --blue: #0f70b7;
   --blue-deep: #0a4f84;
   --blue-ink: #4a1a26;          /* títulos oscuros: vino profundo (antes azul marino) */
@@ -48,6 +50,7 @@
    Se activa con el botón luna/sol (data-theme="dark" en <html>)
    ========================================================= */
 :root[data-theme="dark"] {
+  --pine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%235fd0c2' stroke-opacity='.12' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M22 44V12M22 17l-6-6M22 17l6-6M22 25l-8-7M22 25l8-7M22 33l-8-7M22 33l8-7M22 41l-7-6M22 41l7-6' transform='rotate(-24 22 28)'/%3E%3Cpath d='M86 106V76M86 81l-6-6M86 81l6-6M86 89l-8-7M86 89l8-7M86 97l-7-6M86 97l7-6' transform='rotate(30 86 91)'/%3E%3Ccircle cx='88' cy='30' r='4'/%3E%3C/g%3E%3Cg fill='%235fd0c2' fill-opacity='.1'%3E%3Ccircle cx='50' cy='78' r='2.2'/%3E%3Ccircle cx='108' cy='58' r='1.6'/%3E%3Ccircle cx='58' cy='14' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
   color-scheme: dark;
   --blue: #2f85cf;
   --blue-deep: #9cc8f0;

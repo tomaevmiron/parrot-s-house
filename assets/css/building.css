@@ -48,13 +48,12 @@ body {
 
 /* ---------- SELECTOR ---------- */
 .sel-sec { padding: 90px 0 50px; position: relative; }
-.sel-head { margin-bottom: 40px; }
+.sel-head { margin-bottom: 24px; }
 .sel-head .plume { color: var(--t-acc); }
-.sel-title { font-family: var(--t-head); font-size: clamp(2.2rem, 5vw, 3.5rem); margin: 12px 0 8px; color: var(--t-title); }
-.sel-sub { color: var(--t-ink2); font-size: 1.05rem; }
+.sel-head h2.plume { font-family: var(--font-body); line-height: inherit; }
 
-/* tarjetas de los pisos (Breeze) */
-.plist { display: grid; gap: 12px; }
+/* tarjetas de los pisos (Breeze y Pare Claret, en dos columnas) */
+.plist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .pitem {
   display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "no n p" "no m p"; gap: 2px 18px; align-items: center;
   width: 100%; text-align: left; padding: 18px 22px; border: 1.5px solid var(--t-line); background: var(--card); cursor: pointer;
@@ -67,14 +66,8 @@ body {
 .pitem__m { grid-area: m; color: var(--t-ink2); font-size: .9rem; }
 .pitem__p { grid-area: p; font-weight: 700; }
 
-/* jardín (Pare Claret) */
-.garden { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
-.flower {
-  background: var(--card); border: 1.5px solid var(--t-line); border-radius: 22px; padding: 24px 10px 18px; cursor: pointer;
-  display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center;
-  transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), box-shadow .3s, border-color .3s;
-}
-.flower__bloom { position: relative; width: 70px; height: 70px; margin-bottom: 10px; transition: transform .7s cubic-bezier(.3, 1.5, .5, 1); }
+/* flor de cada piso (Pare Claret); hasta que lleguen las fotos de los pisos */
+.flower__bloom { position: relative; display: block; width: 70px; height: 70px; --fs: .82; transform: scale(var(--fs)); transition: transform .7s cubic-bezier(.3, 1.5, .5, 1); }
 .flower__bloom i {
   position: absolute; left: 50%; top: 50%; width: 26px; height: 34px; margin: -34px 0 0 -13px; background: var(--sw);
   border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; transform-origin: 50% 100%; border: 1px solid rgba(74, 41, 26, .14);
@@ -82,14 +75,10 @@ body {
 .flower__bloom i:nth-child(2) { transform: rotate(72deg); } .flower__bloom i:nth-child(3) { transform: rotate(144deg); }
 .flower__bloom i:nth-child(4) { transform: rotate(216deg); } .flower__bloom i:nth-child(5) { transform: rotate(288deg); }
 .flower__bloom b { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px; border-radius: 50%; background: #8a4b26; box-shadow: inset 0 0 0 3px #b8693a; }
-.flower:hover .flower__bloom { transform: rotate(36deg) scale(1.08); }
-.flower:hover { border-color: var(--t-acc); }
-.flower.is-sel { border-color: var(--t-acc); transform: translateY(-6px); box-shadow: 0 18px 34px -18px rgba(196, 98, 47, .6); }
-.flower.is-sel .flower__bloom { transform: rotate(72deg) scale(1.12); }
-.flower__n { font-family: var(--t-head); font-style: italic; font-weight: 700; font-size: 1.15rem; color: var(--t-ink); line-height: 1.1; }
-.flower__m { font-size: .8rem; color: var(--t-ink2); }
+.pitem:hover .flower__bloom { transform: rotate(36deg) scale(calc(var(--fs) + .06)); }
+.pitem.is-sel .flower__bloom { transform: rotate(72deg) scale(calc(var(--fs) + .08)); }
 
-/* calles de piscina (Fenals) */
+/* tarjetas de los pisos (Fenals) */
 .lanes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .lane {
   position: relative; text-align: left; border: 0; padding: 0; cursor: pointer; background: var(--card); border-radius: 6px 30px 6px 30px; overflow: hidden;
@@ -128,11 +117,6 @@ body {
 .pd__amen { list-style: none; padding: 0; margin: 0 0 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 9px 16px; }
 .pd__amen li { display: flex; gap: 10px; align-items: center; font-size: .93rem; }
 .pd__amen .ico { color: var(--t-acc); }
-.pd__price { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px; background: var(--t-soft); margin-bottom: 20px; border-radius: var(--t-r); }
-.pd__price span { display: flex; flex-direction: column; padding: 6px 14px; background: var(--card); min-width: 92px; border-radius: calc(var(--t-r) * .6); }
-.pd__price small { font-size: .72rem; color: var(--t-ink2); }
-.pd__price b { font-family: var(--t-head); font-size: 1.3rem; }
-.pd__price em { flex-basis: 100%; font-size: .78rem; color: var(--t-ink2); font-style: normal; }
 .pd__ctas { display: flex; gap: 10px; flex-wrap: wrap; }
 .pd__nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--t-line); }
 .pd__nav button { border: 0; background: none; display: inline-flex; gap: 8px; align-items: center; font-weight: 700; color: var(--t-acc); cursor: pointer; padding: 6px 0; }
@@ -192,9 +176,6 @@ body[data-b="breeze"] {
 [data-b="breeze"] .sel-sec { background: var(--surface); }
 [data-b="breeze"] .pitem { border-left: 6px solid var(--t-acc); }
 [data-b="breeze"] .pitem__no, [data-b="breeze"] .pd__name { letter-spacing: .06em; }
-[data-b="breeze"] .plist { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-[data-b="breeze"] .sel-head { margin-bottom: 24px; }
-.sel-head h2.plume { font-family: var(--font-body); line-height: inherit; }
 [data-b="breeze"] .pd__main { border: 8px solid var(--card); box-shadow: 12px 12px 0 #1b5fa6; }
 [data-b="breeze"] .pd__name { text-transform: uppercase; font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 
@@ -212,7 +193,13 @@ body[data-b="pareclaret"] {
 [data-b="pareclaret"] .bh__ph--2, [data-b="pareclaret"] .bh__ph--3 { border: 6px solid #fbf3ea; }
 [data-b="pareclaret"] .bh__deco { right: 22%; bottom: 8%; width: 46%; aspect-ratio: 1; border-radius: 50%; background: #f0b27a; opacity: .35; z-index: -1; }
 [data-b="pareclaret"] .bh__media { isolation: isolate; }
-[data-b="pareclaret"] .sel-title, [data-b="pareclaret"] .pd__name, [data-b="pareclaret"] .near-title { font-style: italic; }
+[data-b="pareclaret"] .pd__name, [data-b="pareclaret"] .near-title { font-style: italic; }
+[data-b="pareclaret"] .pitem { padding: 12px 24px 12px 12px; transition: border-color .3s, box-shadow .3s, transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+[data-b="pareclaret"] .pitem:hover { transform: translateY(-3px); }
+[data-b="pareclaret"] .pitem.is-sel { box-shadow: 0 0 0 3px var(--t-soft), 0 18px 34px -20px rgba(196, 98, 47, .6); }
+[data-b="pareclaret"] .pitem__no { min-width: 0; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: var(--t-soft); }
+[data-b="pareclaret"] .pitem__n { font-family: var(--t-head); font-style: italic; font-size: 1.3rem; }
+[data-b="pareclaret"] .pitem__p { color: var(--t-title); }
 [data-b="pareclaret"] .near__min { font-style: italic; }
 
 /* =========================================================
@@ -222,11 +209,8 @@ body[data-b="fenals"] {
   --t-bg: #f1faf8; --t-ink: #0f3d36; --t-ink2: #3f6a63; --t-title: #11786b; --t-acc: #11857a; --t-soft: #d9f2ee; --t-line: #c4e5df;
   --t-head: 'Nunito', 'Onest', sans-serif; --t-r: 6px 26px 6px 26px;
 }
-[data-b="fenals"] .bh {
-  background-color: #f1faf8;
-  background-image: linear-gradient(rgba(17, 120, 107, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(17, 120, 107, .06) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
+/* patrón de ramitas de pino (en lugar de la cuadrícula, que no gustaba) */
+[data-b="fenals"] .bh { background: var(--pine) 0 0 / 120px 120px, #f1faf8; }
 [data-b="fenals"] .bh__name { font-weight: 800; letter-spacing: -.03em; }
 [data-b="fenals"] .bh__ph { border-radius: 6px 40px 6px 40px; box-shadow: 0 20px 40px -24px rgba(15, 61, 54, .5); }
 [data-b="fenals"] .bh__ph--2, [data-b="fenals"] .bh__ph--3 { border: 6px solid var(--card); }
@@ -244,14 +228,12 @@ body[data-b="fenals"] {
     linear-gradient(180deg, #d5f1ef, #bfe8e8);
 }
 [data-b="fenals"] .pd__thumbs button { border-radius: 4px 12px; }
-[data-b="fenals"] .pd__price span { border-radius: 4px 14px; }
 [data-b="fenals"] .other img { border-radius: 4px 14px; }
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 1020px) {
   .bh__grid { grid-template-columns: 1fr; gap: 40px; }
   .bh__media { max-width: 620px; width: 100%; }
-  .garden { grid-template-columns: repeat(3, 1fr); }
   .pd { grid-template-columns: 1fr; gap: 30px; }
   .pd__info { position: static; }
   .near-grid { grid-template-columns: 1fr; gap: 24px; }
@@ -260,7 +242,6 @@ body[data-b="fenals"] {
   .bh { padding-bottom: 60px; }
   .sel-sec { padding: 64px 0 40px; }
   .lanes { grid-template-columns: 1fr; }
-  .garden { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .near { grid-template-columns: 1fr 1fr; }
   .others { grid-template-columns: 1fr; }
   .pd__specs { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
@@ -270,7 +251,10 @@ body[data-b="fenals"] {
   .pd__thumbs { grid-template-columns: repeat(5, 1fr); gap: 5px; }
   .pitem { grid-template-areas: "no n" "no m" "no p"; grid-template-columns: auto 1fr; padding: 14px 16px; }
   .pitem__no { min-width: 54px; font-size: 1.4rem; }
-  [data-b="breeze"] .plist { grid-template-columns: 1fr; }
+  .plist { grid-template-columns: 1fr; }
+  [data-b="pareclaret"] .pitem { padding: 10px 16px 10px 10px; }
+  [data-b="pareclaret"] .pitem__no { width: 64px; height: 64px; }
+  [data-b="pareclaret"] .flower__bloom { --fs: .68; }
   [data-b="fenals"] .bh__deco { width: 80px; height: 80px; left: -2%; }
 }
 @media (max-width: 460px) {
@@ -304,10 +288,7 @@ body[data-b="fenals"] {
   --t-bg: #0a1a23; --t-ink: #d7efeb; --t-ink2: #9fc6c0; --t-title: #5fd0c2; --t-acc: #14907f; --t-soft: #0f2a30; --t-line: #1d4047;
   --card: #10252e;
 }
-[data-theme="dark"] [data-b="fenals"] .bh {
-  background-color: #0a1a23;
-  background-image: linear-gradient(rgba(95, 208, 194, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(95, 208, 194, .06) 1px, transparent 1px);
-}
+[data-theme="dark"] [data-b="fenals"] .bh { background: var(--pine) 0 0 / 120px 120px, #0a1a23; }
 [data-theme="dark"] [data-b="fenals"] .sel-sec {
   background:
     repeating-linear-gradient(90deg, transparent 0 calc(50% - 2px), rgba(255, 255, 255, .08) calc(50% - 2px) calc(50% + 2px), transparent calc(50% + 2px) 100%),

@@ -150,9 +150,7 @@ html.intro-pending body { overflow: hidden; }
 
 /* Fenals — piscina y pinos: turquesa, verde pino, gresite */
 .bcard--fenals {
-  background-color: #e9f6f4; color: #12423a; border-radius: 6px 34px 6px 34px;
-  background-image: linear-gradient(rgba(17, 120, 107, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(17, 120, 107, .06) 1px, transparent 1px);
-  background-size: 22px 22px;
+  background: var(--pine) 0 0 / 120px 120px, #e9f6f4; color: #12423a; border-radius: 6px 34px 6px 34px;
 }
 .bcard--fenals .bcard__name { font-family: 'Nunito', 'Onest', sans-serif; font-weight: 800; color: #11786b; letter-spacing: -.02em; }
 .bcard--fenals .bcard__kind { color: #1a9a8a; }
@@ -481,8 +479,7 @@ html.intro-pending body { overflow: hidden; }
 [data-theme="dark"] .bcard--pareclaret .bcard__foot { border-color: #3a2c26; }
 [data-theme="dark"] .bc-blob { opacity: .12; }
 [data-theme="dark"] .bcard--fenals {
-  background-color: #0f2a2e; color: #d7efeb;
-  background-image: linear-gradient(rgba(95, 208, 194, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(95, 208, 194, .07) 1px, transparent 1px);
+  background: var(--pine) 0 0 / 120px 120px, #0f2a2e; color: #d7efeb;
 }
 [data-theme="dark"] .bcard--fenals .bcard__name { color: #5fd0c2; }
 [data-theme="dark"] .bcard--fenals .bcard__kind { color: #4fc3b4; }

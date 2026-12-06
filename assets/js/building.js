@@ -11,7 +11,7 @@
   const AMEN = {
     common: [['wifi', t('perk.wifi')], ['kitchen', t('am.kitchen')], ['tv', t('am.tv')], ['towel', t('perk.linen')], ['crib', t('am.crib')], ['nosmoke', t('am.nosmoke')]],
     breeze: [['beach', t('am.beach')]],
-    pareclaret: [['parking', t('am.parking')], ['beach', t('am.terrace')]],
+    pareclaret: [['parking', t('am.parking')], ['beach', t('am.beach2')]],
     fenals: [['pool', t('am.pool')], ['parking', t('am.parking')], ['family', t('perk.family')]],
   };
   const HERO_IMGS = {
@@ -20,8 +20,9 @@
     fenals: [PH.photo(PH.aptById(15), 4), PH.photo(PH.aptById(11), 1, true), PH.photo(PH.aptById(15), 6, true)],
   };
 
-  // Breeze (petición de la dueña, dic. 2026): ficha del piso más sencilla, sin descripción ni tabla de precios
-  const simple = bid === 'breeze';
+  // Petición de la dueña (dic. 2026): Breeze y Pare Claret, ficha del piso sin descripción; en ninguna casa
+  // hay tabla de precios por temporada (solo «desde X €»)
+  const noNote = bid !== 'fenals';
 
   /* ---------- HERO ---------- */
   const min = PH.minPrice(apts);
@@ -51,29 +52,17 @@
       </div>
     </div>`;
 
-  /* ---------- SELECTOR (distinto en cada edificio) ---------- */
-  // Breeze ya no lleva título ni dibujo de la fachada: solo las tarjetas de los pisos
-  if ($('#sel-title')) {
-    $('#sel-title').textContent = t(`sel.${bid}.t`);
-    $('#sel-sub').textContent = t(`sel.${bid}.s`);
-  }
-
+  /* ---------- SELECTOR ---------- */
+  // Breeze y Pare Claret: las mismas tarjetas en dos columnas, cada casa con su estilo.
+  // A la izquierda, el número del piso (Breeze) o su flor (Pare Claret; luego irá ahí la foto del piso)
+  const BLOOM = '<span class="flower__bloom" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></span>';
   function listHTML() {
-    return `<div class="plist">${apts.map((a, i) => `
-      <button type="button" class="pitem" data-id="${a.id}">
-        <span class="pitem__no">${a.code}</span>
+    return `<div class="plist">${apts.map((a) => `
+      <button type="button" class="pitem" data-id="${a.id}"${a.swatch ? ` style="--sw:${a.swatch}"` : ''}>
+        <span class="pitem__no">${a.code || BLOOM}</span>
         <span class="pitem__n">${a.name}</span>
         <span class="pitem__m">${PH.aptMeta(a)}</span>
         <span class="pitem__p">${t('u.from')} ${PH.eur(a.base)}</span>
-      </button>`).join('')}</div>`;
-  }
-
-  function gardenHTML() {
-    return `<div class="garden">${apts.map((a) => `
-      <button type="button" class="flower" data-id="${a.id}" style="--sw:${a.swatch}">
-        <span class="flower__bloom" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></span>
-        <span class="flower__n">${a.name}</span>
-        <span class="flower__m">${a.m2} m² · ${t('u.upTo', { n: a.cap })}</span>
       </button>`).join('')}</div>`;
   }
 
@@ -89,17 +78,11 @@
   }
 
   const sel = $('#sel');
-  if (bid === 'breeze') sel.innerHTML = listHTML();
-  else if (bid === 'pareclaret') sel.innerHTML = gardenHTML();
-  else sel.innerHTML = lanesHTML();
+  sel.innerHTML = bid === 'fenals' ? lanesHTML() : listHTML();
 
   /* ---------- DETALLE DEL PISO ---------- */
   let cur = null, photoIdx = 1;
   const amen = [...AMEN[bid], ...AMEN.common];
-
-  function priceRange(a) {
-    return [[t('season.low'), a.base], [t('season.mid'), Math.round(a.base * 1.4 / 5) * 5], [t('season.high'), Math.round(a.base * 2.4 / 5) * 5]];
-  }
 
   function renderDetail(a, animate) {
     cur = a; photoIdx = 1;
@@ -115,17 +98,13 @@
       <div class="pd__info">
         <span class="pd__code">${B.name} · ${String(i + 1).padStart(2, '0')}/${String(apts.length).padStart(2, '0')}</span>
         <h2 class="pd__name">${a.name}</h2>
-        ${simple ? '' : `<p class="pd__note">${a.note}</p>`}
+        ${noNote ? '' : `<p class="pd__note">${a.note}</p>`}
         <dl class="pd__specs">
           <div>${PH.icon('size')}<dt>${t('spec.size')}</dt><dd>${a.m2} m²</dd></div>
           <div>${PH.icon('bed')}<dt>${t('spec.beds')}</dt><dd>${a.beds}</dd></div>
           <div>${PH.icon('users')}<dt>${t('q.guests')}</dt><dd>${a.cap}</dd></div>
         </dl>
         <ul class="pd__amen">${amen.map(([ic, label]) => `<li>${PH.icon(ic)}${label}</li>`).join('')}</ul>
-        ${simple ? '' : `<div class="pd__price">
-          ${priceRange(a).map(([k, v]) => `<span><small>${k}</small><b>${PH.eur(v)}</b></span>`).join('')}
-          <em>${t('price.note')}</em>
-        </div>`}
         <div class="pd__ctas">
           <a class="btn pd__book" href="index.html?apt=${a.id}#reserva" data-wing>${t('pd.book', { name: a.name })} ${PH.icon('arrow')}</a>
         </div>
@@ -155,7 +134,6 @@
     if (scroll) setTimeout(() => $('#detalle').scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
   }
   sel.addEventListener('click', (e) => { const el = e.target.closest('[data-id]'); if (el) choose(el.dataset.id, true); });
-  sel.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('g[data-id]')) { e.preventDefault(); choose(e.target.dataset.id, true); } });
 
   const pd = $('#pd');
   pd.addEventListener('click', (e) => {
