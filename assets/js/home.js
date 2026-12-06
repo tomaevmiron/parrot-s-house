@@ -168,7 +168,8 @@
     const withD = PH.PLACES.map((p) => ({ ...p, w: PH.walk(o, p) }));
     const nearestBeach = withD.filter((p) => p.c === 'playa').sort((a, b) => a.w.m - b.w.m)[0];
     const key = [
-      [t('key.beach'), nearestBeach.n, nearestBeach.w],
+      // Breeze y Pare Claret: «playas del centro»; Fenals: la playa de Fenals
+      [t('key.beach'), nearestBeach.w.fixed && nearestBeach.w.fixed.center ? t('key.center') : nearestBeach.n, nearestBeach.w],
       [t('key.church'), '', withD.find((p) => p.n.startsWith('Església')).w],
       ['Dona Marinera', '', withD.find((p) => p.n === 'Dona Marinera').w],
       [t('key.bus'), '', withD.find((p) => p.n.startsWith('Estació')).w],
@@ -177,7 +178,7 @@
       <div class="kfig" style="--i:${i}">
         <span class="kfig__min">${w.min}<small> ${t('u.min')}</small></span>
         <span class="kfig__t">${title}</span>
-        <span class="kfig__s">${s ? s + ' · ' : ''}${t('u.onFoot', { d: PH.fmtDist(w.m) })}</span>
+        <span class="kfig__s">${[s, PH.walkDist(w) && t('u.onFoot', { d: PH.walkDist(w) })].filter(Boolean).join(' · ')}</span>
       </div>`).join('');
 
     const list = withD.filter((p) => around.cat === 'all' || p.c === around.cat).sort((a, b) => a.w.m - b.w.m);
@@ -189,7 +190,7 @@
         <div class="place__dist">
           <span class="place__min">${p.w.min} ${t('u.min')}</span>
           <span class="place__bar"><i style="width:${Math.max(6, (p.w.min / maxMin) * 100)}%"></i></span>
-          <span class="place__m">${PH.fmtDist(p.w.m)}</span>
+          <span class="place__m">${PH.walkDist(p.w)}</span>
         </div>
       </li>`).join('');
     const ph = PHOTOS[around.cat];
@@ -549,24 +550,56 @@
   } else goStep(1);
 
   /* =====================================================
-     6 · RESEÑAS (de muestra)
+     6 · RESEÑAS DE GOOGLE
+     Las 10 más recientes de 4 o 5 estrellas de las fichas de Google. Una tarea diaria de GitHub
+     (.github/workflows/resenas.yml) las guarda en PH.REVIEWS_URL; aquí solo se leen y se pintan.
      ===================================================== */
-  const REVIEWS = [
-    { n: 'Laura', f: 'Madrid', b: 'breeze', s: 5, t: 'Salimos del portal y en un minuto estábamos en la arena. El apartamento, impecable y con mucho encanto.' },
-    { n: 'Marc', f: 'Girona', b: 'pareclaret', s: 5, t: 'Tener parking en pleno centro de Lloret no tiene precio. La terraza para desayunar, un lujo.' },
-    { n: 'Sophie', f: 'Lyon', b: 'fenals', s: 5, t: 'Parfait avec les enfants : piscine, calme et la plage de Fenals à deux pas.' },
-    { n: 'Jan', f: 'Amsterdam', b: 'breeze', s: 4, t: 'Clean, modern and quiet. Great kitchen, we cooked most evenings. Very responsive host.' },
-    { n: 'Anna', f: 'Warszawa', b: 'pareclaret', s: 5, t: 'Bardzo przytulnie, wszystko czyste. Dostaliśmy łóżeczko dla dziecka bez problemu.' },
-    { n: 'Jordi', f: 'Barcelona', b: 'breeze', s: 5, t: 'Estil grec, llum a tot arreu i la platja a tocar. Tornarem segur!' },
-    { n: 'Tom', f: 'Manchester', b: 'fenals', s: 4, t: 'Lovely balcony over the pine trees. A short walk to the coastal path and the beach bars.' },
-  ];
-  $('#rev-track').innerHTML = REVIEWS.map((r, i) => `
-    <article class="rev rev--${r.b}" style="--i:${i}">
-      <div class="rev__stars" aria-label="${t('rev.of5', { n: r.s })}">${Array.from({ length: 5 }, (_, k) => `<span class="${k < r.s ? 'on' : ''}">${PH.icon('star')}</span>`).join('')}</div>
-      <p>“${r.t}”</p>
-      <footer><span class="rev__av">${r.n[0]}</span><span><b>${r.n}</b><small>${r.f} · ${PH.BUILDINGS[r.b].name}</small></span></footer>
-    </article>`).join('');
   const track = $('#rev-track');
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const googleLinks = () => Object.entries(PH.GOOGLE)
+    .map(([b, url]) => `<a href="${url}" target="_blank" rel="noopener">${PH.BUILDINGS[b].name}</a>`).join(' · ');
+  const revDate = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString(PH.locale, { month: 'long', year: 'numeric' }); };
+  function renderReviews(list) {
+    $('#rev-fine').innerHTML = `${esc(t(list.length ? 'rev.fine' : 'rev.empty'))} ${googleLinks()}`;
+    $('.rev-ctrl').hidden = !list.length;
+    track.hidden = !list.length;
+    track.innerHTML = list.map((r, i) => {
+      const s = Math.round(r.rating);
+      const link = /^https:\/\/www\.google\.com\//.test(r.link || '') ? r.link : PH.GOOGLE[r.b];
+      return `
+      <article class="rev rev--${r.b}" style="--i:${i}">
+        <div class="rev__top">
+          <div class="rev__stars" aria-label="${t('rev.of5', { n: s })}">${Array.from({ length: 5 }, (_, k) => `<span class="${k < s ? 'on' : ''}">${PH.icon('star')}</span>`).join('')}</div>
+          <a class="rev__g" href="${esc(link)}" target="_blank" rel="noopener">${t('rev.google')}</a>
+        </div>
+        <p class="rev__t">“${esc(r.text)}”</p>
+        <button type="button" class="rev__more" hidden>${t('rev.more')}</button>
+        <footer>
+          <span class="rev__av">${esc([...(r.name || 'G')][0].toUpperCase())}</span>
+          <span><b>${esc(r.name)}</b><small>${[revDate(r.date), PH.BUILDINGS[r.b].name].filter(Boolean).join(' · ')}</small></span>
+        </footer>
+      </article>`;
+    }).join('');
+    // «Leer más» solo en las reseñas largas, que salen recortadas
+    requestAnimationFrame(() => $$('.rev', track).forEach((el) => {
+      const p = $('.rev__t', el);
+      $('.rev__more', el).hidden = p.scrollHeight <= p.clientHeight + 2;
+    }));
+  }
+  PH.renderReviews = renderReviews;
+  track.addEventListener('click', (e) => {
+    const b = e.target.closest('.rev__more'); if (!b) return;
+    const open = b.closest('.rev').classList.toggle('is-open');
+    b.textContent = t(open ? 'rev.less' : 'rev.more');
+  });
+  renderReviews([]);
+  fetch(PH.REVIEWS_URL, { cache: 'no-cache' })
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((d) => renderReviews((d.reviews || [])
+      .filter((r) => r.rating >= 4 && r.text && PH.BUILDINGS[r.b])
+      .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+      .slice(0, 10)))
+    .catch(() => {});
   const step = () => (track.querySelector('.rev')?.offsetWidth || 300) + 20;
   $('#rev-prev').addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
   $('#rev-next').addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));

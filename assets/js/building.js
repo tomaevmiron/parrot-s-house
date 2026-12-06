@@ -174,7 +174,7 @@
   $('#near').innerHTML = near.map((p, i) => `
     <li class="rise" style="--d:${i * 0.05}s">
       <span class="near__min">${p.w.min}<small>${t('u.min')}</small></span>
-      <span class="near__t"><b>${p.n}</b><small>${PH.CATS[p.c].one} · ${PH.fmtDist(p.w.m)}</small></span>
+      <span class="near__t"><b>${p.n}</b><small>${[p.w.fixed && p.w.fixed.center ? t('key.center') : PH.CATS[p.c].one, PH.walkDist(p.w)].filter(Boolean).join(' · ')}</small></span>
     </li>`).join('');
 
   /* ---------- Otras casas ---------- */

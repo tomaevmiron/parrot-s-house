@@ -21,7 +21,7 @@ PH.BUILDINGS = {
     tagline: 'El descanso perfecto: alojamiento cómodo y el mar a la puerta del hotel.',
     address: 'Carrer Emili Martínez, 8 · Lloret de Mar',
     lat: 41.69932, lng: 2.84826, mapGroup: 'centro-playa',
-    perks: ['A 2 minutos de la playa del centro de Lloret', 'Parking gratis'],
+    perks: ['A 1 minuto (50 m) de las playas del centro de Lloret', 'Parking gratis'],
     cover: 'assets/img/apt/19/01.jpg',
   },
   pareclaret: {
@@ -112,6 +112,15 @@ PH.TOURIST_TAX = 1.1; // € por adulto y noche (orientativo)
    ⚠️ Si cambian los precios de aquí arriba, hay que cambiarlos también en la función. */
 PH.PAY_API = 'https://parrots-house-pagos.parrotshouse.workers.dev';
 
+/* Reseñas de Google. Las trae cada día .github/workflows/resenas.yml (tools/resenas/actualizar.mjs) y las guarda
+   en la rama «resenas» del repositorio, para no mezclarse con los cambios de la web. Solo 4–5 estrellas, las 10 más recientes. */
+PH.REVIEWS_URL = 'https://raw.githubusercontent.com/tomaevmiron/parrot-s-house/resenas/resenas.json';
+// fichas de Google con reseñas propias (Fenals solo aparece como alojamiento de Google Hoteles, sin reseñas de Google)
+PH.GOOGLE = {
+  breeze: 'https://www.google.com/maps/place/?q=place_id:ChIJoVFxmDAXuxIRQE0qfBoIOWU',
+  pareclaret: 'https://www.google.com/maps/place/?q=place_id:ChIJ63_BIagXuxIRCkuRTZAvf1Q',
+};
+
 /* Ocupación pseudoaleatoria y estable por piso y fecha */
 PH.isBooked = (apt, d) => {
   const key = apt.id * 7919 + Math.floor(d.getTime() / 864e5);
@@ -122,37 +131,39 @@ PH.isBooked = (apt, d) => {
   return x < 0.16 || (x < 0.3 && y < 0.3);
 };
 
-/* ---------- Lugares de interés ---------- */
+/* ---------- Lugares de interés ----------
+   Coordenadas revisadas con OpenStreetMap (dic. 2026), salvo Casa Marlès, Trattoria da Paolo, Velamar, Planiol,
+   L'Arrosseria y el camí de ronda, que no aparecían allí. */
 PH.PLACES = [
   // Playas
-  { n: 'Platja de Lloret', c: 'playa', lat: 41.6983, lng: 2.8455, d: 'La playa central: arena gruesa, paseo marítimo y chiringuitos.' },
-  { n: 'Sa Caleta', c: 'playa', lat: 41.6963, lng: 2.8503, d: 'Pequeña cala junto al castillo, con las barcas de los pescadores.' },
-  { n: 'Cala Banys', c: 'playa', lat: 41.6950, lng: 2.8378, d: 'Rocas, agua transparente y buen snorkel a la salida del camino de ronda.' },
-  { n: 'Platja de Fenals', c: 'playa', lat: 41.6930, lng: 2.8310, d: 'Playa amplia y tranquila, perfecta con niños.' },
-  { n: 'Platja de Santa Cristina', c: 'playa', lat: 41.6838, lng: 2.8160, d: 'Arena dorada rodeada de pinos, junto a la ermita.' },
+  { n: 'Platja de Lloret', c: 'playa', lat: 41.69826, lng: 2.84824, d: 'La playa central: arena gruesa, paseo marítimo y chiringuitos.' },
+  { n: 'Sa Caleta', c: 'playa', lat: 41.69978, lng: 2.85905, d: 'Pequeña cala junto al castillo, con las barcas de los pescadores.' },
+  { n: 'Cala Banys', c: 'playa', lat: 41.69646, lng: 2.84353, d: 'Rocas, agua transparente y buen snorkel a la salida del camino de ronda.' },
+  { n: 'Platja de Fenals', c: 'playa', lat: 41.69337, lng: 2.83102, d: 'Playa amplia y tranquila, perfecta con niños.' },
+  { n: 'Platja de Santa Cristina', c: 'playa', lat: 41.68805, lng: 2.81796, d: 'Arena dorada rodeada de pinos, junto a la ermita.' },
   // Monumentos
-  { n: 'Església de Sant Romà', c: 'monumento', lat: 41.6998, lng: 2.8462, d: 'Iglesia gótica (1522) con cúpulas modernistas de cerámica.' },
-  { n: 'Dona Marinera', c: 'monumento', lat: 41.6953, lng: 2.8520, d: 'La estatua de bronce que mira al mar desde el mirador.' },
-  { n: "Castell d'en Plaja", c: 'monumento', lat: 41.6958, lng: 2.8529, d: 'El castillo neomedieval que corona el extremo de la playa.' },
-  { n: 'Museu del Mar', c: 'monumento', lat: 41.6984, lng: 2.8478, d: 'La historia marinera de Lloret en una casa indiana del paseo.' },
-  { n: 'Jardins de Santa Clotilde', c: 'monumento', lat: 41.6890, lng: 2.8225, d: 'Jardines novecentistas en terrazas sobre el acantilado.' },
-  { n: 'Ermita de Santa Cristina', c: 'monumento', lat: 41.6845, lng: 2.8150, d: 'Santuario del s. XVIII y escenario de la procesión marítima de julio.' },
+  { n: 'Església de Sant Romà', c: 'monumento', lat: 41.69969, lng: 2.84753, d: 'Iglesia gótica (1522) con cúpulas modernistas de cerámica.' },
+  { n: 'Dona Marinera', c: 'monumento', lat: 41.69519, lng: 2.84487, d: 'La estatua de bronce que mira al mar desde el mirador.' },
+  { n: "Castell d'en Plaja", c: 'monumento', lat: 41.69936, lng: 2.85959, d: 'El castillo neomedieval que corona el extremo de la playa.' },
+  { n: 'Museu del Mar', c: 'monumento', lat: 41.69963, lng: 2.85071, d: 'La historia marinera de Lloret en una casa indiana del paseo.' },
+  { n: 'Jardins de Santa Clotilde', c: 'monumento', lat: 41.69129, lng: 2.82588, d: 'Jardines novecentistas en terrazas sobre el acantilado.' },
+  { n: 'Ermita de Santa Cristina', c: 'monumento', lat: 41.68785, lng: 2.81629, d: 'Santuario del s. XVIII y escenario de la procesión marítima de julio.' },
   // Restaurantes
   { n: 'Casa Marlès 1585', c: 'restaurante', lat: 41.6999, lng: 2.8458, d: 'Tapas, pasta y pizza en una plaza animada del centro.' },
   { n: 'Trattoria da Paolo', c: 'restaurante', lat: 41.6980, lng: 2.8448, d: 'Cocina italiana frente al mar con más de 20 años de historia.' },
   { n: 'Velamar', c: 'restaurante', lat: 41.6962, lng: 2.8522, d: 'Mediterráneo con vistas, al lado del Castell d’en Plaja.' },
   { n: 'Planiol', c: 'restaurante', lat: 41.6942, lng: 2.8322, d: 'Paellas y arroces en Fenals.' },
   { n: "L'Arrosseria de Fenals", c: 'restaurante', lat: 41.6940, lng: 2.8302, d: 'Arroces y pescado a pocos pasos de la arena.' },
-  { n: 'Xaloc', c: 'restaurante', lat: 41.6948, lng: 2.8290, d: 'Cocina mediterránea en la zona de Fenals.' },
+  { n: 'Xaloc', c: 'restaurante', lat: 41.69546, lng: 2.83543, d: 'Cocina mediterránea en la zona de Fenals.' },
   // Bares y ocio
-  { n: 'La Terrassa del Bella', c: 'bar', lat: 41.7000, lng: 2.8450, d: 'Terraza para tapear en el centro.' },
-  { n: 'La Brava Street Food', c: 'bar', lat: 41.7003, lng: 2.8455, d: 'Hamburguesas y street food en pleno centro.' },
-  { n: 'Punta Garbí', c: 'bar', lat: 41.6925, lng: 2.8318, d: 'Chiringuito sobre la arena de Fenals.' },
-  { n: 'Casino Lloret de Mar', c: 'bar', lat: 41.6977, lng: 2.8410, d: 'Juego, cenas y espectáculos al final del paseo.' },
+  { n: 'La Terrassa del Bella', c: 'bar', lat: 41.69857, lng: 2.84628, d: 'Terraza para tapear en el centro.' },
+  { n: 'La Brava Street Food', c: 'bar', lat: 41.69931, lng: 2.84682, d: 'Hamburguesas y street food en pleno centro.' },
+  { n: 'Punta Garbí', c: 'bar', lat: 41.69198, lng: 2.82914, d: 'Chiringuito sobre la arena de Fenals.' },
+  { n: 'Casino Lloret de Mar', c: 'bar', lat: 41.70458, lng: 2.85019, d: 'Juego, cenas y espectáculos al final del paseo.' },
   // Actividades
   { n: 'Camí de Ronda Lloret–Fenals', c: 'actividad', lat: 41.6955, lng: 2.8395, d: 'Sendero costero entre calas, ideal al atardecer.' },
-  { n: 'Water World', c: 'actividad', lat: 41.7160, lng: 2.8425, d: 'Parque acuático con toboganes para toda la familia.' },
-  { n: "Estació d'autobusos", c: 'actividad', lat: 41.7036, lng: 2.8428, d: 'Buses a Barcelona, Girona y aeropuertos.' },
+  { n: 'Water World', c: 'actividad', lat: 41.70737, lng: 2.82762, d: 'Parque acuático con toboganes para toda la familia.' },
+  { n: "Estació d'autobusos", c: 'actividad', lat: 41.70106, lng: 2.84240, d: 'Buses a Barcelona, Girona y aeropuertos.' },
 ];
 
 PH.CATS = {
@@ -163,8 +174,19 @@ PH.CATS = {
   actividad: { label: 'Actividades', icon: 'route' },
 };
 
-/* Distancia real aproximada a pie (línea recta × 1.25) */
+/* Playa más cercana de cada casa: los minutos y metros que da la dueña (dic. 2026) sustituyen al cálculo.
+   Breeze: playas del centro, 1 min / 50 m · Pare Claret: playas del centro, 2 min · Fenals: playa de Fenals, 2 min / 200 m.
+   Sin «m», la web enseña solo los minutos. */
+PH.BEACH = {
+  breeze: { n: 'Platja de Lloret', min: 1, m: 50, center: true },
+  pareclaret: { n: 'Sa Caleta', min: 2, center: true },
+  fenals: { n: 'Platja de Fenals', min: 2, m: 200 },
+};
+
+/* Distancia real aproximada a pie (línea recta × 1.25). «a» es un edificio o una ubicación del mapa */
 PH.walk = (a, b) => {
+  const fx = PH.BEACH[a.id] || PH.BEACH[(a.buildings || [])[0]];
+  if (fx && b.n === fx.n) return { m: fx.m || fx.min * 75, min: fx.min, fixed: fx };
   const R = 6371000, toR = Math.PI / 180;
   const dLat = (b.lat - a.lat) * toR, dLng = (b.lng - a.lng) * toR;
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * toR) * Math.cos(b.lat * toR) * Math.sin(dLng / 2) ** 2;
@@ -172,6 +194,8 @@ PH.walk = (a, b) => {
   return { m: Math.round(m / 10) * 10, min: Math.max(1, Math.round(m / 75)) };
 };
 PH.fmtDist = (m) => (m < 1000 ? `${m} m` : `${(m / 1000).toFixed(1).replace('.', ',')} km`);
+// metros de un resultado de PH.walk ('' si la dueña solo dio los minutos)
+PH.walkDist = (w) => (w.fixed && !w.fixed.m ? '' : PH.fmtDist(w.m));
 
 /* Iconos SVG pequeños (trazo) */
 PH.ICONS = {

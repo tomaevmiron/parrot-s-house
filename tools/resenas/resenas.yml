@@ -1,0 +1,58 @@
+# Parrot's House — reseñas de Google
+#
+# ⚠️ Este archivo tiene que estar en .github/workflows/resenas.yml para funcionar. Se guarda aquí hasta que
+#    la conexión de GitHub de este ordenador tenga el permiso «workflow» (gh auth refresh -s workflow);
+#    sin ese permiso GitHub rechaza la subida de cualquier archivo de .github/workflows.
+#
+# Dos veces al día busca reseñas nuevas en las fichas de Google y guarda las 10 más recientes de 4–5 estrellas
+# en la rama «resenas» (resenas.json), que es de donde las lee la web (PH.REVIEWS_URL en assets/js/data.js).
+# Así los datos no se mezclan con la rama main, que se sube sola desde este ordenador.
+name: Reseñas de Google
+
+on:
+  schedule:
+    - cron: '23 6,18 * * *'   # cada día a las 06:23 y 18:23 (hora UTC)
+  workflow_dispatch:          # botón «Run workflow» para lanzarlo a mano
+
+permissions:
+  contents: write
+
+concurrency:
+  group: resenas
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Script
+        uses: actions/checkout@v4
+        with:
+          path: web
+          sparse-checkout: tools/resenas
+
+      - name: Rama de datos
+        uses: actions/checkout@v4
+        with:
+          ref: resenas
+          path: datos
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Buscar reseñas nuevas
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+        run: node web/tools/resenas/actualizar.mjs datos/resenas.json
+
+      - name: Guardar los cambios
+        working-directory: datos
+        run: |
+          git add resenas.json
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Reseñas de Google actualizadas"
+          git push

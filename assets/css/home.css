@@ -363,8 +363,19 @@ html.intro-pending body { overflow: hidden; }
 .rev__stars { display: flex; gap: 2px; color: var(--grey); }
 .rev__stars .on { color: #f2b632; }
 .rev__stars .ico { width: 18px; height: 18px; fill: currentColor; }
-.rev p { font-size: 1.04rem; flex: 1; color: var(--ink-2); }
-.rev footer { display: flex; gap: 12px; align-items: center; }
+/* el texto largo sale recortado (7 líneas) con «Leer más» */
+.rev__t { font-size: 1.04rem; color: var(--ink-2); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; line-clamp: 7; overflow: hidden; overflow-wrap: anywhere; }
+.rev.is-open .rev__t { display: block; }
+.rev__more { align-self: flex-start; margin-top: -8px; padding: 0; border: 0; background: none; font: inherit; font-size: .9rem; font-weight: 700; color: var(--bc); cursor: pointer; }
+.rev__more:hover { text-decoration: underline; }
+.rev footer { display: flex; gap: 12px; align-items: center; margin-top: auto; }
+.rev__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.rev__g { flex: none; font-size: .78rem; font-weight: 700; color: var(--ink-3); text-decoration: none; white-space: nowrap; }
+.rev__g:hover { color: var(--bc); text-decoration: underline; }
+.rev-fine a { color: inherit; font-weight: 700; }
+/* mientras no haya reseñas cargadas: aviso con los enlaces a Google */
+.rev-track[hidden] + .rev-fine { font-size: 1rem; margin-top: 0; padding: 18px 22px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); }
+.rev-ctrl[hidden], .rev-track[hidden] { display: none; }
 .rev__av { width: 42px; height: 42px; flex: none; border-radius: 4px 15px; display: grid; place-items: center; background: var(--bc); color: #fff; font-weight: 800; font-family: var(--font-display); }
 .rev footer small { display: block; color: var(--ink-3); font-size: .82rem; }
 
