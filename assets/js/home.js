@@ -200,6 +200,14 @@
     bar: ['14', t('cap.bar')],
     actividad: ['04', t('cap.actividad')],
   };
+  // Con «Todo», la foto depende del edificio elegido (petición de la dueña, dic. 2026);
+  // con un filtro concreto (playas, restaurantes…) se ve la foto de ese tipo, como antes
+  const ORIGIN_PHOTO = {
+    pareclaret: ['18', t('cap.monumento')],   // el castillo de Lloret
+    'centro-playa': ['05', t('cap.all')],      // la playa de Lloret (Breeze)
+    fenals: ['20', t('cap.fenals')],           // la playa de Fenals (Pexels 8723319, licencia libre)
+    madagascar: ['21', t('cap.paseo')],        // el paseo marítimo y la arena naranja (Pexels 35890802)
+  };
   const around = { origin: 'centro-playa', cat: 'all' };
   const originEl = $('#origin');
   originEl.innerHTML = ORIGINS.map((o) =>
@@ -238,7 +246,7 @@
           <span class="place__m">${PH.walkDist(p.w)}</span>
         </div>
       </li>`).join('');
-    const ph = PHOTOS[around.cat];
+    const ph = around.cat === 'all' ? ORIGIN_PHOTO[around.origin] : PHOTOS[around.cat];
     const fig = $('#around-photo');
     const img = fig.querySelector('img');
     if (!img.src.endsWith(`/${ph[0]}.jpg`)) {

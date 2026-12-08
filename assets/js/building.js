@@ -133,8 +133,16 @@
     const prev = apts[(i - 1 + apts.length) % apts.length], next = apts[(i + 1) % apts.length];
     const pd = $('#pd');
     // sin fotos (Madagascar, por ahora): la ilustración del edificio y el aviso «Fotos muy pronto»
+    // Las fotos se pasan deslizando con el dedo (petición de la dueña, dic. 2026): un carrusel con
+    // scroll-snap nativo; en ordenador, flechas al pasar el ratón. Tocar una foto abre el visor grande.
     const gallery = a.photos ? `
-        <button type="button" class="pd__main" aria-label="${t('pd.zoom')}"><img src="${PH.photo(a, 1)}" alt="${a.name} · ${t('pd.photo', { n: 1 })}"></button>
+        <div class="pd__main">
+          <div class="pd__track">${Array.from({ length: a.photos }, (_, k) =>
+            `<button type="button" class="pd__slide" aria-label="${t('pd.zoom')}"><img src="${PH.photo(a, k + 1)}" alt="${a.name} · ${t('pd.photo', { n: k + 1 })}" draggable="false"${k > 1 ? ' loading="lazy"' : ''}></button>`).join('')}</div>
+          ${a.photos > 1 ? `<button type="button" class="pd__arr pd__arr--p" data-step="-1" aria-label="${t('aria.prevPhoto')}">${PH.icon('back')}</button>
+          <button type="button" class="pd__arr pd__arr--n" data-step="1" aria-label="${t('aria.nextPhoto')}">${PH.icon('arrow')}</button>
+          <span class="pd__count" aria-hidden="true">1 / ${a.photos}</span>` : ''}
+        </div>
         <div class="pd__thumbs">${Array.from({ length: a.photos }, (_, k) =>
           `<button type="button" data-k="${k + 1}" class="${k === 0 ? 'is-on' : ''}" aria-label="${t('pd.photo', { n: k + 1 })}"><img src="${PH.photo(a, k + 1, true)}" alt="" loading="lazy"></button>`).join('')}</div>`
       : `<figure class="pd__soon"><img src="${PH.photo(a, 1)}" alt=""><figcaption>${PH.icon('sun')} ${t('pd.soon')}</figcaption></figure>`;
@@ -184,27 +192,61 @@
   pd.addEventListener('click', (e) => {
     const th = e.target.closest('.pd__thumbs button');
     if (th) { setPhoto(Number(th.dataset.k)); return; }
-    if (e.target.closest('.pd__main')) { openLB(); return; }
+    const ar = e.target.closest('.pd__arr');
+    if (ar) { setPhoto(((photoIdx - 1 + Number(ar.dataset.step) + cur.photos) % cur.photos) + 1); return; }
+    if (e.target.closest('.pd__slide')) { openLB(); return; }
     const nv = e.target.closest('.pd__nav button');
     if (nv) choose(nv.dataset.id, false);
   });
-  function setPhoto(k) {
+
+  // Marca la foto k (miniatura, contador) y pide ya las fotos vecinas, para que al deslizar no salgan en blanco
+  function markPhoto(k) {
     photoIdx = k;
-    const img = $('.pd__main img', pd);
-    img.classList.add('is-fade');
-    setTimeout(() => { img.src = PH.photo(cur, k); img.alt = `${cur.name} · ${t('pd.photo', { n: k })}`; img.onload = () => img.classList.remove('is-fade'); }, 150);
     $$('.pd__thumbs button', pd).forEach((b) => b.classList.toggle('is-on', Number(b.dataset.k) === k));
+    const c = $('.pd__count', pd);
+    if (c) c.textContent = `${k} / ${cur.photos}`;
+    $$('.pd__slide img', pd).forEach((im, i) => { if (Math.abs(i + 1 - k) <= 1) im.loading = 'eager'; });
   }
+  // Lleva el carrusel a la foto k (miniaturas, flechas y visor grande)
+  function setPhoto(k, instant) {
+    markPhoto(k);
+    const tr = $('.pd__track', pd);
+    if (tr) tr.scrollTo({ left: (k - 1) * tr.clientWidth, behavior: instant ? 'auto' : 'smooth' });
+  }
+  // Al deslizar con el dedo: la foto que queda a la vista pasa a ser la actual
+  let raf = 0;
+  pd.addEventListener('scroll', (e) => {
+    const tr = e.target;
+    if (!tr.classList || !tr.classList.contains('pd__track') || raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      const k = Math.min(cur.photos, Math.max(1, Math.round(tr.scrollLeft / tr.clientWidth) + 1));
+      if (k !== photoIdx) markPhoto(k);
+    });
+  }, true);
 
   /* ---------- Visor de fotos ---------- */
   const lb = $('#lb');
   function lbShow() { $('img', lb).src = PH.photo(cur, photoIdx); $('.lb__c', lb).textContent = `${cur.name} · ${photoIdx}/${cur.photos}`; }
   function openLB() { if (!cur.photos) return; lbShow(); lb.hidden = false; requestAnimationFrame(() => lb.classList.add('is-on')); document.body.style.overflow = 'hidden'; $('.lb__x', lb).focus(); }
   function closeLB() { lb.classList.remove('is-on'); document.body.style.overflow = ''; setTimeout(() => { lb.hidden = true; }, 250); }
-  function stepLB(d) { photoIdx = ((photoIdx - 1 + d + cur.photos) % cur.photos) + 1; lbShow(); setPhoto(photoIdx); }
+  function stepLB(d) {
+    photoIdx = ((photoIdx - 1 + d + cur.photos) % cur.photos) + 1;
+    lbShow(); setPhoto(photoIdx, true);
+    const im = $('img', lb);   // pequeño deslizamiento de entrada, hacia el lado al que se pasa
+    im.classList.remove('is-from-l', 'is-from-r'); void im.offsetWidth;
+    im.classList.add(d > 0 ? 'is-from-r' : 'is-from-l');
+  }
   $('.lb__x', lb).addEventListener('click', closeLB);
   $('.lb__p', lb).addEventListener('click', () => stepLB(-1));
   $('.lb__n', lb).addEventListener('click', () => stepLB(1));
+  // En el visor grande también se pasa deslizando (izquierda = siguiente, derecha = anterior)
+  let tx = 0, ty = 0;
+  lb.addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  lb.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) stepLB(dx < 0 ? 1 : -1);
+  }, { passive: true });
   lb.addEventListener('click', (e) => { if (e.target === lb) closeLB(); });
   document.addEventListener('keydown', (e) => {
     if (lb.hidden) return;

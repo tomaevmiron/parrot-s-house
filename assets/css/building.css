@@ -104,10 +104,19 @@ body {
 .pd-sec { padding: 40px 0 100px; scroll-margin-top: calc(var(--header-h) + 10px); }
 .pd { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 50px; align-items: start; transition: opacity .26s, transform .26s; }
 .pd.is-swap { opacity: 0; transform: translateY(14px); }
-.pd__main { display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in; overflow: hidden; aspect-ratio: 3 / 2; background: var(--t-soft); border-radius: var(--t-r); }
-.pd__main img { width: 100%; height: 100%; object-fit: cover; transition: opacity .15s, transform .8s; }
-.pd__main:hover img { transform: scale(1.03); }
-.pd__main img.is-fade { opacity: .15; }
+/* Carrusel de fotos del piso: se pasa deslizando (scroll-snap nativo, va fino en iPhone) */
+.pd__main { position: relative; display: block; width: 100%; overflow: hidden; aspect-ratio: 3 / 2; background: var(--t-soft); border-radius: var(--t-r); }
+.pd__track { display: flex; width: 100%; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.pd__track::-webkit-scrollbar { display: none; }
+.pd__slide { flex: 0 0 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
+.pd__slide img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s; -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
+@media (hover: hover) { .pd__slide:hover img { transform: scale(1.03); } }
+.pd__count { position: absolute; right: 10px; bottom: 10px; padding: 3px 10px; border-radius: var(--r-leaf); background: rgba(20, 12, 16, .62); color: #fff; font-size: .78rem; font-weight: 700; letter-spacing: .04em; font-variant-numeric: tabular-nums; pointer-events: none; }
+.pd__arr { position: absolute; top: 50%; width: 42px; height: 42px; margin-top: -21px; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--r-leaf); background: rgba(255, 255, 255, .9); color: #1d1418; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, .22); opacity: 0; transition: opacity .2s, transform .2s; }
+.pd__arr--p { left: 12px; } .pd__arr--n { right: 12px; }
+.pd__main:hover .pd__arr, .pd__arr:focus-visible { opacity: 1; }
+.pd__arr:hover { transform: scale(1.08); }
+@media (hover: none) { .pd__arr { display: none; } }   /* en el móvil se desliza con el dedo */
 .pd__thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; }
 .pd__thumbs button { padding: 0; border: 2px solid transparent; cursor: pointer; overflow: hidden; aspect-ratio: 4 / 3; background: none; border-radius: calc(var(--t-r) * .6); opacity: .75; transition: .2s; }
 .pd__thumbs button:hover { opacity: 1; }
@@ -155,7 +164,12 @@ body {
 .lb { position: fixed; inset: 0; z-index: 200; background: rgba(8, 18, 28, .93); display: grid; place-items: center; opacity: 0; transition: opacity .25s; }
 .lb[hidden] { display: none; }
 .lb.is-on { opacity: 1; }
-.lb img { max-width: 92vw; max-height: 84vh; object-fit: contain; }
+.lb img { max-width: 92vw; max-height: 84vh; object-fit: contain; -webkit-user-drag: none; user-select: none; }
+.lb img.is-from-r { animation: lb-in-r .28s ease-out; }
+.lb img.is-from-l { animation: lb-in-l .28s ease-out; }
+@keyframes lb-in-r { from { transform: translateX(46px); opacity: .25; } }
+@keyframes lb-in-l { from { transform: translateX(-46px); opacity: .25; } }
+.lb { touch-action: pan-y; }
 .lb__c { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); color: #fff; font-size: .9rem; }
 .lb button { position: absolute; width: 52px; height: 52px; display: grid; place-items: center; border: 0; background: rgba(255, 255, 255, .12); color: #fff; cursor: pointer; border-radius: 4px 16px; }
 .lb button:hover { background: rgba(255, 255, 255, .25); }
