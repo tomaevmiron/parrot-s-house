@@ -12,7 +12,7 @@
     common: [['wifi', t('perk.wifi')], ['kitchen', t('am.kitchen')], ['tv', t('am.tv')], ['towel', t('perk.linen')], ['crib', t('am.crib')], ['nosmoke', t('am.nosmoke')]],
     breeze: [['beach', t('am.beach')]],
     pareclaret: [['parking', t('am.parking')], ['elevator', t('am.elevator')], ['beach', t('am.beach2')]],
-    fenals: [['pool', t('am.pool')], ['parking', t('am.parking')], ['elevator', t('am.elevator')], ['family', t('perk.family')]],
+    fenals: [['beach', t('am.beach200')], ['pool', t('am.pool')], ['parking', t('am.parking')], ['elevator', t('am.elevator')], ['family', t('perk.family')]],
     madagascar: [['beach', t('am.beach70')], ['paw', t('am.pets')], ['key', t('am.private')], ['crib', t('am.kidbeds')]],
   };
   // Lo propio de cada piso (Madagascar: la dueña dio la lista piso a piso, PH.APTS[].amen)
