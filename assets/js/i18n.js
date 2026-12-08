@@ -124,7 +124,7 @@
     'u.studio': ["estudio", "studio", "studio", "Studio", "studio", "студия", "студія", "monolocale", "estúdio"],
     'apt.studio': ["Estudio {n}", "Studio {n}", "Studio {n}", "Studio {n}", "Studio {n}", "Студия {n}", "Студія {n}", "Monolocale {n}", "Estúdio {n}"],
     'apt.twobed': ["Apartamento de 2 habitaciones", "Two-bedroom apartment", "Appartement 2 chambres", "Apartment mit 2 Schlafzimmern", "Appartement met 2 slaapkamers", "Апартаменты с 2 спальнями", "Апартаменти з 2 спальнями", "Appartamento con 2 camere", "Apartamento de 2 quartos"],
-    'apt.solarium': ["Apartamento con solárium", "Apartment with sun terrace", "Appartement avec solarium", "Apartment mit Sonnenterrasse", "Appartement met zonneterras", "Апартаменты с солярием", "Апартаменти із солярієм", "Appartamento con solarium", "Apartamento com solário"],
+    'apt.attic': ["Ático con terraza","Top-floor apartment with terrace","Attique avec terrasse","Dachwohnung mit Terrasse","Dakappartement met terras","Мансарда с террасой","Мансарда з терасою","Attico con terrazza","Ático com terraço"],
     'u.min': ['min', 'min', 'min', 'Min.', 'min', 'мин'],
     'u.onFoot': ['{d} a pie', '{d} on foot', '{d} à pied', '{d} zu Fuß', '{d} lopen', '{d} пешком'],
     'apt.word': ['Apartamento', 'Apartment', 'Appartement', 'Apartment', 'Appartement', 'Апартаменты'],

@@ -127,7 +127,8 @@ PH.APTS = [
     amen: ['wifi', 'kitchenB', 'linen', 'nosmoke'] },
   { id: 22, b: 'madagascar', name: 'Apartamento de 2 habitaciones', nameKey: 'apt.twobed', m2: 44, beds: 2, cap: 6, photos: 0,
     amen: ['wifi', 'kitchen', 'tv', 'linen', 'kids', 'nosmoke'] },
-  { id: 23, b: 'madagascar', name: 'Apartamento con solárium', nameKey: 'apt.solarium', m2: 44, beds: 2, cap: 6, photos: 0,
+  // Ático con terraza (corrección del 8-12-2026: no es un piso de 2 habitaciones): 47 m², 1 habitación, hasta 4
+  { id: 23, b: 'madagascar', name: 'Ático con terraza', nameKey: 'apt.attic', m2: 47, beds: 1, cap: 4, photos: 0,
     amen: ['solarium', 'wifi', 'kitchen', 'tv', 'linen', 'kids', 'nosmoke'] },
 ];
 
