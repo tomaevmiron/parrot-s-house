@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Madagascar · Parrot's House Lloret de Mar</title>
+  <meta name="description" data-i18n-attr="content:about.madagascar" content="Aquí no eres un simple visitante, sino uno más de los vecinos de Lloret. Basta con salir del acogedor callejón para encontrarte al instante en el centro de la vida: el animado paseo marítimo, los bares de tapas, los restaurantes y las tiendas del barrio.">
+  <link rel="icon" type="image/png" href="assets/img/logo-original.png">
+  <meta name="theme-color" content="#a2560a">
+  <script>try { var h = document.documentElement, th = localStorage.getItem('ph_theme'); if (th === 'dark' || (!th && matchMedia('(prefers-color-scheme: dark)').matches)) h.setAttribute('data-theme', 'dark'); if (sessionStorage.getItem('ph_wing')) h.classList.add('wing-pending'); } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=Unbounded:wght@500;700&family=Onest:wght@400;500;600;700;800&family=Forum&family=Lora:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/building.css">
+</head>
+<body data-b="madagascar">
+
+<header class="header" id="header">
+  <div class="wrap">
+    <a class="brand" href="index.html" data-wing data-i18n-attr="aria-label:aria.backHome" aria-label="Parrot's House, volver al inicio">
+      <img src="assets/img/logo-original.png" data-i18n-attr="alt:alt.logo" alt="Logo de Parrot's House" width="46" height="46">
+      <span><b>Parrot's House<sup>®</sup></b><small>Madagascar</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Edificios">
+      <a href="breeze.html" data-wing>Breeze</a>
+      <a href="pare-claret.html" data-wing>Pare Claret</a>
+      <a href="fenals.html" data-wing>Fenals</a>
+      <a href="madagascar.html" data-wing class="is-active" aria-current="page">Madagascar</a>
+      <a href="index.html#alrededores" data-wing data-i18n="nav.around">Alrededores</a>
+    </nav>
+    <a class="btn btn--dark btn--sm" href="index.html#reserva" data-wing data-i18n="cta.book">Reservar</a>
+    <button class="burger" id="burger" data-i18n-attr="aria-label:aria.menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="bh" id="bh"></section>
+
+  <section class="sel-sec" id="pisos">
+    <div class="wrap">
+      <div class="sel-head">
+        <h2 class="plume" data-i18n="sel.plume">Elige tu piso</h2>
+      </div>
+      <div id="sel"></div>
+    </div>
+  </section>
+
+  <section class="pd-sec" id="detalle">
+    <div class="wrap pd" id="pd" aria-live="polite"></div>
+  </section>
+
+  <section class="near-sec">
+    <div class="wrap near-grid">
+      <div>
+        <span class="plume" data-i18n="near.plume">Cerca de aquí</span>
+        <h2 class="near-title" data-i18n="near.title" data-i18n-vars='{"b":"Madagascar"}'>A pie desde Madagascar</h2>
+        <a class="near-more" href="index.html#alrededores" data-wing><span data-i18n="near.more">Ver todos los lugares</span> <i data-ico="arrow"></i></a>
+      </div>
+      <ol class="near" id="near"></ol>
+    </div>
+  </section>
+
+  <section class="others-sec">
+    <div class="wrap">
+      <span class="plume" data-i18n="others.plume">Otras casas de Parrot's House</span>
+      <div class="others" id="others"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <a class="brand" href="index.html" data-wing><img src="assets/img/logo-original.png" data-i18n-attr="alt:alt.logo" alt="Logo de Parrot's House" width="46" height="46"><span><b>Parrot's House<sup>®</sup></b><small>Holiday apartments</small></span></a>
+        <p class="about" data-i18n="foot.about">Apartamentos turísticos en Lloret de Mar, Costa Brava.</p>
+      </div>
+      <div>
+        <h4 data-i18n="foot.buildings">Edificios</h4>
+        <ul>
+          <li><a href="breeze.html" data-wing data-i18n="b.breeze.full">Aparthotel Breeze</a></li>
+          <li><a href="pare-claret.html" data-wing>Pare Claret</a></li>
+          <li><a href="fenals.html" data-wing>Fenals</a></li>
+          <li><a href="madagascar.html" data-wing>Madagascar</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="nav.home">Inicio</h4>
+        <ul>
+          <li><a href="index.html#alrededores" data-wing data-i18n="nav.around">Alrededores</a></li>
+          <li><a href="index.html#reserva" data-wing data-i18n="sec.book.plume">Reserva y pago</a></li>
+          <li><a href="index.html#resenas" data-wing data-i18n="nav.reviews">Reseñas</a></li>
+          <li><a href="index.html#como-llegar" data-wing data-i18n="nav.reach">Cómo llegar</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="foot.contact">Contacto</h4>
+        <ul>
+          <li><a class="contact-line" href="tel:+34628254672"><i data-ico="phone"></i> +34 628 254 672</a></li>
+          <li><a class="contact-line" href="mailto:parrotshouse.eu@gmail.com"><i data-ico="mail"></i> parrotshouse.eu@gmail.com</a></li>
+          <li><a class="contact-line" href="https://api.whatsapp.com/send?phone=34628254672" target="_blank" rel="noopener"><i data-ico="whatsapp"></i> WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© <span id="year">2026</span> Parrot's House<sup>®</sup>. <span data-i18n="foot.legal">Nombre y logotipo son marcas registradas.</span></span>
+      <span>Lloret de Mar · Costa Brava</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true">
+  <img alt="">
+  <span class="lb__c"></span>
+  <button type="button" class="lb__x" data-i18n-attr="aria-label:aria.close" aria-label="Cerrar"><i data-ico="close"></i></button>
+  <button type="button" class="lb__p" data-i18n-attr="aria-label:aria.prevPhoto" aria-label="Foto anterior"><i data-ico="back"></i></button>
+  <button type="button" class="lb__n" data-i18n-attr="aria-label:aria.nextPhoto" aria-label="Foto siguiente"><i data-ico="arrow"></i></button>
+</div>
+
+<a class="wa" href="https://api.whatsapp.com/send?phone=34628254672" target="_blank" rel="noopener" data-i18n-attr="aria-label:aria.wa" aria-label="Escríbenos por WhatsApp"><i data-ico="whatsapp"></i></a>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/wing.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/building.js"></script>
+</body>
+</html>

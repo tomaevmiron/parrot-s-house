@@ -230,6 +230,69 @@ body[data-b="fenals"] {
 [data-b="fenals"] .pd__thumbs button { border-radius: 4px 12px; }
 [data-b="fenals"] .other img { border-radius: 4px 14px; }
 
+/* =========================================================
+   TEMA · MADAGASCAR — luz de día: vainilla, sol, ciruela de baobab y olas turquesa
+   (sin fotos todavía: una ilustración ocupa su lugar)
+   ========================================================= */
+body[data-b="madagascar"] {
+  --t-bg: #fff8ec; --t-ink: #3b1f33; --t-ink2: #6c5064; --t-title: #5b2a4f; --t-acc: #a2560a; --t-soft: #fdecc9; --t-line: #f0dbb3;
+  --t-head: 'Unbounded', 'Onest', sans-serif; --t-r: 16px 4px;
+}
+[data-b="madagascar"] .btn { border-radius: 14px 4px; }
+/* rayos de sol que salen de la esquina */
+[data-b="madagascar"] .bh {
+  background:
+    repeating-conic-gradient(from 180deg at 100% 0, rgba(246, 183, 45, .13) 0 3deg, rgba(246, 183, 45, 0) 3deg 8deg),
+    radial-gradient(circle at 100% 0, #ffe3a3 0, rgba(255, 227, 163, 0) 60%),
+    #fff8ec;
+}
+[data-b="madagascar"] .bh__name { font-weight: 700; letter-spacing: -.045em; font-size: clamp(2.6rem, 6.2vw, 5.2rem); }
+.bh__new {
+  display: inline-block; margin-right: 6px; padding: 4px 10px; background: #5b2a4f; color: #ffd36b;
+  border-radius: 4px 12px; font-size: .72rem; letter-spacing: .14em; transform: rotate(-3deg);
+}
+[data-b="madagascar"] .bh__media { aspect-ratio: 4 / 3.3; isolation: isolate; }
+.bh__ph--ill { inset: 0 6% 6% 0; border-radius: 28px 6px; box-shadow: 16px 16px 0 #f6b72d; animation-delay: .35s; }
+/* un sol que gira despacio detrás de la ilustración */
+[data-b="madagascar"] .bh__deco {
+  right: -3%; top: -7%; width: 36%; aspect-ratio: 1; border-radius: 50%; z-index: -1; opacity: .75;
+  background: repeating-conic-gradient(#f6b72d 0 7deg, rgba(246, 183, 45, 0) 7deg 15deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 36%, #000 37% 70%, transparent 71%); mask: radial-gradient(circle, transparent 0 36%, #000 37% 70%, transparent 71%);
+  animation: mg-spin 60s linear infinite;
+}
+@keyframes mg-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { [data-b="madagascar"] .bh__deco { animation: none; } }
+[data-b="madagascar"] .sel-sec { background: linear-gradient(180deg, #fff8ec, #fdefd2); }
+[data-b="madagascar"] .pitem { padding: 12px 22px 12px 12px; }
+[data-b="madagascar"] .pitem__no { min-width: 0; }
+[data-b="madagascar"] .pitem__n { font-family: var(--t-head); font-weight: 500; font-size: 1.02rem; letter-spacing: -.02em; color: var(--t-title); }
+[data-b="madagascar"] .pitem__p { color: var(--t-acc); }
+/* número del piso dentro de un sol; al elegirlo, los rayos giran */
+.sunno { position: relative; display: grid; place-items: center; width: 64px; height: 64px; }
+.sunno::before {
+  content: ''; position: absolute; inset: 0; border-radius: 50%;
+  background: repeating-conic-gradient(#f6b72d 0 9deg, rgba(246, 183, 45, 0) 9deg 22.5deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 58%, #000 59%); mask: radial-gradient(circle, transparent 0 58%, #000 59%);
+  transition: transform .9s cubic-bezier(.3, 1.3, .5, 1);
+}
+.sunno b { position: relative; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #f6b72d; color: #5b2a4f; font-family: var(--t-head); font-size: 1rem; font-weight: 700; transition: background .3s, color .3s; }
+.pitem:hover .sunno::before { transform: rotate(45deg); }
+.pitem.is-sel .sunno::before { transform: rotate(90deg); }
+.pitem.is-sel .sunno b { background: #5b2a4f; color: #ffd36b; }
+/* hueco de las fotos: la ilustración con el aviso «Fotos muy pronto» */
+.pd__soon { position: relative; margin: 0; overflow: hidden; aspect-ratio: 3 / 2; border-radius: var(--t-r); background: var(--t-soft); }
+.pd__soon img { width: 100%; height: 100%; object-fit: cover; }
+.pd__soon figcaption {
+  position: absolute; left: 16px; bottom: 16px; display: inline-flex; gap: 8px; align-items: center; padding: 8px 14px;
+  background: rgba(255, 255, 255, .92); color: var(--t-title); font-weight: 700; font-size: .92rem; border-radius: 4px 14px;
+}
+.pd__soon figcaption .ico { color: var(--t-acc); }
+[data-b="madagascar"] .pd__soon { border-radius: 24px 6px; box-shadow: 12px 12px 0 #f6b72d; }
+[data-b="madagascar"] .pd__name { font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.4rem); letter-spacing: -.04em; }
+[data-b="madagascar"] .near-sec { background: #fdeccc; }
+[data-b="madagascar"] .near-title { font-weight: 700; letter-spacing: -.04em; font-size: clamp(1.7rem, 3vw, 2.4rem); }
+[data-b="madagascar"] .near__min { font-weight: 700; font-size: 1.7rem; }
+
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 1020px) {
   .bh__grid { grid-template-columns: 1fr; gap: 40px; }
@@ -256,6 +319,9 @@ body[data-b="fenals"] {
   [data-b="pareclaret"] .pitem__no { width: 64px; height: 64px; }
   [data-b="pareclaret"] .flower__bloom { --fs: .68; }
   [data-b="fenals"] .bh__deco { width: 80px; height: 80px; left: -2%; }
+  [data-b="madagascar"] .pitem { padding: 10px 16px 10px 10px; }
+  .sunno { width: 56px; height: 56px; }
+  .bh__ph--ill { box-shadow: 10px 10px 0 #f6b72d; }
 }
 @media (max-width: 460px) {
   .near { grid-template-columns: 1fr; }
@@ -296,3 +362,22 @@ body[data-b="fenals"] {
     linear-gradient(180deg, #0c2b33, #093a42);
 }
 [data-theme="dark"] .lane { box-shadow: 0 16px 36px -22px rgba(0, 0, 0, .8); }
+
+/* Madagascar: noche cálida, el sol pasa a ser la luz dorada de las farolas del paseo */
+[data-theme="dark"] body[data-b="madagascar"] {
+  --t-bg: #1a1120; --t-ink: #f5e6d3; --t-ink2: #cdb7a8; --t-title: #ffc94d; --t-acc: #b8680d; --t-soft: #2a1b2c; --t-line: #3d2a3e;
+  --card: #231728;
+}
+[data-theme="dark"] [data-b="madagascar"] .bh {
+  background:
+    repeating-conic-gradient(from 180deg at 100% 0, rgba(246, 183, 45, .06) 0 3deg, rgba(246, 183, 45, 0) 3deg 8deg),
+    radial-gradient(circle at 100% 0, rgba(246, 183, 45, .18) 0, rgba(246, 183, 45, 0) 60%),
+    #1a1120;
+}
+[data-theme="dark"] [data-b="madagascar"] .bh__deco { opacity: .35; }
+[data-theme="dark"] .bh__ph--ill img, [data-theme="dark"] .pd__soon img { filter: brightness(.88); }
+[data-theme="dark"] .bh__new, [data-theme="dark"] .pitem.is-sel .sunno b { background: #ffc94d; color: #3b1f33; }
+[data-theme="dark"] [data-b="madagascar"] .sel-sec { background: linear-gradient(180deg, #1a1120, #22162a); }
+[data-theme="dark"] [data-b="madagascar"] .near-sec { background: #22162a; }
+[data-theme="dark"] [data-b="madagascar"] .pitem__p, [data-theme="dark"] [data-b="madagascar"] .near__min { color: #f0a23b; }
+[data-theme="dark"] .pd__soon figcaption { background: rgba(26, 17, 32, .9); }

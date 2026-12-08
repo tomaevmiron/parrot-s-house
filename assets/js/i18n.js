@@ -34,7 +34,7 @@
   const D = {
     /* --- meta --- */
     'meta.title': ["Parrot's House · Apartamentos en Lloret de Mar", "Parrot's House · Apartments in Lloret de Mar", "Parrot's House · Appartements à Lloret de Mar", "Parrot's House · Ferienwohnungen in Lloret de Mar", "Parrot's House · Appartementen in Lloret de Mar", "Parrot's House · Апартаменты в Льорет-де-Мар"],
-    'meta.desc': ["Parrot's House: 15 apartamentos turísticos en Lloret de Mar, Costa Brava. Aparthotel Breeze junto a la playa, Pare Claret en el centro con parking y Fenals con piscina.", "Parrot's House: 15 holiday apartments in Lloret de Mar, Costa Brava. Aparthotel Breeze by the beach, Pare Claret in the centre with parking and Fenals with a pool.", "Parrot's House : 15 appartements de vacances à Lloret de Mar, Costa Brava. L'aparthotel Breeze près de la plage, Pare Claret au centre avec parking et Fenals avec piscine.", "Parrot's House: 15 Ferienwohnungen in Lloret de Mar, Costa Brava. Aparthotel Breeze am Strand, Pare Claret im Zentrum mit Parkplatz und Fenals mit Pool.", "Parrot's House: 15 vakantieappartementen in Lloret de Mar, Costa Brava. Aparthotel Breeze bij het strand, Pare Claret in het centrum met parkeergarage en Fenals met zwembad.", "Parrot's House: 15 апартаментов в Льорет-де-Мар, Коста-Брава. Апарт-отель Breeze у пляжа, Pare Claret в центре с парковкой и Fenals с бассейном."],
+    'meta.desc': ["Parrot's House: 20 apartamentos turísticos en Lloret de Mar, Costa Brava. Aparthotel Breeze junto a la playa, Pare Claret en el centro con parking, Fenals con piscina y Madagascar junto al paseo marítimo.", "Parrot's House: 20 holiday apartments in Lloret de Mar, Costa Brava. Aparthotel Breeze by the beach, Pare Claret in the centre with parking, Fenals with a pool and Madagascar by the seafront promenade.", "Parrot's House : 20 appartements de vacances à Lloret de Mar, Costa Brava. L'aparthotel Breeze près de la plage, Pare Claret au centre avec parking, Fenals avec piscine et Madagascar près de la promenade.", "Parrot's House: 20 Ferienwohnungen in Lloret de Mar, Costa Brava. Aparthotel Breeze am Strand, Pare Claret im Zentrum mit Parkplatz, Fenals mit Pool und Madagascar an der Strandpromenade.", "Parrot's House: 20 vakantieappartementen in Lloret de Mar, Costa Brava. Aparthotel Breeze bij het strand, Pare Claret in het centrum met parkeergarage, Fenals met zwembad en Madagascar bij de boulevard.", "Parrot's House: 20 апартаментов в Льорет-де-Мар, Коста-Брава. Апарт-отель Breeze у пляжа, Pare Claret в центре с парковкой, Fenals с бассейном и Madagascar у набережной."],
 
     /* --- cabecera / pie --- */
     'nav.home': ['Inicio', 'Home', 'Accueil', 'Start', 'Home', 'Главная'],
@@ -64,13 +64,6 @@
 
     /* --- intro / hero --- */
     'hero.title': ['Tu nido en la <em>Costa&nbsp;Brava</em>', 'Your nest on the <em>Costa&nbsp;Brava</em>', 'Votre nid sur la <em>Costa&nbsp;Brava</em>', 'Ihr Nest an der <em>Costa&nbsp;Brava</em>', 'Jouw nest aan de <em>Costa&nbsp;Brava</em>', 'Ваше гнёздышко на <em>Коста-Брава</em>'],
-    'hero.lead': [
-      '15 apartamentos en tres puntos de Lloret de Mar: un aparthotel de estilo griego a pasos de la playa central, un edificio con parking en pleno centro y dos apartamentos con piscina en la tranquila Fenals. A 45 minutos del aeropuerto de Barcelona y 20 del de Girona.',
-      '15 apartments in three spots across Lloret de Mar: a Greek-style aparthotel steps from the main beach, a building with parking right in the centre and two apartments with a pool in peaceful Fenals. 45 minutes from Barcelona airport and 20 from Girona.',
-      "15 appartements répartis en trois lieux de Lloret de Mar : un aparthotel de style grec à deux pas de la plage principale, un immeuble avec parking en plein centre et deux appartements avec piscine dans le paisible quartier de Fenals. À 45 minutes de l'aéroport de Barcelone et à 20 de celui de Gérone.",
-      '15 Apartments an drei Orten in Lloret de Mar: ein Aparthotel im griechischen Stil nur wenige Schritte vom Hauptstrand, ein Haus mit Parkplatz mitten im Zentrum und zwei Apartments mit Pool im ruhigen Fenals. 45 Minuten vom Flughafen Barcelona und 20 vom Flughafen Girona entfernt.',
-      '15 appartementen op drie plekken in Lloret de Mar: een aparthotel in Griekse stijl op een paar stappen van het hoofdstrand, een gebouw met parkeergarage midden in het centrum en twee appartementen met zwembad in het rustige Fenals. Op 45 minuten van de luchthaven van Barcelona en 20 van die van Girona.',
-      '15 апартаментов в трёх районах Льорет-де-Мар: апарт-отель в греческом стиле в двух шагах от центрального пляжа, дом с парковкой в самом центре и два апартамента с бассейном в тихом районе Феналс. 45 минут от аэропорта Барселоны и 20 — от аэропорта Жироны.'],
     'hero.cta1': ['Elegir apartamento', 'Choose an apartment', 'Choisir un appartement', 'Apartment wählen', 'Kies een appartement', 'Выбрать апартаменты'],
     'hero.cta2': ['Qué hay cerca', "What's nearby", 'À proximité', 'In der Nähe', 'Wat is er in de buurt', 'Что рядом'],
     'hero.kicker': ['Apartamentos turísticos en Lloret de Mar', 'Holiday apartments in Lloret de Mar', 'Appartements de vacances à Lloret de Mar', 'Ferienwohnungen in Lloret de Mar', 'Vakantieappartementen in Lloret de Mar', 'Апартаменты для отдыха в Льорет-де-Мар'],
@@ -96,6 +89,7 @@
     'q.opt.breeze': ['Breeze · playa', 'Breeze · beach', 'Breeze · plage', 'Breeze · Strand', 'Breeze · strand', 'Breeze · пляж'],
     'q.opt.pareclaret': ['Pare Claret · centro', 'Pare Claret · centre', 'Pare Claret · centre', 'Pare Claret · Zentrum', 'Pare Claret · centrum', 'Pare Claret · центр'],
     'q.opt.fenals': ['Fenals · piscina', 'Fenals · pool', 'Fenals · piscine', 'Fenals · Pool', 'Fenals · zwembad', 'Fenals · бассейн'],
+    'q.opt.madagascar': ["Madagascar · paseo", "Madagascar · promenade", "Madagascar · promenade", "Madagascar · Promenade", "Madagascar · boulevard", "Madagascar · набережная", "Madagascar · набережна", "Madagascar · lungomare", "Madagascar · passeio"],
     'q.in': ['Llegada', 'Check-in', 'Arrivée', 'Anreise', 'Aankomst', 'Заезд'],
     'q.out': ['Salida', 'Check-out', 'Départ', 'Abreise', 'Vertrek', 'Выезд'],
     'q.guests': ['Huéspedes', 'Guests', 'Voyageurs', 'Gäste', 'Gasten', 'Гости'],
@@ -115,8 +109,9 @@
 
     /* --- edificios (home) --- */
     'sec.apts.title': ['Elige dónde posarte', 'Choose where to perch', 'Choisissez où vous poser', 'Wählen Sie Ihren Landeplatz', 'Kies waar je neerstrijkt', 'Выберите, где приземлиться'],
-    'sec.apts.lead': ['Tres casas, tres caracteres. Cada edificio tiene su propio estilo: entra en el que más te guste y elige el piso que prefieras dentro.', 'Three houses, three personalities. Each building has its own style: step into the one you like best and pick your apartment inside.', 'Trois maisons, trois caractères. Chaque résidence a son propre style : entrez dans celle qui vous plaît et choisissez votre appartement.', 'Drei Häuser, drei Charaktere. Jedes Haus hat seinen eigenen Stil: Treten Sie ein und wählen Sie Ihr Apartment.', 'Drie huizen, drie karakters. Elk gebouw heeft een eigen stijl: stap binnen in je favoriet en kies daar je appartement.', 'Три дома — три характера. У каждого здания свой стиль: зайдите в понравившееся и выберите апартаменты.'],
+    'sec.apts.lead': ["Cuatro casas, cuatro caracteres. Cada edificio tiene su propio estilo: entra en el que más te guste y elige el piso que prefieras dentro.", "Four houses, four personalities. Each building has its own style: step into the one you like best and pick your apartment inside.", "Quatre maisons, quatre caractères. Chaque résidence a son propre style : entrez dans celle qui vous plaît et choisissez votre appartement.", "Vier Häuser, vier Charaktere. Jedes Haus hat seinen eigenen Stil: Treten Sie ein und wählen Sie Ihr Apartment.", "Vier huizen, vier karakters. Elk gebouw heeft een eigen stijl: stap binnen in je favoriet en kies daar je appartement.", "Четыре дома — четыре характера. У каждого здания свой стиль: зайдите в понравившееся и выберите апартаменты."],
     'card.see': ['Ver pisos', 'See apartments', 'Voir les appartements', 'Apartments ansehen', 'Bekijk appartementen', 'Смотреть апартаменты'],
+    'badge.new': ["Novedad", "New", "Nouveau", "Neu", "Nieuw", "Новинка", "Новинка", "Novità", "Novidade"],
 
     /* --- unidades y plurales --- */
     'u.flats': ['piso|pisos', 'apartment|apartments', 'appartement|appartements', 'Apartment|Apartments', 'appartement|appartementen', 'апартамент|апартамента|апартаментов'],
@@ -126,6 +121,10 @@
     'u.perNight': ['/noche', '/night', '/nuit', '/Nacht', '/nacht', '/ночь'],
     'u.upTo': ['hasta {n}', 'sleeps {n}', "jusqu'à {n} pers.", 'bis {n} Pers.', 'max. {n} pers.', 'до {n} гостей'],
     'u.upToGuests': ['hasta {n} huéspedes', 'sleeps {n}', "jusqu'à {n} voyageurs", 'bis zu {n} Gäste', 'tot {n} gasten', 'до {n} гостей'],
+    'u.studio': ["estudio", "studio", "studio", "Studio", "studio", "студия", "студія", "monolocale", "estúdio"],
+    'apt.studio': ["Estudio {n}", "Studio {n}", "Studio {n}", "Studio {n}", "Studio {n}", "Студия {n}", "Студія {n}", "Monolocale {n}", "Estúdio {n}"],
+    'apt.twobed': ["Apartamento de 2 habitaciones", "Two-bedroom apartment", "Appartement 2 chambres", "Apartment mit 2 Schlafzimmern", "Appartement met 2 slaapkamers", "Апартаменты с 2 спальнями", "Апартаменти з 2 спальнями", "Appartamento con 2 camere", "Apartamento de 2 quartos"],
+    'apt.solarium': ["Apartamento con solárium", "Apartment with sun terrace", "Appartement avec solarium", "Apartment mit Sonnenterrasse", "Appartement met zonneterras", "Апартаменты с солярием", "Апартаменти із солярієм", "Appartamento con solarium", "Apartamento com solário"],
     'u.min': ['min', 'min', 'min', 'Min.', 'min', 'мин'],
     'u.onFoot': ['{d} a pie', '{d} on foot', '{d} à pied', '{d} zu Fuß', '{d} lopen', '{d} пешком'],
     'apt.word': ['Apartamento', 'Apartment', 'Appartement', 'Apartment', 'Appartement', 'Апартаменты'],
@@ -138,6 +137,7 @@
     'origin.centro': ['Centro', 'Centre', 'Centre', 'Zentrum', 'Centrum', 'Центр'],
     'origin.playa': ['Playa', 'Beach', 'Plage', 'Strand', 'Strand', 'Пляж'],
     'origin.piscina': ['Piscina', 'Pool', 'Piscine', 'Pool', 'Zwembad', 'Бассейн'],
+    'origin.paseo': ["Paseo", "Promenade", "Promenade", "Promenade", "Boulevard", "Набережная", "Набережна", "Lungomare", "Passeio"],
     'key.beach': ['Playa más cercana', 'Nearest beach', 'Plage la plus proche', 'Nächster Strand', 'Dichtstbijzijnde strand', 'Ближайший пляж'],
     'key.center': ['Playas del centro', 'Town-centre beaches', 'Plages du centre', 'Strände im Zentrum', 'Stranden in het centrum', 'Пляжи в центре'],
     'key.church': ['Iglesia de Sant Romà', 'Sant Romà Church', 'Église Sant Romà', 'Kirche Sant Romà', 'Kerk van Sant Romà', 'Церковь Сант-Рома'],
@@ -245,8 +245,8 @@
     'rev.of5': ['{n} de 5', '{n} out of 5', '{n} sur 5', '{n} von 5', '{n} van 5', '{n} из 5'],
 
     /* --- cómo llegar --- */
-    'sec.reach.title': ['Tres direcciones en Lloret', 'Three addresses in Lloret', 'Trois adresses à Lloret', 'Drei Adressen in Lloret', 'Drie adressen in Lloret', 'Три адреса в Льорете'],
-    'aria.map': ['Mapa con las tres ubicaciones', 'Map with the three locations', 'Carte des trois adresses', 'Karte mit den drei Standorten', 'Kaart met de drie locaties', 'Карта с тремя адресами'],
+    'sec.reach.title': ["Cuatro direcciones en Lloret", "Four addresses in Lloret", "Quatre adresses à Lloret", "Vier Adressen in Lloret", "Vier adressen in Lloret", "Четыре адреса в Льорете"],
+    'aria.map': ["Mapa con las cuatro ubicaciones", "Map with the four locations", "Carte des quatre adresses", "Karte mit den vier Standorten", "Kaart met de vier locaties", "Карта с четырьмя адресами"],
     'loc.route': ['Ruta en Google Maps', 'Directions in Google Maps', 'Itinéraire Google Maps', 'Route in Google Maps', 'Route in Google Maps', 'Маршрут в Google Maps'],
     'tr.bcn.t': ['Aeropuerto de Barcelona', 'Barcelona Airport', 'Aéroport de Barcelone', 'Flughafen Barcelona', 'Luchthaven Barcelona', 'Аэропорт Барселоны'],
     'tr.bcn.d': ['45 min en coche por la AP-7 / C-32. Ofrecemos traslado: pídelo al reservar.', '45 min by car via the AP-7 / C-32. We offer transfers: ask when booking.', "45 min en voiture par l'AP-7 / C-32. Nous proposons un transfert : demandez-le en réservant.", '45 Min. mit dem Auto über AP-7 / C-32. Wir bieten Transfers an – einfach bei der Buchung anfragen.', '45 min met de auto via de AP-7 / C-32. We bieden transfers aan: vraag ernaar bij het boeken.', '45 минут на машине по AP-7 / C-32. Есть трансфер — укажите при бронировании.'],
@@ -268,11 +268,16 @@
     'b.fenals.kind': ['Apartamentos con piscina', 'Apartments with pool', 'Appartements avec piscine', 'Apartments mit Pool', 'Appartementen met zwembad', 'Апартаменты с бассейном'],
     'b.fenals.tagline': ['La combinación de privacidad, tranquilidad y cercanía al mar.', 'A blend of privacy, peace and quiet, and closeness to the sea.', 'L’alliance de l’intimité, du calme et de la proximité de la mer.', 'Die Verbindung von Privatsphäre, Ruhe und Meeresnähe.', 'Een combinatie van privacy, rust en de nabijheid van de zee.', 'Сочетание приватности, тишины и близости к морю.'],
     'b.fenals.perks': ['Piscina|Parking subterráneo|Zona tranquila|Ideal familias', 'Pool|Underground parking|Quiet area|Great for families', 'Piscine|Parking souterrain|Quartier calme|Idéal pour les familles', 'Pool|Tiefgarage|Ruhige Lage|Ideal für Familien', 'Zwembad|Ondergrondse parkeergarage|Rustige buurt|Ideaal voor gezinnen', 'Бассейн|Подземная парковка|Тихий район|Идеально для семей'],
+    'b.madagascar.kind': ["Apartamentos junto al paseo", "Apartments by the promenade", "Appartements près de la promenade", "Apartments an der Promenade", "Appartementen bij de boulevard", "Апартаменты у набережной", "Апартаменти біля набережної", "Appartamenti sul lungomare", "Apartamentos junto ao passeio marítimo"],
+    // Madagascar (novedad, dic. 2026): textos de la dueña en ruso
+    'b.madagascar.tagline': ["Apartamentos llenos de luz natural a solo unos pasos de las olas turquesa de la playa de Lloret.", "Apartments full of daylight, just a few steps from the turquoise waves of Lloret beach.", "Des appartements baignés de lumière naturelle, à quelques pas seulement des vagues turquoise de la plage de Lloret.", "Lichtdurchflutete Apartments, nur wenige Schritte von den türkisfarbenen Wellen des Strandes von Lloret entfernt.", "Appartementen vol daglicht, op slechts een paar stappen van de turquoise golven van het strand van Lloret.", "Наполненные дневным светом апартаменты всего в нескольких шагах от бирюзовых волн пляжа Lloret.", "Наповнені денним світлом апартаменти лише за кілька кроків від бірюзових хвиль пляжу Lloret.", "Appartamenti pieni di luce naturale, a pochi passi dalle onde turchesi della spiaggia di Lloret.", "Apartamentos cheios de luz natural, a poucos passos das ondas azul-turquesa da praia de Lloret."],
+    'b.madagascar.perks': ["A 70 m de la playa de Lloret|Wifi gratis|Se admiten mascotas|Ambiente privado", "70 m from Lloret beach|Free Wi-Fi|Pets welcome|Private atmosphere", "À 70 m de la plage de Lloret|Wi-Fi gratuit|Animaux acceptés|Ambiance intimiste", "70 m zum Strand von Lloret|Kostenloses WLAN|Haustiere willkommen|Private Atmosphäre", "Op 70 m van het strand van Lloret|Gratis wifi|Huisdieren welkom|Privésfeer", "70 метров от пляжа Lloret|Бесплатный Wi-Fi|Можно с животными|Приватная атмосфера", "70 метрів від пляжу Lloret|Безкоштовний Wi-Fi|Можна з тваринами|Приватна атмосфера", "A 70 m dalla spiaggia di Lloret|Wi-Fi gratuito|Animali ammessi|Atmosfera riservata", "A 70 m da praia de Lloret|Wi-Fi gratuito|Animais aceites|Ambiente privado"],
 
     /* --- subpáginas --- */
     'about.breeze': ["Solo 50 metros separan la puerta de los apartamentos de las aguas azules del mar y de la cálida arena dorada de la playa de Lloret, y los auténticos bares de tapas y las tiendas del barrio, perfectos para pasear sin prisa, están al alcance de la mano.", "Just 50 metres separate the apartments' doorstep from the azure sea and the warm golden sand of Lloret beach, while authentic tapas bars and local shops for an unhurried stroll are within arm's reach.", "Seuls 50 mètres séparent le seuil des appartements des eaux azur de la mer et du sable doré et chaud de la plage de Lloret, tandis que d'authentiques bars à tapas et des boutiques locales, parfaits pour flâner, sont à portée de main.", "Nur 50 Meter trennen die Haustür der Apartments vom azurblauen Meer und dem warmen, goldenen Sand des Strandes von Lloret – und authentische Tapas-Bars und kleine Läden für gemütliche Spaziergänge liegen nur einen Steinwurf entfernt.", "Slechts 50 meter scheidt de voordeur van de appartementen van het azuurblauwe water en het warme, gouden zand van het strand van Lloret, en authentieke tapasbars en lokale winkeltjes om rustig langs te slenteren liggen binnen handbereik.", "Всего 50 метров отделяют порог апартаментов от лазурных вод моря и теплого золотистого песка пляжа Lloret, а аутентичные тапас-бары и местные лавки для неспешных прогулок находятся на расстоянии вытянутой руки."],
     'about.pareclaret': ['Aquí el mar está más cerca de lo que parece: solo 2 minutos de paseo por una calle que baja suavemente hacia el mar, al encuentro de la brisa fresca, y ante tus ojos se va abriendo poco a poco la inmensa superficie del agua.', 'Here the sea is closer than it seems: just a 2-minute stroll down a street that slopes gently towards the sea, into the fresh breeze, as the endless expanse of water slowly opens up before your eyes.', 'Ici, la mer est plus proche qu’il n’y paraît : à peine 2 minutes de promenade par une rue qui descend en pente douce vers la mer, à la rencontre de la brise fraîche, et peu à peu s’ouvre devant vous l’immensité de l’eau.', 'Hier ist das Meer näher, als man denkt: nur 2 Minuten zu Fuß über eine sanft zum Meer abfallende Straße, der frischen Brise entgegen – und nach und nach öffnet sich vor Ihren Augen die endlose Wasserfläche.', 'Hier is de zee dichterbij dan je denkt: slechts 2 minuten wandelen over een straat die zachtjes naar de zee afloopt, de frisse bries tegemoet, terwijl het eindeloze water zich langzaam voor je ogen opent.', 'Здесь море ближе, чем кажется: всего 2 минуты прогулки по плавно спускающейся к морю дороге навстречу свежему бризу, и перед глазами постепенно открывается бескрайняя водная гладь.'],
     'about.fenals': ['Apartamentos con una cómoda zona para desayunar y cenar en los balcones, en el tranquilo barrio de Fenals, pensados para quienes sueñan con despertar rodeados de la naturaleza de la Costa Brava, escuchando el mar, el viento entre las copas de los árboles y el canto adormecedor de las cigarras.', 'Apartments with a comfortable spot for breakfast and dinner on the balconies, in the quiet Fenals neighbourhood, made for those who dream of waking up surrounded by Costa Brava nature, listening to the sea, the wind in the treetops and the soothing song of the cicadas.', 'Des appartements avec un coin agréable pour le petit-déjeuner et le dîner sur les balcons, dans le quartier paisible de Fenals, pensés pour ceux qui rêvent de se réveiller au cœur de la nature de la Costa Brava, en écoutant la mer, le vent dans les cimes et le chant berçant des cigales.', 'Apartments mit gemütlichem Platz für Frühstück und Abendessen auf den Balkonen im ruhigen Viertel Fenals – für alle, die davon träumen, inmitten der Natur der Costa Brava aufzuwachen und dem Meer, dem Wind in den Baumkronen und dem einlullenden Zirpen der Zikaden zu lauschen.', 'Appartementen met een fijne plek om te ontbijten en te dineren op de balkons, in de rustige wijk Fenals, gemaakt voor wie ervan droomt wakker te worden midden in de natuur van de Costa Brava, luisterend naar de zee, de wind in de boomtoppen en het sussende gezang van de cicaden.', 'Апартаменты с удобной зоной для завтраков и ужинов на балконах в тихом районе Fenals, созданные для тех, кто мечтает просыпаться в окружении природы Коста-Бравы, слушая море, ветер в кронах и убаюкивающий стрекот цикад.'],
+    'about.madagascar': ["Aquí no eres un simple visitante, sino uno más de los vecinos de Lloret. Basta con salir del acogedor callejón para encontrarte al instante en el centro de la vida: el animado paseo marítimo, los bares de tapas con encanto, los restaurantes y las tiendas del barrio.", "Here you are not just a visitor to the resort but one of its residents. Step out of the cosy little lane and you are instantly at the heart of things: the lively seafront promenade, welcoming tapas bars, restaurants and local shops.", "Ici, vous n’êtes pas un simple vacancier, mais un habitant à part entière. Il suffit de sortir de la ruelle tranquille pour vous retrouver aussitôt au cœur de la vie : la promenade animée du front de mer, les bars à tapas chaleureux, les restaurants et les boutiques du quartier.", "Hier sind Sie nicht einfach Urlaubsgast, sondern ein echter Bewohner des Ortes. Kaum treten Sie aus der gemütlichen Gasse, stehen Sie mitten im Leben – an der belebten Strandpromenade, zwischen gemütlichen Tapas-Bars, Restaurants und kleinen Läden.", "Hier ben je niet zomaar een toerist, maar een echte bewoner van het stadje. Stap het gezellige steegje uit en je staat meteen midden in het leven: op de levendige boulevard, tussen gezellige tapasbars, restaurants en lokale winkeltjes.", "Здесь вы не просто гость курорта, а его полноправный житель. Стоит выйти из уютного переулка, как вы мгновенно оказываетесь в центре жизни — среди оживленной набережной, уютных тапас-баров, ресторанов и местных лавок.", "Тут ви не просто гість курорту, а його повноправний мешканець. Варто вийти із затишного провулка — і ви миттєво опиняєтеся в центрі життя: серед жвавої набережної, затишних тапас-барів, ресторанів і місцевих крамничок.", "Qui non sei un semplice turista, ma un vero abitante del paese. Basta uscire dal vicolo accogliente per ritrovarti subito nel cuore della vita: il vivace lungomare, gli accoglienti bar di tapas, i ristoranti e le botteghe locali.", "Aqui não é apenas um visitante da vila, mas um verdadeiro morador. Basta sair da ruela acolhedora para se encontrar de imediato no centro da vida: o animado passeio marítimo, os acolhedores bares de tapas, os restaurantes e as lojas locais."],
     'bh.back': ['Todos los edificios', 'All buildings', 'Toutes les résidences', 'Alle Häuser', 'Alle gebouwen', 'Все здания'],
     'bh.choose': ['Elegir piso', 'Choose apartment', "Choisir l'appartement", 'Apartment wählen', 'Kies appartement', 'Выбрать апартаменты'],
     'sel.plume': ['Elige tu piso', 'Choose your apartment', 'Choisissez votre appartement', 'Wählen Sie Ihr Apartment', 'Kies je appartement', 'Выберите апартаменты'],
@@ -285,6 +290,14 @@
     'am.terrace': ['Terraza', 'Terrace', 'Terrasse', 'Terrasse', 'Terras', 'Терраса'],
     'am.pool': ['Piscina', 'Pool', 'Piscine', 'Pool', 'Zwembad', 'Бассейн'],
     'am.beach2': ['A 2 minutos de la playa', '2 minutes from the beach', 'À 2 minutes de la plage', '2 Minuten zum Strand', 'Op 2 minuten van het strand', '2 минуты до пляжа'],
+    'am.kitchenB': ["Cocina", "Kitchen", "Cuisine", "Küche", "Keuken", "Кухня", "Кухня", "Cucina", "Cozinha"],
+    'am.couples': ["Ideal para parejas", "Ideal for couples", "Idéal pour les couples", "Ideal für Paare", "Ideaal voor stellen", "Идеально для пар", "Ідеально для пар", "Ideale per coppie", "Ideal para casais"],
+    'am.kids': ["Ideal para familias con niños", "Ideal for families with children", "Idéal pour les familles avec enfants", "Ideal für Familien mit Kindern", "Ideaal voor gezinnen met kinderen", "Идеально для семей с детьми", "Ідеально для родин з дітьми", "Ideale per famiglie con bambini", "Ideal para famílias com crianças"],
+    'am.solarium': ["Solárium privado", "Private sun terrace", "Solarium privé", "Eigene Sonnenterrasse", "Eigen zonneterras", "Собственный солярий", "Власний солярій", "Solarium privato", "Solário privado"],
+    'am.beach70': ["A 70 m de la playa de Lloret", "70 m from Lloret beach", "À 70 m de la plage de Lloret", "70 m zum Strand von Lloret", "Op 70 m van het strand van Lloret", "70 м до пляжа Lloret", "70 м до пляжу Lloret", "A 70 m dalla spiaggia di Lloret", "A 70 m da praia de Lloret"],
+    'am.pets': ["Se admiten mascotas", "Pets welcome", "Animaux acceptés", "Haustiere willkommen", "Huisdieren welkom", "Можно с животными", "Можна з тваринами", "Animali ammessi", "Animais aceites"],
+    'am.private': ["Ambiente privado", "Private atmosphere", "Ambiance intimiste", "Private Atmosphäre", "Privésfeer", "Приватная атмосфера", "Приватна атмосфера", "Atmosfera riservata", "Ambiente privado"],
+    'am.kidbeds': ["Camas infantiles bajo petición", "Children's beds on request", "Lits pour enfants sur demande", "Kinderbetten auf Anfrage", "Kinderbedden op aanvraag", "Детские кровати по запросу", "Дитячі ліжка на запит", "Letti per bambini su richiesta", "Camas de criança a pedido"],
     'spec.size': ['Superficie', 'Size', 'Surface', 'Fläche', 'Oppervlakte', 'Площадь'],
     'spec.beds': ['Dormitorios', 'Bedrooms', 'Chambres', 'Schlafzimmer', 'Slaapkamers', 'Спальни'],
     'pd.book': ['Reservar {name}', 'Book {name}', 'Réserver {name}', '{name} buchen', '{name} boeken', 'Забронировать {name}'],
@@ -292,6 +305,7 @@
     'pd.see': ['Ver {name}', 'See {name}', 'Voir {name}', '{name} ansehen', 'Bekijk {name}', 'Смотреть {name}'],
     'pd.zoom': ['Ver foto en grande', 'View larger photo', 'Agrandir la photo', 'Foto vergrößern', 'Foto vergroten', 'Увеличить фото'],
     'pd.photo': ['Foto {n}', 'Photo {n}', 'Photo {n}', 'Foto {n}', 'Foto {n}', 'Фото {n}'],
+    'pd.soon': ["Fotos muy pronto", "Photos coming soon", "Photos bientôt disponibles", "Fotos folgen in Kürze", "Foto's volgen binnenkort", "Фото скоро появятся", "Фото незабаром з’являться", "Foto in arrivo", "Fotos em breve"],
     'near.plume': ['Cerca de aquí', 'Nearby', 'À proximité', 'In der Nähe', 'In de buurt', 'Рядом'],
     'near.title': ['A pie desde {b}', 'On foot from {b}', 'À pied depuis {b}', 'Zu Fuß ab {b}', 'Te voet vanaf {b}', 'Пешком от {b}'],
     'near.more': ['Ver todos los lugares', 'See all places', 'Voir tous les lieux', 'Alle Orte ansehen', 'Bekijk alle plekken', 'Все места'],
@@ -351,7 +365,7 @@
   /* ---------- Українська (uk) — se añade como 7.ª columna ---------- */
   const UK = {
     'meta.title': "Parrot's House · Апартаменти в Льорет-де-Мар",
-    'meta.desc': "Parrot's House: 15 апартаментів у Льорет-де-Мар, Коста-Брава. Апарт-готель Breeze біля пляжу, Pare Claret у центрі з парковкою та Fenals із басейном.",
+    'meta.desc': "Parrot's House: 20 апартаментів у Льорет-де-Мар, Коста-Брава. Апарт-готель Breeze біля пляжу, Pare Claret у центрі з парковкою, Fenals із басейном і Madagascar біля набережної.",
     'nav.home': 'Головна', 'nav.apts': 'Апартаменти', 'nav.around': 'Околиці', 'nav.book': 'Бронювання', 'nav.reviews': 'Відгуки', 'nav.reach': 'Як дістатися',
     'cta.bookNow': 'Забронювати', 'cta.book': 'Забронювати',
     'aria.menu': 'Відкрити меню', 'aria.wa': 'Напишіть нам у WhatsApp', 'aria.lang': 'Мова',
@@ -362,7 +376,6 @@
     'tm.label': 'Переглянути свідоцтво про реєстрацію торговельної марки',
     'theme.toDark': 'Увімкнути темну тему', 'theme.toLight': 'Увімкнути світлу тему',
     'hero.title': 'Ваше гніздечко на <em>Коста-Брава</em>',
-    'hero.lead': '15 апартаментів у трьох районах Льорет-де-Мар: апарт-готель у грецькому стилі за кілька кроків від центрального пляжу, будинок із парковкою в самому центрі та два апартаменти з басейном у тихому районі Феналс. 45 хвилин від аеропорту Барселони та 20 — від аеропорту Жирони.',
     'hero.cta1': 'Обрати апартаменти', 'hero.cta2': 'Що поруч',
     'hero.kicker': 'Апартаменти для відпочинку в Льорет-де-Мар',
     'hero.quote': 'Місце, де можна зустріти світанок під розмі\u00ADрений заспокій\u00ADливий шелест прибою та крики чайок, удень попла\u00ADвати в прозорих водах смараг\u00ADдових бухт, а ввечері пори\u00ADнути у вир вогнів, музики та каталон\u00ADської гостин\u00ADності.',
@@ -374,7 +387,7 @@
     'perk.family': 'Ідеально для сімей', 'perk.transfer': 'Трансфер з аеропорту', 'perk.247': 'Підтримка 24/7',
     'perk.crib': 'Безкоштовне ліжечко та крісло для годування', 'perk.linen': 'Постільна білизна й рушники', 'perk.nosmoke': 'Апартаменти для некурців',
     'sec.apts.title': 'Оберіть, де приземлитися',
-    'sec.apts.lead': 'Три будинки — три характери. Кожен має власний стиль: зайдіть у той, що до вподоби, і оберіть апартаменти всередині.',
+    'sec.apts.lead': "Чотири будинки — чотири характери. Кожен має власний стиль: зайдіть у той, що до вподоби, і оберіть апартаменти всередині.",
     'card.see': 'Дивитися апартаменти',
     'u.flats': 'апартамент|апартаменти|апартаментів', 'u.nights': 'ніч|ночі|ночей', 'u.bedrooms': 'спальня|спальні|спалень',
     'u.from': 'від', 'u.perNight': '/ніч', 'u.upTo': 'до {n} гостей', 'u.upToGuests': 'до {n} гостей', 'u.min': 'хв', 'u.onFoot': '{d} пішки',
@@ -432,7 +445,7 @@
     'rev.less': 'Згорнути',
     'rev.google': 'Відкрити в Google',
     'aria.prev': 'Назад', 'aria.next': 'Далі', 'rev.of5': '{n} з 5',
-    'sec.reach.title': 'Три адреси в Льореті', 'aria.map': 'Мапа з трьома адресами', 'loc.route': 'Маршрут у Google Maps',
+    'sec.reach.title': "Чотири адреси в Льореті", 'aria.map': "Мапа з чотирма адресами", 'loc.route': 'Маршрут у Google Maps',
     'tr.bcn.t': 'Аеропорт Барселони', 'tr.bcn.d': '45 хвилин автомобілем трасою AP-7 / C-32. Є трансфер — вкажіть під час бронювання.',
     'tr.gro.t': 'Аеропорт Жирони', 'tr.gro.d': 'Близько 20–30 хвилин автомобілем або прямим автобусом до Льорета.',
     'tr.bus.t': 'Автобусом', 'tr.bus.d': 'Прямі рейси з Барселони та Жирони до автовокзалу Льорета.',
@@ -506,7 +519,7 @@
   /* ---------- Italiano (it) ---------- */
   const IT = {
     'meta.title': "Parrot's House · Appartamenti a Lloret de Mar",
-    'meta.desc': "Parrot's House: 15 appartamenti per vacanze a Lloret de Mar, Costa Brava. L'aparthotel Breeze vicino alla spiaggia, Pare Claret in centro con parcheggio e Fenals con piscina.",
+    'meta.desc': "Parrot's House: 20 appartamenti per vacanze a Lloret de Mar, Costa Brava. L'aparthotel Breeze vicino alla spiaggia, Pare Claret in centro con parcheggio, Fenals con piscina e Madagascar sul lungomare.",
     'nav.home': 'Home', 'nav.apts': 'Appartamenti', 'nav.around': 'Dintorni', 'nav.book': 'Prenota', 'nav.reviews': 'Recensioni', 'nav.reach': 'Come arrivare',
     'cta.bookNow': 'Prenota ora', 'cta.book': 'Prenota',
     'aria.menu': 'Apri il menu', 'aria.wa': 'Scrivici su WhatsApp', 'aria.lang': 'Lingua',
@@ -516,7 +529,6 @@
     'foot.about': 'Appartamenti per vacanze a Lloret de Mar, Costa Brava.', 'foot.buildings': 'Strutture', 'foot.addresses': 'Indirizzi', 'foot.contact': 'Contatti',
     'foot.legal': 'Il nome e il logo sono marchi registrati.', 'b.breeze.full': 'Aparthotel Breeze',
     'hero.title': 'Il tuo nido sulla <em>Costa&nbsp;Brava</em>',
-    'hero.lead': "15 appartamenti in tre zone di Lloret de Mar: un aparthotel in stile greco a due passi dalla spiaggia principale, un edificio con parcheggio in pieno centro e due appartamenti con piscina nella tranquilla Fenals. A 45 minuti dall'aeroporto di Barcellona e a 20 da quello di Girona.",
     'hero.cta1': 'Scegli un appartamento', 'hero.cta2': "Cosa c'è vicino",
     'hero.kicker': 'Appartamenti per vacanze a Lloret de Mar',
     'hero.quote': 'Un luogo dove accogliere l’alba al ritmo calmo e rassicurante della risacca e al grido dei gabbiani, nuotare di giorno nelle acque cristalline di calette color smeraldo e, la sera, tuffarsi in un vortice di luci, musica e ospitalità catalana.',
@@ -528,7 +540,7 @@
     'perk.family': 'Ideale per famiglie', 'perk.transfer': 'Transfer aeroporto', 'perk.247': 'Assistenza 24/7',
     'perk.crib': 'Culla e poltrona per allattamento gratuite', 'perk.linen': 'Biancheria da letto e asciugamani', 'perk.nosmoke': 'Appartamenti per non fumatori',
     'sec.apts.title': 'Scegli dove posarti',
-    'sec.apts.lead': 'Tre case, tre caratteri. Ogni struttura ha il suo stile: entra in quella che preferisci e scegli lì il tuo appartamento.',
+    'sec.apts.lead': "Quattro case, quattro caratteri. Ogni struttura ha il suo stile: entra in quella che preferisci e scegli lì il tuo appartamento.",
     'card.see': 'Vedi appartamenti',
     'u.flats': 'appartamento|appartamenti', 'u.nights': 'notte|notti', 'u.bedrooms': 'camera|camere',
     'u.from': 'da', 'u.perNight': '/notte', 'u.upTo': 'fino a {n}', 'u.upToGuests': 'fino a {n} ospiti', 'u.min': 'min', 'u.onFoot': '{d} a piedi',
@@ -586,7 +598,7 @@
     'rev.less': 'Mostra meno',
     'rev.google': 'Vedi su Google',
     'aria.prev': 'Precedente', 'aria.next': 'Successivo', 'rev.of5': '{n} su 5',
-    'sec.reach.title': 'Tre indirizzi a Lloret', 'aria.map': 'Mappa con le tre sedi', 'loc.route': 'Percorso su Google Maps',
+    'sec.reach.title': "Quattro indirizzi a Lloret", 'aria.map': "Mappa con le quattro sedi", 'loc.route': 'Percorso su Google Maps',
     'tr.bcn.t': 'Aeroporto di Barcellona', 'tr.bcn.d': 'In auto 45 min tramite AP-7 / C-32. Offriamo il transfer: richiedilo al momento della prenotazione.',
     'tr.gro.t': 'Aeroporto di Girona', 'tr.gro.d': 'Circa 20–30 min in auto o in autobus diretto fino a Lloret.',
     'tr.bus.t': 'In autobus', 'tr.bus.d': 'Linee dirette da Barcellona e Girona fino alla stazione degli autobus di Lloret.',
@@ -656,7 +668,7 @@
   /* ---------- Português europeu (pt) ---------- */
   const PT = {
     'meta.title': "Parrot's House · Apartamentos em Lloret de Mar",
-    'meta.desc': "Parrot's House: 15 apartamentos de férias em Lloret de Mar, Costa Brava. O aparthotel Breeze junto à praia, Pare Claret no centro com estacionamento e Fenals com piscina.",
+    'meta.desc': "Parrot's House: 20 apartamentos de férias em Lloret de Mar, Costa Brava. O aparthotel Breeze junto à praia, Pare Claret no centro com estacionamento, Fenals com piscina e Madagascar junto ao passeio marítimo.",
     'nav.home': 'Início', 'nav.apts': 'Apartamentos', 'nav.around': 'Arredores', 'nav.book': 'Reservar', 'nav.reviews': 'Avaliações', 'nav.reach': 'Como chegar',
     'cta.bookNow': 'Reservar agora', 'cta.book': 'Reservar',
     'aria.menu': 'Abrir menu', 'aria.wa': 'Escreva-nos pelo WhatsApp', 'aria.lang': 'Idioma',
@@ -666,7 +678,6 @@
     'foot.about': 'Apartamentos de férias em Lloret de Mar, Costa Brava.', 'foot.buildings': 'Edifícios', 'foot.addresses': 'Moradas', 'foot.contact': 'Contacto',
     'foot.legal': 'O nome e o logótipo são marcas registadas.', 'b.breeze.full': 'Aparthotel Breeze',
     'hero.title': 'O seu ninho na <em>Costa&nbsp;Brava</em>',
-    'hero.lead': '15 apartamentos em três zonas de Lloret de Mar: um aparthotel de estilo grego a poucos passos da praia principal, um edifício com estacionamento em pleno centro e dois apartamentos com piscina na tranquila Fenals. A 45 minutos do aeroporto de Barcelona e a 20 do de Girona.',
     'hero.cta1': 'Escolher apartamento', 'hero.cta2': 'O que há perto',
     'hero.kicker': 'Apartamentos de férias em Lloret de Mar',
     'hero.quote': 'Um lugar onde receber o nascer do sol ao som sereno e compassado da rebentação e dos gritos das gaivotas, nadar de dia nas águas cristalinas de enseadas cor de esmeralda e, ao cair da noite, mergulhar num turbilhão de luzes, música e hospitalidade catalã.',
@@ -678,7 +689,7 @@
     'perk.family': 'Ideal para famílias', 'perk.transfer': 'Transfer do aeroporto', 'perk.247': 'Apoio 24/7',
     'perk.crib': 'Berço e cadeira de amamentação gratuitos', 'perk.linen': 'Roupa de cama e toalhas', 'perk.nosmoke': 'Apartamentos para não fumadores',
     'sec.apts.title': 'Escolha onde pousar',
-    'sec.apts.lead': 'Três casas, três personalidades. Cada edifício tem o seu estilo: entre no que mais gostar e escolha lá dentro o seu apartamento.',
+    'sec.apts.lead': "Quatro casas, quatro personalidades. Cada edifício tem o seu estilo: entre no que mais gostar e escolha lá dentro o seu apartamento.",
     'card.see': 'Ver apartamentos',
     'u.flats': 'apartamento|apartamentos', 'u.nights': 'noite|noites', 'u.bedrooms': 'quarto|quartos',
     'u.from': 'desde', 'u.perNight': '/noite', 'u.upTo': 'até {n}', 'u.upToGuests': 'até {n} hóspedes', 'u.min': 'min', 'u.onFoot': '{d} a pé',
@@ -736,7 +747,7 @@
     'rev.less': 'Ler menos',
     'rev.google': 'Ver no Google',
     'aria.prev': 'Anterior', 'aria.next': 'Seguinte', 'rev.of5': '{n} de 5',
-    'sec.reach.title': 'Três moradas em Lloret', 'aria.map': 'Mapa com as três localizações', 'loc.route': 'Rota no Google Maps',
+    'sec.reach.title': "Quatro moradas em Lloret", 'aria.map': "Mapa com as quatro localizações", 'loc.route': 'Rota no Google Maps',
     'tr.bcn.t': 'Aeroporto de Barcelona', 'tr.bcn.d': '45 min de carro pela AP-7 / C-32. Oferecemos transfer: peça-o ao reservar.',
     'tr.gro.t': 'Aeroporto de Girona', 'tr.gro.d': 'Cerca de 20–30 min de carro ou de autocarro direto até Lloret.',
     'tr.bus.t': 'De autocarro', 'tr.bus.d': 'Linhas diretas de Barcelona e Girona até à estação de autocarros de Lloret.',
@@ -843,6 +854,7 @@
     PH.APTS.forEach((a) => {
       if (APT_NOTES[a.id]) a.note = APT_NOTES[a.id][L];
       if (a.b === 'breeze') a.name = `${PH.t('apt.word')} ${a.code}`;
+      if (a.nameKey) a.name = PH.t(a.nameKey, { n: a.no });
     });
   }
   if (PH.PLACES) PH.PLACES.forEach((p, i) => { if (PLACE_D[i]) p.d = PLACE_D[i][L]; });

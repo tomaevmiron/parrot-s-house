@@ -172,6 +172,7 @@
   const [uM, uKm] = (PH.lang === 'ru' || PH.lang === 'uk') ? ['м', 'км'] : ['m', 'km'];
   PH.fmtDist = (m) => (m < 1000 ? `${m} ${uM}` : `${(m / 1000).toLocaleString(PH.locale, { maximumFractionDigits: 1 })} ${uKm}`);
   PH.minPrice = (apts) => Math.min(...apts.map((a) => a.base));
-  // "59 m² · 2 dormitorios · hasta 4"
-  PH.aptMeta = (a, long) => `${a.m2} m² · ${a.beds} ${tn('u.bedrooms', a.beds)} · ${t(long ? 'u.upToGuests' : 'u.upTo', { n: a.cap })}`;
+  // "59 m² · 2 dormitorios · hasta 4" (los estudios, beds: 0, dicen «estudio»)
+  PH.beds = (a) => (a.beds ? `${a.beds} ${tn('u.bedrooms', a.beds)}` : t('u.studio'));
+  PH.aptMeta = (a, long) => `${a.m2} m² · ${PH.beds(a)} · ${t(long ? 'u.upToGuests' : 'u.upTo', { n: a.cap })}`;
 })();

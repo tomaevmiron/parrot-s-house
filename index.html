@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="meta.title">Parrot's House · Apartamentos en Lloret de Mar</title>
-  <meta name="description" data-i18n-attr="content:meta.desc" content="Parrot's House: 15 apartamentos turísticos en Lloret de Mar, Costa Brava. Aparthotel Breeze junto a la playa, Pare Claret en el centro con parking y Fenals con piscina.">
+  <meta name="description" data-i18n-attr="content:meta.desc" content="Parrot's House: 20 apartamentos turísticos en Lloret de Mar, Costa Brava. Aparthotel Breeze junto a la playa, Pare Claret en el centro con parking, Fenals con piscina y Madagascar junto al paseo marítimo.">
   <link rel="icon" type="image/png" href="assets/img/logo-original.png">
   <meta name="theme-color" content="#fcefed">
   <script>
@@ -18,7 +18,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=Marcellus&family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@600;800&family=Onest:wght@400;500;600;700;800&family=Forum&family=Lora:ital,wght@1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=Marcellus&family=DM+Mono:wght@400;500&family=Unbounded:wght@500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@600;800&family=Onest:wght@400;500;600;700;800&family=Forum&family=Lora:ital,wght@1,500;1,600;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/home.css">
@@ -81,23 +81,26 @@
       </div>
     </div>
   </div>
-
-  <!-- Buscador rápido (arriba) → rellena el widget de reserva completo (abajo) -->
-  <form class="quick wrap rise" id="quick" style="--d:.4s" autocomplete="off">
-    <label class="quick__f"><span data-i18n="q.building">Edificio</span>
-      <select name="b" id="q-b">
-        <option value="" data-i18n="q.any">Cualquiera</option>
-        <option value="breeze" data-i18n="q.opt.breeze">Breeze · playa</option>
-        <option value="pareclaret" data-i18n="q.opt.pareclaret">Pare Claret · centro</option>
-        <option value="fenals" data-i18n="q.opt.fenals">Fenals · piscina</option>
-      </select></label>
-    <label class="quick__f"><span data-i18n="q.in">Llegada</span><input type="date" name="in" id="q-in" required></label>
-    <label class="quick__f"><span data-i18n="q.out">Salida</span><input type="date" name="out" id="q-out" required></label>
-    <label class="quick__f quick__f--s"><span data-i18n="q.guests">Huéspedes</span>
-      <select name="g" id="q-g"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
-    <button class="btn btn--red" type="submit" data-i18n="q.go">Ver disponibilidad</button>
-  </form>
 </section>
+
+<!-- Buscador rápido → rellena el widget de reserva completo (abajo).
+     Petición de la dueña (dic. 2026): más pequeño y más abajo, para que no tape el vídeo.
+     Va fuera de la portada, montado sobre su borde inferior. -->
+<form class="quick wrap" id="quick" autocomplete="off">
+  <label class="quick__f"><span data-i18n="q.building">Edificio</span>
+    <select name="b" id="q-b">
+      <option value="" data-i18n="q.any">Cualquiera</option>
+      <option value="breeze" data-i18n="q.opt.breeze">Breeze · playa</option>
+      <option value="pareclaret" data-i18n="q.opt.pareclaret">Pare Claret · centro</option>
+      <option value="fenals" data-i18n="q.opt.fenals">Fenals · piscina</option>
+      <option value="madagascar" data-i18n="q.opt.madagascar">Madagascar · paseo</option>
+    </select></label>
+  <label class="quick__f"><span data-i18n="q.in">Llegada</span><input type="date" name="in" id="q-in" required></label>
+  <label class="quick__f"><span data-i18n="q.out">Salida</span><input type="date" name="out" id="q-out" required></label>
+  <label class="quick__f quick__f--s"><span data-i18n="q.guests">Huéspedes</span>
+    <select name="g" id="q-g"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+  <button class="btn btn--red" type="submit" data-i18n="q.go">Ver disponibilidad</button>
+</form>
 
 <!-- ============ QUÉ OFRECEMOS ============ -->
 <section class="perks" aria-labelledby="perks-t">
@@ -113,7 +116,7 @@
     <div class="sec-head">
       <span class="plume rise" data-i18n="nav.apts">Apartamentos</span>
       <h2 class="section-title rise" data-i18n="sec.apts.title">Elige dónde posarte</h2>
-      <p class="section-lead rise" data-i18n="sec.apts.lead">Tres casas, tres caracteres. Cada edificio tiene su propio estilo: entra en el que más te guste y elige el piso que prefieras dentro.</p>
+      <p class="section-lead rise" data-i18n="sec.apts.lead">Cuatro casas, cuatro caracteres. Cada edificio tiene su propio estilo: entra en el que más te guste y elige el piso que prefieras dentro.</p>
     </div>
     <div class="bgrid" id="bgrid"></div>
   </div>
@@ -277,10 +280,10 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="plume rise" data-i18n="nav.reach">Cómo llegar</span>
-      <h2 class="section-title rise" data-i18n="sec.reach.title">Tres direcciones en Lloret</h2>
+      <h2 class="section-title rise" data-i18n="sec.reach.title">Cuatro direcciones en Lloret</h2>
     </div>
     <div class="reach__grid">
-      <div class="map rise" id="map" role="region" data-i18n-attr="aria-label:aria.map" aria-label="Mapa con las tres ubicaciones"></div>
+      <div class="map rise" id="map" role="region" data-i18n-attr="aria-label:aria.map" aria-label="Mapa con las cuatro ubicaciones"></div>
       <div class="locs" id="locs"></div>
     </div>
     <ul class="transport">
@@ -308,6 +311,7 @@
           <li><a href="breeze.html" data-wing data-i18n="b.breeze.full">Aparthotel Breeze</a></li>
           <li><a href="pare-claret.html" data-wing>Pare Claret</a></li>
           <li><a href="fenals.html" data-wing>Fenals</a></li>
+          <li><a href="madagascar.html" data-wing>Madagascar</a></li>
         </ul>
       </div>
       <div>
@@ -316,6 +320,7 @@
           <li>Carrer Pare Claret, 16</li>
           <li>Carrer Emili Martínez, 8</li>
           <li>Av. Passapera, 1 · Fenals</li>
+          <li>Carrer dels Pescadors, 5</li>
           <li>17310 Lloret de Mar (Girona)</li>
         </ul>
       </div>

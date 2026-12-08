@@ -13,7 +13,13 @@ PH.CONTACT = {
 /* Certificado de registro de la marca: se abre al pulsar cualquier ® junto al nombre */
 PH.TRADEMARK_URL = 'https://parrotshouse.eu/static/files/%D0%A0%D0%B0%D0%B7%D1%80%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BE%20%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D0%B8.pdf';
 
-/* Edificios. mapGroup agrupa los que comparten ubicación en el mapa. */
+/* «Cómo llegar»: ruta de Google Maps hasta la ficha exacta de cada casa. La dueña pasó sus enlaces (dic. 2026)
+   porque con las coordenadas la ruta no llegaba bien: destination es el texto de su enlace y destination_place_id,
+   la ficha de Google (Fenals no tiene ficha propia: su enlace es solo la dirección). */
+PH.gRoute = (q, placeId) =>
+  `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}${placeId ? `&destination_place_id=${placeId}` : ''}`;
+
+/* Edificios. mapGroup agrupa los que comparten ubicación en el mapa. maps = enlace que pasó la dueña. */
 PH.BUILDINGS = {
   breeze: {
     id: 'breeze', name: 'Breeze', kind: 'Aparthotel de playa',
@@ -23,6 +29,8 @@ PH.BUILDINGS = {
     lat: 41.69932, lng: 2.84826, mapGroup: 'centro-playa',
     perks: ['A 1 minuto (50 m) de las playas del centro de Lloret', 'Parking gratis'],
     cover: 'assets/img/apt/19/01.jpg',
+    maps: 'https://maps.app.goo.gl/3JYGaDw45qrgPdaF6',
+    route: PH.gRoute("Breeze Aparthotel, Carrer d'Emili Martinez Passapera, 8, 17310 Lloret de Mar, Girona", 'ChIJoVFxmDAXuxIRQE0qfBoIOWU'),
   },
   pareclaret: {
     id: 'pareclaret', name: 'Pare Claret', kind: 'Apartamentos en el centro',
@@ -32,6 +40,8 @@ PH.BUILDINGS = {
     lat: 41.70285, lng: 2.8564, mapGroup: 'pareclaret',
     perks: ['A 2 minutos de la playa', 'Parking subterráneo', 'Terrazas', 'Centro de Lloret', 'Wifi gratis'],
     cover: 'assets/img/apt/2/01.jpg',
+    maps: 'https://maps.app.goo.gl/6kUarb3XAgaz6fF19',
+    route: PH.gRoute('Parrot’s House, Carrer Pare Claret, 16, 17310 Lloret de Mar, Girona', 'ChIJ63_BIagXuxIRCkuRTZAvf1Q'),
   },
   fenals: {
     id: 'fenals', name: 'Fenals', kind: 'Apartamentos con piscina',
@@ -41,15 +51,34 @@ PH.BUILDINGS = {
     lat: 41.695985, lng: 2.829109, mapGroup: 'fenals',
     perks: ['Piscina', 'Parking subterráneo', 'Zona tranquila', 'Ideal familias'],
     cover: 'assets/img/apt/15/01.jpg',
+    maps: 'https://maps.app.goo.gl/YGCmZNdWjqw9GcPu9',
+    route: PH.gRoute('Av. Passapera, 1, 17310 Lloret de Mar, Girona'),
+  },
+  // Novedad (dic. 2026). Todavía sin fotos: en su lugar va una ilustración (assets/img/madagascar.svg)
+  madagascar: {
+    id: 'madagascar', name: 'Madagascar', kind: 'Apartamentos junto al paseo', isNew: true,
+    page: 'madagascar.html', theme: 'madagascar',
+    tagline: 'Apartamentos llenos de luz natural a solo unos pasos de las olas turquesa de la playa de Lloret.',
+    address: 'Carrer dels Pescadors, 5 · Lloret de Mar',
+    lat: 41.69978, lng: 2.84984, mapGroup: 'madagascar',
+    perks: ['A 70 m de la playa de Lloret', 'Wifi gratis', 'Se admiten mascotas', 'Ambiente privado'],
+    cover: 'assets/img/madagascar.svg', noPhotos: true,
+    maps: 'https://maps.app.goo.gl/2DtQazaGmJ64gbJn9',
+    route: PH.gRoute('Apartamentos “Madagascar” de Parrot’s House, Carrer dels Pescadors, 5, 17310 Lloret de Mar, Girona', 'ChIJzQKwdJAXuxIRVYJJLahpJPs'),
   },
 };
 
-/* Ubicaciones del mapa (3 puntos) */
+/* Ubicaciones del mapa (4 puntos: una por edificio) */
 PH.LOCATIONS = [
   { id: 'pareclaret', title: "Parrot's House Pare Claret", buildings: ['pareclaret'], lat: 41.70285, lng: 2.8564, address: 'Carrer Pare Claret, 16, 17310 Lloret de Mar' },
   { id: 'centro-playa', title: "Aparthotel Breeze by Parrot's House", buildings: ['breeze'], lat: 41.69932, lng: 2.84826, address: 'Carrer Emili Martínez, 8, 17310 Lloret de Mar' },
   { id: 'fenals', title: "Parrot's House Fenals", buildings: ['fenals'], lat: 41.695985, lng: 2.829109, address: 'Av. Passapera, 1, 17310 Lloret de Mar' },
+  { id: 'madagascar', title: "Parrot's House Madagascar", buildings: ['madagascar'], lat: 41.69978, lng: 2.84984, address: 'Carrer dels Pescadors, 5, 17310 Lloret de Mar' },
 ];
+
+/* Total de apartamentos que se anuncia en la portada (dato de la dueña, dic. 2026: 20 entre los cuatro edificios).
+   Ojo: en PH.APTS hay 19 (Madagascar tiene 4 tipos de piso); si algún tipo tiene dos pisos, falta añadirlo abajo. */
+PH.TOTAL_APTS = 20;
 
 /* Pisos. base = precio/noche en temporada baja (simulación). */
 PH.APTS = [
@@ -87,11 +116,25 @@ PH.APTS = [
     note: 'Salón gris con chaise longue, cocina abierta y terraza con vistas a los pinos.', photos: 10 },
   { id: 15, b: 'fenals', name: 'LUX 2', m2: 51, beds: 1, cap: 4, base: 50,
     note: 'Sofá rojo, comedor nórdico y gran balcón sobre el jardín y la piscina.', photos: 10 },
+  // Madagascar (Carrer dels Pescadors, 5), según la dueña (dic. 2026). Sin fotos todavía (photos: 0).
+  // beds: 0 = estudio. amen = lo que tiene cada piso (claves de AMENITY en building.js).
+  // ⚠️ Precios SIN CONFIRMAR: la dueña no los ha dado; son una simulación como los del resto
+  { id: 20, b: 'madagascar', name: 'Estudio 1', nameKey: 'apt.studio', no: 1, m2: 20, beds: 0, cap: 2, base: 45, photos: 0,
+    amen: ['wifi', 'kitchenB', 'linen', 'nosmoke', 'couples'] },
+  { id: 21, b: 'madagascar', name: 'Estudio 2', nameKey: 'apt.studio', no: 2, m2: 28, beds: 0, cap: 3, base: 50, photos: 0,
+    amen: ['wifi', 'kitchenB', 'linen', 'nosmoke'] },
+  { id: 22, b: 'madagascar', name: 'Apartamento de 2 habitaciones', nameKey: 'apt.twobed', m2: 44, beds: 2, cap: 6, base: 70, photos: 0,
+    amen: ['wifi', 'kitchen', 'tv', 'linen', 'kids', 'nosmoke'] },
+  { id: 23, b: 'madagascar', name: 'Apartamento con solárium', nameKey: 'apt.solarium', m2: 44, beds: 2, cap: 6, base: 75, photos: 0,
+    amen: ['solarium', 'wifi', 'kitchen', 'tv', 'linen', 'kids', 'nosmoke'] },
 ];
 
 PH.aptById = (id) => PH.APTS.find((a) => a.id === Number(id));
 PH.aptsOf = (b) => PH.APTS.filter((a) => a.b === b);
-PH.photo = (a, n, small) => `assets/img/apt/${a.id}/${String(n).padStart(2, '0')}${small ? '-s' : ''}.jpg`;
+// Pisos sin fotos (Madagascar, por ahora): la ilustración de su edificio
+PH.photo = (a, n, small) => (a.photos
+  ? `assets/img/apt/${a.id}/${String(n).padStart(2, '0')}${small ? '-s' : ''}.jpg`
+  : PH.BUILDINGS[a.b].cover);
 
 /* ---------- Precios y disponibilidad simulados ---------- */
 PH.season = (d) => {
@@ -119,6 +162,7 @@ PH.REVIEWS_URL = 'https://raw.githubusercontent.com/tomaevmiron/parrot-s-house/r
 PH.GOOGLE = {
   breeze: 'https://www.google.com/maps/place/?q=place_id:ChIJoVFxmDAXuxIRQE0qfBoIOWU',
   pareclaret: 'https://www.google.com/maps/place/?q=place_id:ChIJ63_BIagXuxIRCkuRTZAvf1Q',
+  madagascar: 'https://www.google.com/maps/place/?q=place_id:ChIJzQKwdJAXuxIRVYJJLahpJPs',
 };
 
 /* Ocupación pseudoaleatoria y estable por piso y fecha */
@@ -175,12 +219,13 @@ PH.CATS = {
 };
 
 /* Playa más cercana de cada casa: los minutos y metros que da la dueña (dic. 2026) sustituyen al cálculo.
-   Breeze: playas del centro, 1 min / 50 m · Pare Claret: playas del centro, 2 min · Fenals: playa de Fenals, 2 min / 200 m.
-   Sin «m», la web enseña solo los minutos. */
+   Breeze: playas del centro, 1 min / 50 m · Pare Claret: playas del centro, 2 min · Fenals: playa de Fenals, 2 min / 200 m ·
+   Madagascar: playa de Lloret, 70 m. Sin «m», la web enseña solo los minutos. */
 PH.BEACH = {
   breeze: { n: 'Platja de Lloret', min: 1, m: 50, center: true },
   pareclaret: { n: 'Sa Caleta', min: 2, center: true },
   fenals: { n: 'Platja de Fenals', min: 2, m: 200 },
+  madagascar: { n: 'Platja de Lloret', min: 1, m: 70 },
 };
 
 /* Distancia real aproximada a pie (línea recta × 1.25). «a» es un edificio o una ubicación del mapa */
@@ -234,6 +279,11 @@ PH.ICONS = {
   lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
   whatsapp: '<path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 1c-1.2-.5-2.5-1.8-3-3l1-1-1-2z"/>',
+  // Madagascar
+  paw: '<circle cx="6.5" cy="10" r="1.9"/><circle cx="10" cy="5.8" r="1.9"/><circle cx="14.5" cy="5.8" r="1.9"/><circle cx="18" cy="10" r="1.9"/><path d="M12.2 11.5c-2.8 0-5.7 4.2-5.7 6.6 0 1.5 1.1 2.1 2.3 2.1 1.4 0 2-.8 3.4-.8s2 .8 3.4.8c1.2 0 2.3-.6 2.3-2.1 0-2.4-2.9-6.6-5.7-6.6z"/>',
+  heart: '<path d="M12 20.2s-8-4.8-8-10.4A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 8 2.6c0 5.6-8 10.4-8 10.4z"/>',
+  sun: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
+  key: '<circle cx="8" cy="15" r="4.5"/><path d="M11.3 11.7L20 3M16.5 6.5l2.5 2.5M14 9l2 2"/>',
 };
 PH.icon = (name, cls = '') =>
   `<svg class="ico ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PH.ICONS[name] || ''}</svg>`;

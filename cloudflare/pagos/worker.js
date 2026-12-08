@@ -36,6 +36,11 @@ const APTS = {
   9: { name: 'Sun Day', b: 'Pare Claret', cap: 4, base: 40 },
   11: { name: 'LUX 1', b: 'Fenals', cap: 4, base: 50 },
   15: { name: 'LUX 2', b: 'Fenals', cap: 4, base: 50 },
+  // Madagascar (dic. 2026): precios sin confirmar por la dueña
+  20: { name: 'Estudio 1', b: 'Madagascar', cap: 2, base: 45 },
+  21: { name: 'Estudio 2', b: 'Madagascar', cap: 3, base: 50 },
+  22: { name: 'Apartamento de 2 habitaciones', b: 'Madagascar', cap: 6, base: 70 },
+  23: { name: 'Apartamento con solárium', b: 'Madagascar', cap: 6, base: 75 },
 };
 const CLEANING = 40;          // € por estancia
 const TOURIST_TAX = 1.1;      // € por persona y noche, máximo 7 noches

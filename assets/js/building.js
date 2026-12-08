@@ -13,7 +13,17 @@
     breeze: [['beach', t('am.beach')]],
     pareclaret: [['parking', t('am.parking')], ['beach', t('am.beach2')]],
     fenals: [['pool', t('am.pool')], ['parking', t('am.parking')], ['family', t('perk.family')]],
+    madagascar: [['beach', t('am.beach70')], ['paw', t('am.pets')], ['key', t('am.private')], ['crib', t('am.kidbeds')]],
   };
+  // Lo propio de cada piso (Madagascar: la dueña dio la lista piso a piso, PH.APTS[].amen)
+  const AMENITY = {
+    wifi: ['wifi', 'perk.wifi'], kitchenB: ['kitchen', 'am.kitchenB'], kitchen: ['kitchen', 'am.kitchen'], tv: ['tv', 'am.tv'],
+    linen: ['towel', 'perk.linen'], nosmoke: ['nosmoke', 'am.nosmoke'], couples: ['heart', 'am.couples'],
+    kids: ['family', 'am.kids'], solarium: ['sun', 'am.solarium'],
+  };
+  const amenOf = (a) => (a.amen
+    ? [...a.amen.map((k) => [AMENITY[k][0], t(AMENITY[k][1])]), ...AMEN[bid]]
+    : [...AMEN[bid], ...AMEN.common]);
   const HERO_IMGS = {
     breeze: [PH.photo(PH.aptById(19), 1), PH.photo(PH.aptById(17), 1, true), PH.photo(PH.aptById(18), 1, true)],
     pareclaret: [PH.photo(PH.aptById(2), 1), PH.photo(PH.aptById(4), 1, true), PH.photo(PH.aptById(3), 8, true)],
@@ -26,40 +36,47 @@
 
   /* ---------- HERO ---------- */
   const min = PH.minPrice(apts);
-  // la dirección lleva directamente a Google Maps con la ruta («Cómo llegar») hasta el edificio
-  const mapUrl = `https://www.google.com/maps/dir/?api=1&destination=${B.lat},${B.lng}`;
+  // la dirección lleva directamente a Google Maps con la ruta («Cómo llegar») hasta la ficha que dio la dueña
+  const mapUrl = B.route;
   // olas en lugar del sol (Breeze); cada línea se desplaza una longitud de onda (40) y vuelve a empezar sin saltos
   const wave = (y) => `M-40 ${y} q10 -8 20 0${' t20 0'.repeat(11)}`;
   const DECO = {
     breeze: `<svg viewBox="0 0 160 60">${[10, 30, 50].map((y, i) => `<path class="wv wv--${i + 1}" d="${wave(y)}"/>`).join('')}</svg>`,
   };
+  // Sin fotos todavía (Madagascar): una sola ilustración grande en lugar del collage de fotos
+  const media = B.noPhotos
+    ? `<figure class="bh__ph bh__ph--ill"><img src="${B.cover}" alt="${B.name} · ${B.kind}"></figure>`
+    : HERO_IMGS[bid].map((src, i) => `<figure class="bh__ph bh__ph--${i + 1}"><img src="${src}" alt="${B.name} · ${B.kind}" ${i ? 'loading="lazy"' : ''}></figure>`).join('');
+  // Petición de la dueña (dic. 2026): sin el número de pisos de cada casa, solo «desde X €/noche»
   $('#bh').innerHTML = `
     <div class="wrap bh__grid">
       <div class="bh__text">
         <a class="bh__back" href="index.html#apartamentos" data-wing>${PH.icon('back')} ${t('bh.back')}</a>
-        <span class="bh__kind">${B.kind} · Parrot's House</span>
+        <span class="bh__kind">${B.isNew ? `<b class="bh__new">${t('badge.new')}</b> ` : ''}${B.kind} · Parrot's House</span>
         <h1 class="bh__name">${B.name}</h1>
         <p class="bh__about">${t('about.' + bid)}</p>
         <a class="bh__addr" href="${mapUrl}" target="_blank" rel="noopener" title="${t('loc.route')}">${PH.icon('pin')} <span>${B.address}</span> <b class="bh__route">${t('nav.reach')} ${PH.icon('arrow')}</b></a>
         <div class="bh__row">
           <a class="btn bh__btn" href="#pisos">${t('bh.choose')} ${PH.icon('arrow')}</a>
-          <span class="bh__from"><b>${apts.length}</b> ${tn('u.flats', apts.length)} · ${t('u.from')} <b>${PH.eur(min)}</b>${t('u.perNight')}</span>
+          <span class="bh__from">${t('u.from')} <b>${PH.eur(min)}</b>${t('u.perNight')}</span>
         </div>
       </div>
       <div class="bh__media">
-        ${HERO_IMGS[bid].map((src, i) => `<figure class="bh__ph bh__ph--${i + 1}"><img src="${src}" alt="${B.name} · ${B.kind}" ${i ? 'loading="lazy"' : ''}></figure>`).join('')}
+        ${media}
         <span class="bh__deco" aria-hidden="true">${DECO[bid] || ''}</span>
       </div>
     </div>`;
 
   /* ---------- SELECTOR ---------- */
   // Breeze y Pare Claret: las mismas tarjetas en dos columnas, cada casa con su estilo.
-  // A la izquierda, el número del piso (Breeze) o su flor (Pare Claret; luego irá ahí la foto del piso)
+  // A la izquierda, el número del piso (Breeze), su flor (Pare Claret; luego irá ahí la foto del piso)
+  // o un sol con su número (Madagascar: los pisos llenos de luz)
   const BLOOM = '<span class="flower__bloom" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></span>';
+  const SUN = (n) => `<span class="sunno" aria-hidden="true"><b>${n}</b></span>`;
   function listHTML() {
-    return `<div class="plist">${apts.map((a) => `
+    return `<div class="plist">${apts.map((a, i) => `
       <button type="button" class="pitem" data-id="${a.id}"${a.swatch ? ` style="--sw:${a.swatch}"` : ''}>
-        <span class="pitem__no">${a.code || BLOOM}</span>
+        <span class="pitem__no">${a.code || (bid === 'madagascar' ? SUN(i + 1) : BLOOM)}</span>
         <span class="pitem__n">${a.name}</span>
         <span class="pitem__m">${PH.aptMeta(a)}</span>
         <span class="pitem__p">${t('u.from')} ${PH.eur(a.base)}</span>
@@ -82,29 +99,31 @@
 
   /* ---------- DETALLE DEL PISO ---------- */
   let cur = null, photoIdx = 1;
-  const amen = [...AMEN[bid], ...AMEN.common];
 
   function renderDetail(a, animate) {
     cur = a; photoIdx = 1;
     const i = apts.indexOf(a);
     const prev = apts[(i - 1 + apts.length) % apts.length], next = apts[(i + 1) % apts.length];
     const pd = $('#pd');
-    const html = `
-      <div class="pd__gal">
+    // sin fotos (Madagascar, por ahora): la ilustración del edificio y el aviso «Fotos muy pronto»
+    const gallery = a.photos ? `
         <button type="button" class="pd__main" aria-label="${t('pd.zoom')}"><img src="${PH.photo(a, 1)}" alt="${a.name} · ${t('pd.photo', { n: 1 })}"></button>
         <div class="pd__thumbs">${Array.from({ length: a.photos }, (_, k) =>
-          `<button type="button" data-k="${k + 1}" class="${k === 0 ? 'is-on' : ''}" aria-label="${t('pd.photo', { n: k + 1 })}"><img src="${PH.photo(a, k + 1, true)}" alt="" loading="lazy"></button>`).join('')}</div>
+          `<button type="button" data-k="${k + 1}" class="${k === 0 ? 'is-on' : ''}" aria-label="${t('pd.photo', { n: k + 1 })}"><img src="${PH.photo(a, k + 1, true)}" alt="" loading="lazy"></button>`).join('')}</div>`
+      : `<figure class="pd__soon"><img src="${PH.photo(a, 1)}" alt=""><figcaption>${PH.icon('sun')} ${t('pd.soon')}</figcaption></figure>`;
+    const html = `
+      <div class="pd__gal">${gallery}
       </div>
       <div class="pd__info">
-        <span class="pd__code">${B.name} · ${String(i + 1).padStart(2, '0')}/${String(apts.length).padStart(2, '0')}</span>
+        <span class="pd__code">${B.name}</span>
         <h2 class="pd__name">${a.name}</h2>
         ${noNote ? '' : `<p class="pd__note">${a.note}</p>`}
         <dl class="pd__specs">
           <div>${PH.icon('size')}<dt>${t('spec.size')}</dt><dd>${a.m2} m²</dd></div>
-          <div>${PH.icon('bed')}<dt>${t('spec.beds')}</dt><dd>${a.beds}</dd></div>
+          <div>${PH.icon('bed')}<dt>${t('spec.beds')}</dt><dd>${a.beds || t('u.studio')}</dd></div>
           <div>${PH.icon('users')}<dt>${t('q.guests')}</dt><dd>${a.cap}</dd></div>
         </dl>
-        <ul class="pd__amen">${amen.map(([ic, label]) => `<li>${PH.icon(ic)}${label}</li>`).join('')}</ul>
+        <ul class="pd__amen">${amenOf(a).map(([ic, label]) => `<li>${PH.icon(ic)}${label}</li>`).join('')}</ul>
         <div class="pd__ctas">
           <a class="btn pd__book" href="index.html?apt=${a.id}#reserva" data-wing>${t('pd.book', { name: a.name })} ${PH.icon('arrow')}</a>
         </div>
@@ -154,7 +173,7 @@
   /* ---------- Visor de fotos ---------- */
   const lb = $('#lb');
   function lbShow() { $('img', lb).src = PH.photo(cur, photoIdx); $('.lb__c', lb).textContent = `${cur.name} · ${photoIdx}/${cur.photos}`; }
-  function openLB() { lbShow(); lb.hidden = false; requestAnimationFrame(() => lb.classList.add('is-on')); document.body.style.overflow = 'hidden'; $('.lb__x', lb).focus(); }
+  function openLB() { if (!cur.photos) return; lbShow(); lb.hidden = false; requestAnimationFrame(() => lb.classList.add('is-on')); document.body.style.overflow = 'hidden'; $('.lb__x', lb).focus(); }
   function closeLB() { lb.classList.remove('is-on'); document.body.style.overflow = ''; setTimeout(() => { lb.hidden = true; }, 250); }
   function stepLB(d) { photoIdx = ((photoIdx - 1 + d + cur.photos) % cur.photos) + 1; lbShow(); setPhoto(photoIdx); }
   $('.lb__x', lb).addEventListener('click', closeLB);

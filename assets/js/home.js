@@ -100,10 +100,10 @@
   })();
 
   /* =====================================================
-     2 · SERVICIOS (con las cifras clave como iconos: nº de apartamentos, 3 ubicaciones…)
+     2 · SERVICIOS (con las cifras clave como iconos: 20 apartamentos, 4 ubicaciones…)
      ===================================================== */
   const PERKS = [
-    ['home', 'fact.apts', String(PH.APTS.length)], ['pin', 'fact.locs', '3'], ['beach', 'fact.beach', '2'], ['clock', 'fact.care', '24/7'],
+    ['home', 'fact.apts', String(PH.TOTAL_APTS)], ['pin', 'fact.locs', String(PH.LOCATIONS.length)], ['beach', 'fact.beach', '2'], ['clock', 'fact.care', '24/7'],
     ['parking', 'perk.parking'], ['wifi', 'perk.wifi'], ['family', 'perk.family'], ['plane', 'perk.transfer'],
     ['crib', 'perk.crib'], ['towel', 'perk.linen'], ['nosmoke', 'perk.nosmoke'],
   ];
@@ -113,18 +113,20 @@
   /* =====================================================
      3 · EDIFICIOS (cada tarjeta con su mini diseño)
      ===================================================== */
-  const order = ['breeze', 'pareclaret', 'fenals'];
+  // Madagascar, la novedad (dic. 2026), va primero y a todo el ancho; debajo, las otras tres
+  const order = ['madagascar', 'breeze', 'pareclaret', 'fenals'];
   const deco = {
     breeze: '<svg class="bc-sun" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="22"/><g>' +
       Array.from({ length: 12 }, (_, i) => `<line x1="50" y1="12" x2="50" y2="22" transform="rotate(${i * 30} 50 50)"/>`).join('') + '</g></svg>',
     pareclaret: '<span class="bc-blob" aria-hidden="true"></span>',
     fenals: '',   // la ola cortaba la foto a lo ancho; con la foto enmarcada como en Pare Claret ya no hace falta
+    madagascar: '<span class="bc-rays" aria-hidden="true"></span>',
   };
   $('#bgrid').innerHTML = order.map((id, k) => {
     const b = PH.BUILDINGS[id], apts = PH.aptsOf(id);
     return `
-    <a class="bcard bcard--${id} rise" style="--d:${k * 0.08}s" href="${b.page}" data-wing>
-      <div class="bcard__media"><img src="${b.cover}" alt="${b.name} · ${b.kind}" loading="lazy"></div>
+    <a class="bcard bcard--${id}${b.isNew ? ' bcard--feature' : ''} rise" style="--d:${k * 0.08}s" href="${b.page}" data-wing>
+      <div class="bcard__media"><img src="${b.cover}" alt="${b.name} · ${b.kind}" loading="lazy">${b.isNew ? `<span class="bcard__new">${t('badge.new')}</span>` : ''}</div>
       <div class="bcard__body">
         <span class="bcard__kind">${b.kind}</span>
         <h3 class="bcard__name">${b.name}</h3>
@@ -146,6 +148,7 @@
     { id: 'pareclaret', label: 'Pare Claret', sub: t('origin.centro') },
     { id: 'centro-playa', label: 'Breeze', sub: t('origin.playa') },
     { id: 'fenals', label: 'Fenals', sub: t('origin.piscina') },
+    { id: 'madagascar', label: 'Madagascar', sub: t('origin.paseo') },
   ];
   const PHOTOS = {
     all: ['05', t('cap.all')],
@@ -225,7 +228,7 @@
   const st = { b: '', guests: 2, apt: null, in: null, out: null, month: new Date(today.getFullYear(), today.getMonth(), 1), step: 1, pm: 'card' };
   const MIN_N = 2;
 
-  const BLABEL = { '': t('bk.all'), breeze: 'Breeze', pareclaret: 'Pare Claret', fenals: 'Fenals' };
+  const BLABEL = { '': t('bk.all'), breeze: 'Breeze', pareclaret: 'Pare Claret', fenals: 'Fenals', madagascar: 'Madagascar' };
   $('#bk-bfilter').innerHTML = Object.entries(BLABEL).map(([k, v]) =>
     `<button type="button" data-b="${k}" aria-pressed="${k === st.b}">${v}</button>`).join('');
 
@@ -605,7 +608,7 @@
   $('#rev-next').addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
 
   /* =====================================================
-     7 · CÓMO LLEGAR — mapa con las 3 ubicaciones
+     7 · CÓMO LLEGAR — mapa con las 4 ubicaciones
      ===================================================== */
   $('#locs').innerHTML = PH.LOCATIONS.map((l, i) => `
     <article class="loc rise" style="--d:${i * 0.08}s" data-loc="${l.id}" tabindex="0">
@@ -615,7 +618,7 @@
         <p>${PH.icon('pin')} ${l.address}</p>
         <div class="loc__links">
           ${l.buildings.map((b) => `<a href="${PH.BUILDINGS[b].page}" data-wing>${PH.BUILDINGS[b].name}</a>`).join('')}
-          <a href="https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}" target="_blank" rel="noopener">${t('loc.route')} ${PH.icon('arrow')}</a>
+          <a href="${PH.BUILDINGS[l.buildings[0]].route}" target="_blank" rel="noopener">${t('loc.route')} ${PH.icon('arrow')}</a>
         </div>
       </div>
     </article>`).join('');

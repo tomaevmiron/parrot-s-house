@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Madagascar · Parrot's House">
+  <!-- Ilustración de Madagascar mientras no hay fotos: luz de día, baobabs y las olas turquesa de la playa de Lloret -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff4dc"/>
+      <stop offset=".62" stop-color="#ffe2a6"/>
+      <stop offset="1" stop-color="#ffcb86"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd76a" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#ffd76a" stop-opacity="0"/>
+    </radialGradient>
+    <g id="baobab" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke="none" d="M168 448C160 400 165 330 178 262h44c13 68 18 138 10 186z"/>
+      <g fill="none" stroke-width="9">
+        <path d="M182 268c-12-26-32-38-54-44M190 264c-4-26-12-48-22-66M200 264c1-24 2-46 4-70M210 264c6-26 16-46 28-62M218 268c14-24 34-34 56-38"/>
+      </g>
+      <g fill="none" stroke-width="6">
+        <path d="M128 224l-16-10M128 224l-8 14M168 198l-10-12M204 194l-6-14M204 194l10-12M238 202l12-12M274 230l16-8M274 230l10 12"/>
+      </g>
+      <g stroke="none">
+        <ellipse cx="108" cy="209" rx="17" ry="9"/><ellipse cx="118" cy="242" rx="12" ry="7"/>
+        <ellipse cx="155" cy="181" rx="15" ry="9"/><ellipse cx="197" cy="175" rx="13" ry="8"/>
+        <ellipse cx="217" cy="179" rx="13" ry="8"/><ellipse cx="253" cy="186" rx="16" ry="9"/>
+        <ellipse cx="294" cy="219" rx="17" ry="9"/><ellipse cx="287" cy="245" rx="12" ry="7"/>
+      </g>
+    </g>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#sky)"/>
+
+  <!-- sol con rayos -->
+  <circle cx="540" cy="250" r="190" fill="url(#halo)"/>
+  <g fill="#f6b72d" opacity=".5">
+    <rect x="536" y="96" width="8" height="46" rx="4"/>
+    <rect x="536" y="96" width="8" height="46" rx="4" transform="rotate(20 540 250)"/>
+    <rect x="536" y="96" width="8" height="46" rx="4" transform="rotate(40 540 250)"/>
+    <rect x="536" y="96" width="8" height="46" rx="4" transform="rotate(60 540 250)"/>
+    <rect x="536" y="96" width="8" height="46" rx="4" transform="rotate(80 540 250)"/>
+    <rect x="536" y="96" width="8" height="46" rx="4" transform="rotate(100 540 250)"/>
+    <rect x="536" y="96" width="8" height="46" rx="4" transform="rotate(120 540 250)"/>
+    <rect x="536" y="96" width="8" height="46" rx="4" transform="rotate(140 540 250)"/>
+    <rect x="536" y="96" width="8" height="46" rx="4" transform="rotate(160 540 250)"/>
+    <rect x="536" y="96" width="8" height="46" rx="4" transform="rotate(180 540 250)"/>
+    <rect x="536" y="96" width="8" height="46" rx="4" transform="rotate(200 540 250)"/>
+    <rect x="536" y="96" width="8" height="46" rx="4" transform="rotate(220 540 250)"/>
+    <rect x="536" y="96" width="8" height="46" rx="4" transform="rotate(240 540 250)"/>
+    <rect x="536" y="96" width="8" height="46" rx="4" transform="rotate(260 540 250)"/>
+    <rect x="536" y="96" width="8" height="46" rx="4" transform="rotate(280 540 250)"/>
+    <rect x="536" y="96" width="8" height="46" rx="4" transform="rotate(300 540 250)"/>
+    <rect x="536" y="96" width="8" height="46" rx="4" transform="rotate(320 540 250)"/>
+    <rect x="536" y="96" width="8" height="46" rx="4" transform="rotate(340 540 250)"/>
+  </g>
+  <circle cx="540" cy="250" r="80" fill="#f6b72d"/>
+  <circle cx="540" cy="250" r="80" fill="none" stroke="#fbcf5e" stroke-width="10" opacity=".7"/>
+
+  <!-- dos aves -->
+  <g fill="none" stroke="#5b2a4f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M366 150q10-10 20 0q10-10 20 0"/>
+    <path d="M420 120q7-7 14 0q7-7 14 0"/>
+  </g>
+
+  <!-- mar turquesa -->
+  <path fill="#48c6cf" d="M0 418q50-16 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0V600H0z"/>
+  <g fill="#ffe08a" opacity=".85">
+    <rect x="486" y="430" width="108" height="6" rx="3"/>
+    <rect x="506" y="446" width="68" height="5" rx="2.5"/>
+    <rect x="522" y="461" width="36" height="5" rx="2.5"/>
+  </g>
+  <path fill="#22a7b8" d="M0 476q50-15 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0V600H0z"/>
+  <path fill="#0f8aa0" d="M0 532q50-14 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0V600H0z"/>
+  <g fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".7">
+    <path d="M560 470q25-9 50 0M650 470q25-9 50 0M610 527q25-9 50 0M720 527q25-9 50 0"/>
+  </g>
+
+  <!-- playa y baobabs -->
+  <path fill="#f6d39c" d="M0 468c150-22 300-10 430 50 36 17 52 46 50 82H0z"/>
+  <path fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75" d="M8 466c150-22 300-10 430 50"/>
+  <use href="#baobab" color="#8a4b75" transform="translate(328 494) scale(.56) translate(-200 -448)"/>
+  <use href="#baobab" color="#5b2a4f" transform="translate(0 48)"/>
+</svg>

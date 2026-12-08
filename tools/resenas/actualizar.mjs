@@ -26,6 +26,7 @@ const PER_PLACE = 20; // reseñas más recientes que se piden de cada ficha en c
 const PLACES = [
   { b: 'breeze', place_id: 'ChIJoVFxmDAXuxIRQE0qfBoIOWU' },     // Breeze Aparthotel by Parrot's House
   { b: 'pareclaret', place_id: 'ChIJ63_BIagXuxIRCkuRTZAvf1Q' }, // Parrot's House (Carrer Pare Claret, 16)
+  { b: 'madagascar', place_id: 'ChIJzQKwdJAXuxIRVYJJLahpJPs' }, // Apartamentos «Madagascar» (Carrer dels Pescadors, 5)
 ];
 
 if (!KEY) {
