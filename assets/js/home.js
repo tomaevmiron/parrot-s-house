@@ -126,18 +126,27 @@
     [[160, 6, 26, 13, 'bc-wave--3'], [120, 5, 38, 9, 'bc-wave--2'], [200, 7, 50, 7, 'bc-wave--1']].map(([p, amp, y, s, c], i) =>
       `<g class="bc-bob" style="animation-delay:${-i * 1.3}s"><path class="bc-wave ${c}" style="--p:${p}px;animation-duration:${s}s" d="${wave(p, amp, y)}"/></g>`).join('') +
     '</svg>';
-  // Pare Claret: un campo de flores que se mecen (amapolas, margaritas, flores terracota)
-  const FL = [['#d42a24', '#2a1b20'], ['#fffaf2', '#f2b33d'], ['#e07a3f', '#7a3f1e'], ['#f2b33d', '#b5532b'], ['#ef8f86', '#f6d36b']];
-  const flower = (k) => {
-    const x = 12 + k * 25 + ((k * 37) % 11), h = 24 + ((k * 53) % 22), r = 3.6 + ((k * 13) % 3) * .7, [pet, mid] = FL[(k * 7) % 5];
-    const petals = [0, 72, 144, 216, 288].map((a) => `<ellipse cx="0" cy="${-r}" rx="${r * .62}" ry="${r}" transform="rotate(${a})"/>`).join('');
-    return `<g transform="translate(${x} 70)"><g class="bc-fl" style="animation-delay:${-((k * 0.7) % 4).toFixed(2)}s">` +
-      `<path class="bc-fl__stem" d="M0 0q${k % 2 ? 3 : -3} ${-h / 2} 0 ${-h}"/><ellipse class="bc-fl__leaf" cx="${k % 2 ? 4 : -4}" cy="${-h * .35}" rx="4" ry="1.8" transform="rotate(${k % 2 ? -30 : 30} ${k % 2 ? 4 : -4} ${-h * .35})"/>` +
-      `<g transform="translate(0 ${-h})" fill="${pet}">${petals}<circle r="${r * .55}" fill="${mid}"/></g></g></g>`;
+  // Pare Claret: campo de flores en silueta botánica, de un solo tono terracota y translúcido.
+  // Solo flores (amapolas, tulipanes, margaritas, campanillas), en dos filas para que se vea poblado;
+  // la versión de colores se veía infantil y la dueña lo quiere más serio.
+  const HEAD = {
+    poppy: '<path d="M-5.5 0C-7-6-4.5-9.5-2-8.5L0-5.5L2-8.5C4.5-9.5 7-6 5.5 0Q0 3.5-5.5 0Z"/>',
+    tulip: '<path d="M-4 0C-5-5-4.4-9-3-11.5L-1.2-7.2L0-12L1.2-7.2L3-11.5C4.4-9 5-5 4 0Q0 2.6-4 0Z"/>',
+    daisy: [0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<ellipse cy="-4.2" rx="1.25" ry="3.4" fill-opacity=".75" transform="rotate(${a})"/>`).join('') + '<circle r="2"/>',
+    bell: '<path d="M-1 0q-1 1-3 1.5C-3.4 4-4.6 7-5.4 8.6L5.4 8.6C4.6 7 3.4 4 4 1.5Q1 1 1 0Z"/>',
   };
-  const field = '<svg class="bc-field" viewBox="0 0 600 70" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' +
-    '<path class="bc-field__hill" d="M0 70V56Q150 44 300 55T600 54V70Z"/>' +
-    Array.from({ length: 24 }, (_, k) => flower(k)).join('') + '</svg>';
+  const KINDS = ['poppy', 'daisy', 'tulip', 'poppy', 'bell', 'daisy', 'poppy', 'tulip', 'daisy', 'bell'];
+  const bloom = (k, x, far) => {
+    const kind = KINDS[(k * 3 + (far ? 5 : 0)) % KINDS.length], h = (far ? 40 : 30) + ((k * 53) % 26), b = (k % 2 ? 1 : -1) * (1 + (k % 3));
+    const tilt = ((k * 29) % 21) - 10, leafY = -h * (.3 + ((k * 7) % 3) * .1), side = k % 2 ? 1 : -1;
+    const top = kind === 'bell' ? `<path class="bc-st" d="M0 0q${b} ${-h / 2} 0 ${-h}q${side * 2} -4 ${side * 7} -2"/><g transform="translate(${side * 7} ${-h - 2}) rotate(${side * -12})">${HEAD.bell}</g>`
+      : `<path class="bc-st" d="M0 0q${b} ${-h / 2} 0 ${-h}"/><g transform="translate(0 ${-h}) rotate(${tilt})">${HEAD[kind]}</g>`;
+    const leaf = k % 3 === 1 ? '' : `<path d="M0 ${leafY}q${side * 5} -2 ${side * 10} -9q${side * -7} 0 ${side * -10} 9z" fill-opacity=".7"/>`;
+    return `<g transform="translate(${x} 80)${far ? ' scale(.72)' : ''}"${far ? ' class="bc-far"' : ''}><g class="bc-fl" style="animation-delay:${-((k * 0.9) % 6.5).toFixed(2)}s">${top}${leaf}</g></g>`;
+  };
+  const field = '<svg class="bc-field" viewBox="0 0 600 80" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' +
+    Array.from({ length: 36 }, (_, k) => bloom(k, 4 + k * 16.6 + ((k * 31) % 7), true)).join('') +
+    Array.from({ length: 42 }, (_, k) => bloom(k + 7, 2 + k * 14.3 + ((k * 37) % 6), false)).join('') + '</svg>';
   const deco = {
     breeze: sea,   // (el sol de la foto se quitó a petición de la dueña)
     pareclaret: '<span class="bc-blob" aria-hidden="true"></span>' + field,

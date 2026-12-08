@@ -171,7 +171,8 @@ html.intro-pending body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .bc-pine__sway, .bc-wind path { animation: none; } }
 [data-theme="dark"] .bc-pines { opacity: .22; }
 /* Breeze y Pare Claret: franja de abajo con su escena animada (mar / campo de flores), sin tapar el texto */
-.bcard--breeze .bcard__body, .bcard--pareclaret .bcard__body { padding-bottom: 76px; }
+.bcard--breeze .bcard__body { padding-bottom: 76px; }
+.bcard--pareclaret .bcard__body { padding-bottom: 86px; }
 .bc-sea, .bc-field { position: absolute; left: 0; bottom: 0; width: 100%; height: 66px; z-index: -1; pointer-events: none; }
 .bc-wave { animation: bz-wave linear infinite; }
 .bc-wave--3 { fill: #bcd3ea; opacity: .55; }
@@ -180,12 +181,11 @@ html.intro-pending body { overflow: hidden; }
 .bc-bob { animation: bz-bob 4.5s ease-in-out infinite; }
 @keyframes bz-wave { to { transform: translateX(calc(var(--p) * -1)); } }
 @keyframes bz-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
-.bc-field { opacity: .9; }
-.bc-field__hill { fill: #ecc9a2; opacity: .55; }
-.bc-fl { transform-box: fill-box; transform-origin: 50% 100%; animation: pc-sway 4s ease-in-out infinite; }
-.bc-fl__stem { fill: none; stroke: #7f8f45; stroke-width: 1.6; stroke-linecap: round; }
-.bc-fl__leaf { fill: #93a656; }
-@keyframes pc-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+.bc-field { height: 78px; color: #a24a2a; fill: currentColor; opacity: .55; }
+.bc-st { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-opacity: .8; }
+.bc-far { opacity: .5; }
+.bc-fl { transform-box: fill-box; transform-origin: 50% 100%; animation: pc-sway 6.5s ease-in-out infinite; }
+@keyframes pc-sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
 @media (prefers-reduced-motion: reduce) { .bc-wave, .bc-bob, .bc-fl { animation: none; } }
 
 /* Madagascar — la novedad: tarjeta a todo el ancho, ilustración a la izquierda y texto a la derecha.
@@ -574,8 +574,7 @@ html.intro-pending body { overflow: hidden; }
 [data-theme="dark"] .bcard--pareclaret .bcard__foot { border-color: #3a2c26; }
 [data-theme="dark"] .bc-blob { opacity: .12; }
 [data-theme="dark"] .bc-sea { opacity: .6; }
-[data-theme="dark"] .bc-field { opacity: .6; }
-[data-theme="dark"] .bc-field__hill { fill: #5a3d2c; }
+[data-theme="dark"] .bc-field { color: #f0956a; opacity: .4; }
 [data-theme="dark"] .bcard--fenals {
   background: var(--pine) 0 0 / 120px 120px, #0f2a2e; color: #d7efeb;
 }
