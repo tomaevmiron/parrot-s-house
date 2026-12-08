@@ -51,7 +51,7 @@
   }
 
   /* =====================================================
-     1b · PORTADA — vídeos de Lloret en cadena (amanecer → cala → pueblo → Sa Caleta → mesa → atardecer)
+     1b · PORTADA — vídeos de Lloret en cadena (Sa Caleta → atardecer)
      Se carga solo el vídeo que toca y el siguiente; en el móvil, versiones verticales.
      Sin movimiento (prefers-reduced-motion) o con ahorro de datos: solo la imagen fija.
      ===================================================== */
