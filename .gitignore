@@ -7,3 +7,6 @@ Thumbs.db
 
 # Documentos privados del cliente: no se suben al repositorio público
 План запуска нового сайта с онлайн-бронированием.pdf
+
+# Fotos originales de la dueña (pesadas, con .heif): la web usa las versiones reducidas de assets/img/apt
+FOTOS/

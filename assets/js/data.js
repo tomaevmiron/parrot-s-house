@@ -38,7 +38,7 @@ PH.BUILDINGS = {
     tagline: 'Un rincón tranquilo en pleno centro.',
     address: 'Carrer Pare Claret, 16 · Lloret de Mar',
     lat: 41.70285, lng: 2.8564, mapGroup: 'pareclaret',
-    perks: ['A 2 minutos de la playa', 'Parking subterráneo', 'Terrazas', 'Centro de Lloret', 'Wifi gratis'],
+    perks: ['A 2 minutos de la playa', 'Parking subterráneo', 'Ascensor', 'Terrazas', 'Centro de Lloret', 'Wifi gratis'],
     cover: 'assets/img/apt/2/01.jpg',
     maps: 'https://maps.app.goo.gl/6kUarb3XAgaz6fF19',
     route: PH.gRoute('Parrot’s House, Carrer Pare Claret, 16, 17310 Lloret de Mar, Girona', 'ChIJ63_BIagXuxIRCkuRTZAvf1Q'),
@@ -49,12 +49,12 @@ PH.BUILDINGS = {
     tagline: 'La combinación de privacidad, tranquilidad y cercanía al mar.',
     address: 'Av. Passapera, 1 · Fenals, Lloret de Mar',
     lat: 41.695985, lng: 2.829109, mapGroup: 'fenals',
-    perks: ['Piscina', 'Parking subterráneo', 'Zona tranquila', 'Ideal familias'],
+    perks: ['Piscina', 'Parking subterráneo', 'Ascensor', 'Zona tranquila', 'Ideal familias'],
     cover: 'assets/img/apt/15/01.jpg',
     maps: 'https://maps.app.goo.gl/YGCmZNdWjqw9GcPu9',
     route: PH.gRoute('Av. Passapera, 1, 17310 Lloret de Mar, Girona'),
   },
-  // Novedad (dic. 2026). Todavía sin fotos: en su lugar va una ilustración (assets/img/madagascar.svg).
+  // Novedad (dic. 2026). Fotos de la dueña desde el 8-12-2026 (antes, la ilustración assets/img/madagascar.svg).
   // longStay: alquiler de larga estancia (mínimo minNights noches), sin precios ni reserva en la web:
   // se reserva solo por WhatsApp (petición de la dueña, dic. 2026)
   madagascar: {
@@ -64,7 +64,7 @@ PH.BUILDINGS = {
     address: 'Carrer dels Pescadors, 5 · Lloret de Mar',
     lat: 41.69978, lng: 2.84984, mapGroup: 'madagascar',
     perks: ['A 70 m de la playa de Lloret', 'Wifi gratis', 'Se admiten mascotas', 'Ambiente privado'],
-    cover: 'assets/img/madagascar.svg', noPhotos: true,
+    cover: 'assets/img/apt/24/01.jpg',
     maps: 'https://maps.app.goo.gl/2DtQazaGmJ64gbJn9',
     route: PH.gRoute('Apartamentos “Madagascar” de Parrot’s House, Carrer dels Pescadors, 5, 17310 Lloret de Mar, Girona', 'ChIJzQKwdJAXuxIRVYJJLahpJPs'),
   },
@@ -77,10 +77,6 @@ PH.LOCATIONS = [
   { id: 'fenals', title: "Parrot's House Fenals", buildings: ['fenals'], lat: 41.695985, lng: 2.829109, address: 'Av. Passapera, 1, 17310 Lloret de Mar' },
   { id: 'madagascar', title: "Parrot's House Madagascar", buildings: ['madagascar'], lat: 41.69978, lng: 2.84984, address: 'Carrer dels Pescadors, 5, 17310 Lloret de Mar' },
 ];
-
-/* Total de apartamentos que se anuncia en la portada (dato de la dueña, dic. 2026: 20 entre los cuatro edificios).
-   Ojo: en PH.APTS hay 19 (Madagascar tiene 4 tipos de piso); si algún tipo tiene dos pisos, falta añadirlo abajo. */
-PH.TOTAL_APTS = 20;
 
 /* Pisos. base = precio/noche en temporada baja (simulación). */
 PH.APTS = [
@@ -118,19 +114,26 @@ PH.APTS = [
     note: 'Salón gris con chaise longue, cocina abierta y terraza con vistas a los pinos.', photos: 10 },
   { id: 15, b: 'fenals', name: 'LUX 2', m2: 51, beds: 1, cap: 4, base: 50,
     note: 'Sofá rojo, comedor nórdico y gran balcón sobre el jardín y la piscina.', photos: 10 },
-  // Madagascar (Carrer dels Pescadors, 5), según la dueña (dic. 2026). Sin fotos todavía (photos: 0).
+  // Madagascar (Carrer dels Pescadors, 5), según la dueña (dic. 2026): 5 pisos.
   // beds: 0 = estudio. amen = lo que tiene cada piso (claves de AMENITY en building.js).
-  // Sin precio (base): es larga estancia y se reserva por WhatsApp, no con el widget de reserva
-  { id: 20, b: 'madagascar', name: 'Estudio 1', nameKey: 'apt.studio', no: 1, m2: 20, beds: 0, cap: 2, photos: 0,
+  // Sin precio (base): es larga estancia y se reserva por WhatsApp, no con el widget de reserva.
+  // Los dos estudios comparten las mismas fotos (photoDir); la principal es «студия общий» de la dueña.
+  { id: 20, b: 'madagascar', name: 'Estudio 1', nameKey: 'apt.studio', no: 1, m2: 20, beds: 0, cap: 2, photos: 12, photoDir: 'mg-estudio',
     amen: ['wifi', 'kitchenB', 'linen', 'nosmoke', 'couples'] },
-  { id: 21, b: 'madagascar', name: 'Estudio 2', nameKey: 'apt.studio', no: 2, m2: 28, beds: 0, cap: 3, photos: 0,
+  { id: 21, b: 'madagascar', name: 'Estudio 2', nameKey: 'apt.studio', no: 2, m2: 28, beds: 0, cap: 3, photos: 12, photoDir: 'mg-estudio',
     amen: ['wifi', 'kitchenB', 'linen', 'nosmoke'] },
-  { id: 22, b: 'madagascar', name: 'Apartamento de 2 habitaciones', nameKey: 'apt.twobed', m2: 44, beds: 2, cap: 6, photos: 0,
+  // Dos pisos de 2 habitaciones iguales (misma información), cada uno con sus fotos
+  { id: 22, b: 'madagascar', name: 'Apartamento 1 · 2 habitaciones', nameKey: 'apt.twobed', no: 1, m2: 44, beds: 2, cap: 6, photos: 14,
+    amen: ['wifi', 'kitchen', 'tv', 'linen', 'kids', 'nosmoke'] },
+  { id: 24, b: 'madagascar', name: 'Apartamento 2 · 2 habitaciones', nameKey: 'apt.twobed', no: 2, m2: 44, beds: 2, cap: 6, photos: 12,
     amen: ['wifi', 'kitchen', 'tv', 'linen', 'kids', 'nosmoke'] },
   // Ático con terraza (corrección del 8-12-2026: no es un piso de 2 habitaciones): 47 m², 1 habitación, hasta 4
-  { id: 23, b: 'madagascar', name: 'Ático con terraza', nameKey: 'apt.attic', m2: 47, beds: 1, cap: 4, photos: 0,
+  { id: 23, b: 'madagascar', name: 'Ático con terraza', nameKey: 'apt.attic', m2: 47, beds: 1, cap: 4, photos: 10,
     amen: ['solarium', 'wifi', 'kitchen', 'tv', 'linen', 'kids', 'nosmoke'] },
 ];
+
+/* Total de apartamentos que se anuncia en la portada (20 entre los cuatro edificios, como dice la dueña) */
+PH.TOTAL_APTS = PH.APTS.length;
 
 PH.aptById = (id) => PH.APTS.find((a) => a.id === Number(id));
 PH.aptsOf = (b) => PH.APTS.filter((a) => a.b === b);
@@ -138,9 +141,9 @@ PH.aptsOf = (b) => PH.APTS.filter((a) => a.b === b);
 PH.bookable = (a) => !!a && !PH.BUILDINGS[a.b].longStay;
 // Enlace de WhatsApp con el mensaje ya escrito
 PH.waLink = (text) => `https://api.whatsapp.com/send?phone=${PH.CONTACT.phoneRaw}${text ? '&text=' + encodeURIComponent(text) : ''}`;
-// Pisos sin fotos (Madagascar, por ahora): la ilustración de su edificio
+// Fotos de cada piso (photoDir: carpeta compartida, p. ej. los dos estudios de Madagascar); sin fotos, la portada del edificio
 PH.photo = (a, n, small) => (a.photos
-  ? `assets/img/apt/${a.id}/${String(n).padStart(2, '0')}${small ? '-s' : ''}.jpg`
+  ? `assets/img/apt/${a.photoDir || a.id}/${String(n).padStart(2, '0')}${small ? '-s' : ''}.jpg`
   : PH.BUILDINGS[a.b].cover);
 
 /* ---------- Precios y disponibilidad simulados ---------- */
@@ -291,6 +294,7 @@ PH.ICONS = {
   heart: '<path d="M12 20.2s-8-4.8-8-10.4A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 8 2.6c0 5.6-8 10.4-8 10.4z"/>',
   sun: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
   key: '<circle cx="8" cy="15" r="4.5"/><path d="M11.3 11.7L20 3M16.5 6.5l2.5 2.5M14 9l2 2"/>',
+  elevator: '<rect x="4.5" y="2.5" width="15" height="19" rx="2"/><path d="M9 9.5l3-3 3 3M9 14.5l3 3 3-3"/>',
 };
 PH.icon = (name, cls = '') =>
   `<svg class="ico ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PH.ICONS[name] || ''}</svg>`;

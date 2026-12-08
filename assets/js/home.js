@@ -488,6 +488,10 @@
   });
 
   // Buscador rápido (arriba)
+  // En el móvil el WhatsApp flotante taparía su botón: se aparta mientras el buscador está a la vista (CSS: body.quick-on)
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => document.body.classList.toggle('quick-on', e.isIntersecting), { threshold: 0.25 }).observe($('#quick'));
+  }
   const qin = $('#q-in'), qout = $('#q-out');
   qin.min = PH.ymd(today);
   qin.value = PH.ymd(PH.addDays(today, 14));

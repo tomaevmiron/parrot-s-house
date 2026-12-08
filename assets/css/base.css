@@ -155,16 +155,20 @@ p { margin: 0; }
 .brand:hover img { transform: rotate(-14deg); }
 .brand b { display: block; font-family: var(--font-display); font-size: 1.32rem; letter-spacing: -.02em; line-height: 1; }
 .brand b sup { font-size: .5em; color: var(--ink-3); margin-left: 1px; }
-.brand small { display: block; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); margin-top: 3px; }
-.nav { display: flex; gap: 4px; margin-left: auto; }
+/* «Holiday apartments»: la dueña lo veía demasiado pálido (dic. 2026) → rojo del logo y más grueso */
+.brand small { display: block; font-size: .7rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--red-btn); margin-top: 4px; }
+[data-theme="dark"] .brand small { color: #ff8a7f; }
+/* Menú de arriba más visible (petición de la dueña): letra más oscura y gruesa, dentro de una barra propia */
+.nav { display: flex; gap: 2px; margin-left: auto; padding: 4px; background: var(--card); border: 1.5px solid var(--line); border-radius: var(--r-leaf); }
 .nav a { white-space: nowrap;
-  text-decoration: none; padding: 8px 12px; border-radius: var(--r-leaf); font-weight: 600; font-size: .95rem; color: var(--ink-2);
+  text-decoration: none; padding: 8px 12px; border-radius: var(--r-leaf); font-weight: 700; font-size: .95rem; color: var(--ink);
   transition: color .2s, background .2s;
 }
-.nav a:hover, .nav a.is-active { color: var(--blue); background: var(--blue-soft); }
+.nav a:hover, .nav a.is-active { color: #fff; background: var(--blue); }
 .header .btn { flex: none; }
-.burger { display: none; margin-left: auto; width: 44px; height: 44px; border: 1.5px solid var(--line); background: var(--card); border-radius: var(--r-leaf); cursor: pointer; }
-.burger span { display: block; width: 18px; height: 2px; background: var(--ink); margin: 4px auto; transition: transform .3s, opacity .3s; }
+/* botón del menú (móvil): relleno del rojo del logo para que se vea al primer golpe de vista */
+.burger { display: none; margin-left: auto; width: 44px; height: 44px; border: 1.5px solid var(--red-btn); background: var(--red-btn); border-radius: var(--r-leaf); cursor: pointer; box-shadow: 0 6px 14px -8px rgba(212, 42, 36, .8); }
+.burger span { display: block; width: 20px; height: 2.5px; border-radius: 2px; background: #fff; margin: 4px auto; transition: transform .3s, opacity .3s; }
 .header.is-open .burger span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
 .header.is-open .burger span:nth-child(2) { opacity: 0; }
 .header.is-open .burger span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
@@ -172,14 +176,16 @@ p { margin: 0; }
   .burger { display: block; }
   .nav {
     position: absolute; top: var(--header-h); left: 0; right: 0; flex-direction: column; gap: 0;
-    background: var(--card); border-bottom: 1px solid var(--line); padding: 8px 16px 16px; margin: 0;
-    transform: translateY(-8px); opacity: 0; pointer-events: none; transition: .25s;
+    background: var(--card); border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 8px 16px 16px; margin: 0;
+    transform: translateY(-8px); opacity: 0; pointer-events: none; transition: .25s; box-shadow: 0 24px 40px -26px rgba(74, 24, 34, .5);
   }
-  .nav a { padding: 13px 10px; font-size: 1.05rem; }
+  .nav a { padding: 13px 12px; font-size: 1.08rem; border-bottom: 1px solid var(--line); border-radius: 0; }
+  .nav a:last-child { border-bottom: 0; }
   .header.is-open .nav { transform: none; opacity: 1; pointer-events: auto; }
   .header .btn { display: none; }
 }
-@media (max-width: 420px) { .brand small { display: none; } }
+/* en el móvil también se ve (antes se ocultaba): algo más pequeño */
+@media (max-width: 420px) { .brand small { font-size: .6rem; letter-spacing: .1em; } }
 
 /* ---------- ® enlazada al certificado de registro ---------- */
 a.tm {
@@ -206,12 +212,15 @@ a.tm:hover, a.tm:focus-visible { color: var(--red); transform: scale(1.25); }
 
 /* ---------- Selector de idioma ---------- */
 .lang { position: relative; flex: none; }
+/* botón de idioma relleno del azul del logo, con el globo siempre a la vista (petición de la dueña) */
 .lang__btn {
-  display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; border: 1.5px solid var(--line); background: var(--card);
-  border-radius: var(--r-leaf); font-weight: 700; font-size: .85rem; letter-spacing: .04em; color: var(--ink-2); cursor: pointer; transition: border-color .2s, color .2s;
+  display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; border: 1.5px solid var(--blue); background: var(--blue);
+  border-radius: var(--r-leaf); font-weight: 800; font-size: .88rem; letter-spacing: .04em; color: #fff; cursor: pointer;
+  box-shadow: 0 6px 14px -8px rgba(15, 112, 183, .8); transition: background .2s, border-color .2s;
 }
 .lang__btn .ico { width: 18px; height: 18px; }
-.lang__btn:hover, .lang.is-open .lang__btn { border-color: var(--blue); color: var(--blue); }
+.lang__btn:hover, .lang.is-open .lang__btn { border-color: var(--blue-deep); background: var(--blue-deep); color: #fff; }
+[data-theme="dark"] .lang__btn:hover, [data-theme="dark"] .lang.is-open .lang__btn { color: #0d2236; }
 .lang__menu {
   position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; min-width: 196px; list-style: none; margin: 0; padding: 6px;
   background: var(--card); border: 1px solid var(--line); border-radius: 6px 18px 6px 18px; box-shadow: var(--shadow-lg);
@@ -231,13 +240,15 @@ a.tm:hover, a.tm:focus-visible { color: var(--red); transform: scale(1.25); }
   .header .burger { margin-left: 0; flex: none; }
 }
 @media (max-width: 480px) {
-  .header .wrap { gap: 10px; }
-  .lang__btn { padding: 0 10px; height: 44px; }
-  .theme-btn { width: 44px; height: 44px; }
-  .lang__btn .ico { display: none; }
-  .brand { gap: 9px; }
-  .brand img { width: 40px; height: 40px; }
-  .brand b { font-size: 1.18rem; }
+  /* todo tiene que caber en 360–390 px (iPhone): logo, tema, idioma y menú */
+  .header .wrap { gap: 8px; width: calc(100% - 24px); }
+  .theme-btn { width: 40px; height: 40px; }
+  .burger { width: 42px; height: 42px; }
+  .lang__btn { padding: 0 9px; height: 42px; gap: 4px; }
+  .lang__btn .ico { width: 16px; height: 16px; }
+  .brand { gap: 8px; }
+  .brand img { width: 36px; height: 36px; }
+  .brand b { font-size: 1.06rem; }
 }
 
 /* ---------- Footer ---------- */
@@ -266,6 +277,9 @@ a.tm:hover, a.tm:focus-visible { color: var(--red); transform: scale(1.25); }
   transition: transform .2s;
 }
 .wa:hover { transform: translateY(-3px) rotate(-4deg); }
+.wa { transition: transform .25s, opacity .25s; }
+/* móvil, portada: mientras se ve el buscador, el botón flotante se aparta para no tapar «Ver disponibilidad» */
+@media (max-width: 720px) { body.quick-on .wa { opacity: 0; transform: translateY(24px) scale(.7); pointer-events: none; } }
 .wa .ico { width: 28px; height: 28px; }
 
 /* ---------- Revelado al hacer scroll (sin librerías) ---------- */

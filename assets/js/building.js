@@ -11,8 +11,8 @@
   const AMEN = {
     common: [['wifi', t('perk.wifi')], ['kitchen', t('am.kitchen')], ['tv', t('am.tv')], ['towel', t('perk.linen')], ['crib', t('am.crib')], ['nosmoke', t('am.nosmoke')]],
     breeze: [['beach', t('am.beach')]],
-    pareclaret: [['parking', t('am.parking')], ['beach', t('am.beach2')]],
-    fenals: [['pool', t('am.pool')], ['parking', t('am.parking')], ['family', t('perk.family')]],
+    pareclaret: [['parking', t('am.parking')], ['elevator', t('am.elevator')], ['beach', t('am.beach2')]],
+    fenals: [['pool', t('am.pool')], ['parking', t('am.parking')], ['elevator', t('am.elevator')], ['family', t('perk.family')]],
     madagascar: [['beach', t('am.beach70')], ['paw', t('am.pets')], ['key', t('am.private')], ['crib', t('am.kidbeds')]],
   };
   // Lo propio de cada piso (Madagascar: la dueña dio la lista piso a piso, PH.APTS[].amen)
@@ -28,6 +28,7 @@
     breeze: [PH.photo(PH.aptById(19), 1), PH.photo(PH.aptById(17), 1, true), PH.photo(PH.aptById(18), 1, true)],
     pareclaret: [PH.photo(PH.aptById(2), 1), PH.photo(PH.aptById(4), 1, true), PH.photo(PH.aptById(3), 8, true)],
     fenals: [PH.photo(PH.aptById(15), 4), PH.photo(PH.aptById(11), 1, true), PH.photo(PH.aptById(15), 6, true)],
+    madagascar: [PH.photo(PH.aptById(24), 1), PH.photo(PH.aptById(23), 1, true), PH.photo(PH.aptById(20), 1, true)],
   };
 
   // Petición de la dueña (dic. 2026): Breeze y Pare Claret, ficha del piso sin descripción; en ninguna casa
@@ -46,7 +47,31 @@
   const DECO = {
     breeze: `<svg viewBox="0 0 160 60">${[10, 30, 50].map((y, i) => `<path class="wv wv--${i + 1}" d="${wave(y)}"/>`).join('')}</svg>`,
   };
-  // Sin fotos todavía (Madagascar): una sola ilustración grande en lugar del collage de fotos
+  // Petición de la dueña (dic. 2026): le gustó el flotador animado de Fenals y quiere algo así en cada casa,
+  // siempre en tonos rojos: sombrilla (Breeze), amapola (Pare Claret) y cometa (Madagascar). Fenals ya tiene el flotador.
+  const TOY = {
+    breeze: `<svg viewBox="0 0 100 112" aria-hidden="true"><defs><clipPath id="toy-c"><path d="${'M6 40 Q50 -8 94 40' + ' q-5.5 6 -11 0'.repeat(8)} Z"/></clipPath></defs>
+      <ellipse cx="50" cy="109" rx="20" ry="3" fill="#e9c98f" opacity=".7"/>
+      <g class="toy-sway"><line x1="50" y1="16" x2="50" y2="108" stroke="#7a3b2a" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="${'M6 40 Q50 -8 94 40' + ' q-5.5 6 -11 0'.repeat(8)} Z" fill="#e7302a"/>
+        <g clip-path="url(#toy-c)" fill="#fff">${[17, 39, 61, 83].map((x) => `<polygon points="50,6 ${x},48 ${x + 11},48"/>`).join('')}</g>
+        <circle cx="50" cy="14" r="3" fill="#7a3b2a"/></g></svg>`,
+    pareclaret: `<svg viewBox="0 0 80 132" aria-hidden="true"><g class="toy-poppy">
+      <path d="M40 130 C37 104 45 80 40 52" fill="none" stroke="#3f7d3a" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M41 98 C53 88 62 93 66 84 C55 81 46 86 41 98 Z" fill="#4f8f45"/>
+      <g class="toy-head"><ellipse cx="27" cy="39" rx="16" ry="14" fill="#d42a24"/><ellipse cx="53" cy="39" rx="16" ry="14" fill="#d42a24"/>
+        <ellipse cx="40" cy="27" rx="16" ry="14" fill="#e7302a"/><ellipse cx="40" cy="50" rx="18" ry="12" fill="#f0473f"/>
+        <circle cx="40" cy="39" r="7" fill="#2a1b20"/><circle cx="37" cy="37" r="1.3" fill="#f6d36b"/><circle cx="43" cy="38" r="1.3" fill="#f6d36b"/><circle cx="40" cy="42" r="1.3" fill="#f6d36b"/></g>
+      </g></svg>`,
+    madagascar: `<svg viewBox="0 0 100 150" aria-hidden="true"><g class="toy-kite">
+      <polygon points="50,4 84,40 50,92 16,40" fill="#e7302a"/><polygon points="50,4 84,40 50,40" fill="#f26a5e"/><polygon points="16,40 50,40 50,92" fill="#c0241f"/>
+      <path d="M50 4V92M16 40H84" stroke="#fff" stroke-opacity=".75" stroke-width="2"/>
+      <g class="toy-tail"><path d="M50 92q10 12 0 24q-10 12 0 24" fill="none" stroke="#7a3b2a" stroke-width="1.8"/>
+        <path d="M50 108l-9-6v12zM50 108l9-6v12z" fill="#ff7a6e"/><path d="M50 132l-8-5v10zM50 132l8-5v10z" fill="#e7302a"/></g>
+      </g></svg>`,
+  };
+
+  // Sin fotos todavía: una sola ilustración grande en lugar del collage de fotos
   const media = B.noPhotos
     ? `<figure class="bh__ph bh__ph--ill"><img src="${B.cover}" alt="${B.name} · ${B.kind}"></figure>`
     : HERO_IMGS[bid].map((src, i) => `<figure class="bh__ph bh__ph--${i + 1}"><img src="${src}" alt="${B.name} · ${B.kind}" ${i ? 'loading="lazy"' : ''}></figure>`).join('');
@@ -71,6 +96,7 @@
       <div class="bh__media">
         ${media}
         <span class="bh__deco" aria-hidden="true">${DECO[bid] || ''}</span>
+        ${TOY[bid] ? `<span class="bh__toy bh__toy--${bid}">${TOY[bid]}</span>` : ''}
       </div>
     </div>`;
 
