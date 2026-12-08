@@ -62,13 +62,16 @@
 
 <!-- ============ INICIO ============ -->
 <section class="hero" id="inicio">
-  <!-- Vídeo de fondo: amanecer en el mar → cala → el pueblo → la mesa (clips libres de Pexels).
+  <!-- Vídeo de fondo, de la mañana a la noche: amanecer en el mar → cala → el pueblo → Sa Caleta → la mesa → atardecer
+       (clips libres de Pexels; Sa Caleta y el atardecer, añadidos en dic. 2026).
        Ordenador: data-src · móvil (vertical): data-src-m. Se cargan uno a uno, al ir haciendo falta. -->
   <div class="hero__video" id="hero-video" aria-hidden="true">
     <video class="is-on" muted playsinline preload="none" data-poster="assets/video/lloret-1-mar.jpg" data-poster-m="assets/video/lloret-1-mar-m.jpg" data-src="assets/video/lloret-1-mar.mp4" data-src-m="assets/video/lloret-1-mar-m.mp4"></video>
     <video muted playsinline preload="none" data-poster="assets/video/lloret-2-cala.jpg" data-poster-m="assets/video/lloret-2-cala-m.jpg" data-src="assets/video/lloret-2-cala.mp4" data-src-m="assets/video/lloret-2-cala-m.mp4"></video>
     <video muted playsinline preload="none" data-poster="assets/video/lloret-3-pueblo.jpg" data-poster-m="assets/video/lloret-3-pueblo-m.jpg" data-src="assets/video/lloret-3-pueblo.mp4" data-src-m="assets/video/lloret-3-pueblo-m.mp4"></video>
+    <video muted playsinline preload="none" data-poster="assets/video/lloret-5-caleta.jpg" data-poster-m="assets/video/lloret-5-caleta-m.jpg" data-src="assets/video/lloret-5-caleta.mp4" data-src-m="assets/video/lloret-5-caleta-m.mp4"></video>
     <video muted playsinline preload="none" data-poster="assets/video/lloret-4-mesa.jpg" data-poster-m="assets/video/lloret-4-mesa-m.jpg" data-src="assets/video/lloret-4-mesa.mp4" data-src-m="assets/video/lloret-4-mesa-m.mp4"></video>
+    <video muted playsinline preload="none" data-poster="assets/video/lloret-6-atardecer.jpg" data-poster-m="assets/video/lloret-6-atardecer-m.jpg" data-src="assets/video/lloret-6-atardecer.mp4" data-src-m="assets/video/lloret-6-atardecer-m.mp4"></video>
   </div>
   <div class="hero__veil" aria-hidden="true"></div>
 
@@ -151,6 +154,16 @@
           <p data-i18n="tips.text">Recorre el camino de ronda desde Sa Caleta hasta Fenals al atardecer: calas, pinos y la Dona Marinera mirando al mar.</p>
         </div>
       </aside>
+    </div>
+
+    <!-- Comer y beber (dic. 2026): seis vídeos cortos y verticales, del desayuno a la noche (clips libres de Pexels).
+         Se cargan y se reproducen solo los que están a la vista; en el móvil se pasan deslizando. -->
+    <div class="taste">
+      <div class="taste__head">
+        <h3 class="taste__title rise" data-i18n="taste.title">Comer y beber</h3>
+        <p class="taste__lead rise" data-i18n="taste.lead">Paella para compartir, churros recién hechos, tapas en una terraza y un cóctel cuando cae la noche: Lloret también se saborea.</p>
+      </div>
+      <ul class="taste__reel rise" style="--d:.1s" id="taste"></ul>
     </div>
   </div>
 </section>

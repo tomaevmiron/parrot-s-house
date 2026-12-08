@@ -278,6 +278,21 @@ html.intro-pending body { overflow: hidden; }
 .tips h3 { font-size: 1.1rem; color: var(--red-deep); margin-bottom: 6px; }
 .tips p { color: #5d2a27; font-size: .95rem; }
 
+/* Comer y beber (dic. 2026): seis vídeos verticales en fila, escalonados; en tableta y móvil se pasan deslizando */
+.taste { margin-top: 76px; }
+.taste__head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px 40px; flex-wrap: wrap; margin-bottom: 24px; }
+.taste__title { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
+.taste__lead { margin: 0; max-width: 40rem; color: var(--ink-2); }
+.taste__reel { list-style: none; margin: 0; padding: 0 0 28px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.taste__item { position: relative; overflow: hidden; aspect-ratio: 9 / 16; border-radius: var(--r-card); background: var(--blue-soft); transform: translateZ(0); }
+.taste__item:nth-child(even) { transform: translate3d(0, 28px, 0); }
+.taste__item video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+@media (hover: hover) { .taste__item:hover video { transform: scale(1.05); } }
+.taste__cap {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 14px 14px; color: #fff; font-weight: 700; font-size: .92rem; line-height: 1.3;
+  background: linear-gradient(transparent, rgba(8, 30, 50, .72)); pointer-events: none;
+}
+
 /* ---------- RESERVA ---------- */
 .booking { background: linear-gradient(180deg, var(--paper), var(--blue-mist)); }
 .bk { display: grid; grid-template-columns: minmax(0, 1fr) 350px; background: var(--card); border: 1px solid var(--line); border-radius: 10px 38px 10px 38px; box-shadow: var(--shadow-lg); overflow: hidden; }
@@ -484,6 +499,16 @@ html.intro-pending body { overflow: hidden; }
   .around__body { grid-template-columns: 1fr; }
   .around__aside { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
   .around__aside .tips { margin-top: 0; }
+  /* Comer y beber: tira que se desliza con el dedo, de borde a borde de la pantalla
+     (16 px = el margen lateral de .wrap a este ancho) */
+  .taste__reel {
+    display: flex; gap: 12px; padding: 0 16px 4px; margin-inline: -16px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+  }
+  .taste__reel::-webkit-scrollbar { display: none; }
+  .taste__item { flex: 0 0 29%; scroll-snap-align: start; }
+  .taste__item:nth-child(even) { transform: translateZ(0); }
   .bk { grid-template-columns: 1fr; }
   .bk__sum { border-left: 0; border-top: 1px solid var(--line); }
   .reach__grid { grid-template-columns: 1fr; }
@@ -526,6 +551,8 @@ html.intro-pending body { overflow: hidden; }
   .bcard__name { font-size: 2.2rem; }
   .around__aside { grid-template-columns: 1fr; }
   .around__photo { aspect-ratio: 4 / 3; }
+  .taste { margin-top: 56px; }
+  .taste__item { flex-basis: 60%; }
   .place { grid-template-columns: 40px 1fr; gap: 6px 14px; }
   .place__ico { width: 40px; height: 40px; }
   .place__dist { grid-column: 2; }

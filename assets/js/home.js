@@ -51,7 +51,7 @@
   }
 
   /* =====================================================
-     1b · PORTADA — vídeos de Lloret en cadena (amanecer → cala → pueblo → mesa)
+     1b · PORTADA — vídeos de Lloret en cadena (amanecer → cala → pueblo → Sa Caleta → mesa → atardecer)
      Se carga solo el vídeo que toca y el siguiente; en el móvil, versiones verticales.
      Sin movimiento (prefers-reduced-motion) o con ahorro de datos: solo la imagen fija.
      ===================================================== */
@@ -270,6 +270,42 @@
     renderAround();
   });
   renderAround();
+
+  /* =====================================================
+     4b · COMER Y BEBER — vídeos verticales, del desayuno a la noche
+     Cada vídeo se carga cuando se acerca a la vista y suena (en silencio) solo mientras se ve;
+     sin movimiento o con ahorro de datos, solo la imagen fija.
+     ===================================================== */
+  (function taste() {
+    const reel = $('#taste');
+    if (!reel) return;
+    const CLIPS = [['cruasan', 'taste.cruasan'], ['pasteles', 'taste.pasteles'], ['paella', 'taste.paella'],
+      ['terraza-tapas', 'taste.tapas'], ['churros', 'taste.churros'], ['cocteles', 'taste.cocteles']];
+    reel.innerHTML = CLIPS.map(([n, k]) => `
+      <li class="taste__item">
+        <video muted loop playsinline preload="none" poster="assets/video/sabor-${n}.jpg" data-src="assets/video/sabor-${n}.mp4" aria-hidden="true"></video>
+        <span class="taste__cap">${t(k)}</span>
+      </li>`).join('');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      (navigator.connection && navigator.connection.saveData);
+    if (still || !('IntersectionObserver' in window)) return;
+    const vids = $$('video', reel);
+    let onScreen = true;
+    const play = (v) => { if (!v.getAttribute('src')) v.src = v.dataset.src; v.play().catch(() => {}); };
+    // Se van cargando un poco antes de llegar (margen de 300 px), para que ya estén listos al verlos
+    const near = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting && !e.target.getAttribute('src')) { e.target.src = e.target.dataset.src; e.target.preload = 'auto'; }
+    }), { rootMargin: '300px' });
+    const seen = new IntersectionObserver((es) => es.forEach((e) => {
+      e.target.classList.toggle('is-seen', e.isIntersecting);
+      if (e.isIntersecting && onScreen) play(e.target); else e.target.pause();
+    }), { threshold: 0.55 });
+    vids.forEach((v) => { near.observe(v); seen.observe(v); });
+    document.addEventListener('visibilitychange', () => {
+      onScreen = !document.hidden;
+      vids.forEach((v) => (onScreen && v.classList.contains('is-seen') ? play(v) : v.pause()));
+    });
+  })();
 
   /* =====================================================
      5 · RESERVA Y PAGO (simulación)
