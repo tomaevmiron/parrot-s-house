@@ -38,7 +38,6 @@
   /* ---------- HERO ---------- */
   // Larga estancia (Madagascar): sin precios ni reserva en la web; se reserva por WhatsApp (petición de la dueña, dic. 2026)
   const LS = !!B.longStay;
-  const waBtn = (msg) => `<a class="btn btn--wa" href="${PH.waLink(msg)}" target="_blank" rel="noopener">${PH.icon('whatsapp')} ${t('wa.book')}</a>`;
   const min = LS ? 0 : PH.minPrice(apts);
   // la dirección lleva directamente a Google Maps con la ruta («Cómo llegar») hasta la ficha que dio la dueña
   const mapUrl = B.route;
@@ -63,12 +62,8 @@
         <ellipse cx="40" cy="27" rx="16" ry="14" fill="#e7302a"/><ellipse cx="40" cy="50" rx="18" ry="12" fill="#f0473f"/>
         <circle cx="40" cy="39" r="7" fill="#2a1b20"/><circle cx="37" cy="37" r="1.3" fill="#f6d36b"/><circle cx="43" cy="38" r="1.3" fill="#f6d36b"/><circle cx="40" cy="42" r="1.3" fill="#f6d36b"/></g>
       </g></svg>`,
-    madagascar: `<svg viewBox="0 0 100 150" aria-hidden="true"><g class="toy-kite">
-      <polygon points="50,4 84,40 50,92 16,40" fill="#e7302a"/><polygon points="50,4 84,40 50,40" fill="#f26a5e"/><polygon points="16,40 50,40 50,92" fill="#c0241f"/>
-      <path d="M50 4V92M16 40H84" stroke="#fff" stroke-opacity=".75" stroke-width="2"/>
-      <g class="toy-tail"><path d="M50 92q10 12 0 24q-10 12 0 24" fill="none" stroke="#7a3b2a" stroke-width="1.8"/>
-        <path d="M50 108l-9-6v12zM50 108l9-6v12z" fill="#ff7a6e"/><path d="M50 132l-8-5v10zM50 132l8-5v10z" fill="#e7302a"/></g>
-      </g></svg>`,
+
+    // madagascar: la cometa se quitó por ahora (petición de la dueña, dic. 2026)
   };
 
   // Sin fotos todavía: una sola ilustración grande en lugar del collage de fotos
@@ -85,8 +80,7 @@
         <p class="bh__about">${t('about.' + bid)}</p>
         <a class="bh__addr" href="${mapUrl}" target="_blank" rel="noopener" title="${t('loc.route')}">${PH.icon('pin')} <span>${B.address}</span> <b class="bh__route">${t('nav.reach')} ${PH.icon('arrow')}</b></a>
         ${LS ? `<div class="bh__row">
-          ${waBtn(t('wa.msg'))}
-          <a class="btn btn--ghost bh__btn" href="#pisos">${t('bh.choose')} ${PH.icon('arrow')}</a>
+          <a class="btn bh__btn" href="#pisos">${t('bh.choose')} ${PH.icon('arrow')}</a>
         </div>
         <p class="bh__ls">${PH.icon('clock')} <span>${t('ls.note')}</span></p>` : `<div class="bh__row">
           <a class="btn bh__btn" href="#pisos">${t('bh.choose')} ${PH.icon('arrow')}</a>
@@ -157,11 +151,8 @@
           <div>${PH.icon('users')}<dt>${t('q.guests')}</dt><dd>${a.cap}</dd></div>
         </dl>
         <ul class="pd__amen">${amenOf(a).map(([ic, label]) => `<li>${PH.icon(ic)}${label}</li>`).join('')}</ul>
-        ${LS ? `<p class="pd__ls">${PH.icon('clock')} ${t('u.longStay')}</p>` : ''}
-        <div class="pd__ctas">
-          ${LS ? waBtn(t('wa.msgApt', { apt: a.name }))
-            : `<a class="btn pd__book" href="index.html?apt=${a.id}#reserva" data-wing>${t('pd.book', { name: a.name })} ${PH.icon('arrow')}</a>`}
-        </div>
+        ${LS ? `<p class="pd__ls">${PH.icon('clock')} <span>${t('ls.note')}</span></p>`   // sin botón de WhatsApp: basta el flotante (petición de la dueña)
+          : `<div class="pd__ctas"><a class="btn pd__book" href="index.html?apt=${a.id}#reserva" data-wing>${t('pd.book', { name: a.name })} ${PH.icon('arrow')}</a></div>`}
         ${apts.length > 2 ? `<div class="pd__nav">
           <button type="button" data-id="${prev.id}">${PH.icon('back')} ${prev.name}</button>
           <button type="button" data-id="${next.id}">${next.name} ${PH.icon('arrow')}</button></div>`

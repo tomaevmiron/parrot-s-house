@@ -143,7 +143,6 @@ html.intro-pending body { overflow: hidden; }
 .bcard--breeze .bcard__kind { color: #3b7fc4; }
 .bcard--breeze .bcard__perks li { border: 1px solid #bcd3ea; color: #1b5fa6; }
 .bcard--breeze .bcard__foot { border-color: #d3e2f1; }
-.bc-sun { position: absolute; top: 24px; right: 26px; width: 74px; fill: #f6c548; stroke: #f6c548; stroke-width: 3; stroke-linecap: round; z-index: 2; animation: spin 40s linear infinite; }
 
 
 /* Pare Claret — acogedor: crema, terracota, madera */
@@ -162,6 +161,17 @@ html.intro-pending body { overflow: hidden; }
 .bcard--fenals .bcard__kind { color: #1a9a8a; }
 .bcard--fenals .bcard__perks li { background: #cdeee9; color: #0f5e54; border-radius: 10px 2px; }
 .bcard--fenals .bcard__foot { border-color: #c4e5df; }
+/* pinos y vientecillo en la esquina de abajo (como los rayos de sol de Madagascar): translúcidos y lentos */
+.bc-pines { position: absolute; right: -10px; bottom: -4px; width: 175px; z-index: -1; opacity: .3; overflow: visible; }
+.bc-pine { fill: #1a9a8a; }
+.bc-pine__sway { transform-box: fill-box; transform-origin: 50% 100%; animation: fn-sway 5.5s ease-in-out infinite; animation-delay: calc(var(--i) * -1.7s); }
+.bc-wind path { fill: none; stroke: #0f6e62; stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: 46 160; animation: fn-wind 4.8s linear infinite; }
+.bc-wind path:nth-child(2) { animation-delay: -1.6s; }
+.bc-wind path:nth-child(3) { animation-delay: -3.2s; }
+@keyframes fn-sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(3deg); } }
+@keyframes fn-wind { from { stroke-dashoffset: 206; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .bc-pine__sway, .bc-wind path { animation: none; } }
+[data-theme="dark"] .bc-pines { opacity: .22; }
 
 /* Madagascar — la novedad: tarjeta a todo el ancho, ilustración a la izquierda y texto a la derecha.
    Luz de día: vainilla, sol, ciruela de baobab (mientras no hay fotos, assets/img/madagascar.svg) */

@@ -116,10 +116,15 @@
   // Madagascar, la novedad (dic. 2026), va primero y a todo el ancho; debajo, las otras tres
   const order = ['madagascar', 'breeze', 'pareclaret', 'fenals'];
   const deco = {
-    breeze: '<svg class="bc-sun" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="22"/><g>' +
-      Array.from({ length: 12 }, (_, i) => `<line x1="50" y1="12" x2="50" y2="22" transform="rotate(${i * 30} 50 50)"/>`).join('') + '</g></svg>',
+    breeze: '',   // el sol de la foto se quitó a petición de la dueña (dic. 2026)
     pareclaret: '<span class="bc-blob" aria-hidden="true"></span>',
-    fenals: '',   // la ola cortaba la foto a lo ancho; con la foto enmarcada como en Pare Claret ya no hace falta
+    // pinos que se mecen y ráfagas de viento, en la esquina, al estilo del sol de Madagascar
+    fenals: '<svg class="bc-pines" viewBox="0 0 220 170" aria-hidden="true">' +
+      '<g class="bc-wind"><path d="M6 46c26-10 44 8 70-2s40-10 58 0"/><path d="M30 74c22-8 36 6 58-2"/><path d="M0 102c30-10 50 6 76-4"/></g>' +
+      [[150, 168, 1], [192, 168, .8], [114, 168, .62]].map(([x, y, s], i) =>
+        `<g class="bc-pine" style="--i:${i}" transform="translate(${x} ${y}) scale(${s})"><g class="bc-pine__sway">` +
+        '<rect x="-4" y="-22" width="8" height="22" rx="2"/><path d="M0-150l-26 44h14l-30 42h18l-36 46h120l-36-46h18l-30-42h14z"/></g></g>').join('') +
+      '</svg>',
     madagascar: '<span class="bc-rays" aria-hidden="true"></span>',
   };
   $('#bgrid').innerHTML = order.map((id, k) => {

@@ -15,6 +15,9 @@
   --red-soft: #fdecea;
   --red-btn: #d42a24;           /* rojo del logo un punto más oscuro: botones principales, el texto blanco se lee bien */
   --red-btn-hover: #b8211c;
+  --pink-btn: #b23a64;          /* rosa oscuro: botones de idioma, día/noche y menú */
+  --pink-btn-hover: #962e53;
+  --pink-glow: rgba(240, 110, 160, .55);
   --rose: #f2b3ab;              /* rosa: el rojo del logo muy suavizado */
   --rose-soft: #fbe2de;
   --black: #16191d;             /* negro del ojo del loro: sustituye al rojo donde coinciden rojo, azul y blanco */
@@ -154,7 +157,7 @@ p { margin: 0; }
 .brand img { width: 46px; height: 46px; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
 .brand:hover img { transform: rotate(-14deg); }
 .brand b { display: block; font-family: var(--font-display); font-size: 1.32rem; letter-spacing: -.02em; line-height: 1; }
-.brand b sup { font-size: .5em; color: var(--ink-3); margin-left: 1px; }
+.brand b sup { font-size: .62em; font-weight: 800; color: inherit; margin-left: 2px; }   /* ® más grande y oscura (petición de la dueña) */
 /* «Holiday apartments»: la dueña lo veía demasiado pálido (dic. 2026) → rojo del logo y más grueso */
 .brand small { display: block; font-size: .7rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--red-btn); margin-top: 4px; }
 [data-theme="dark"] .brand small { color: #ff8a7f; }
@@ -167,7 +170,7 @@ p { margin: 0; }
 .nav a:hover, .nav a.is-active { color: #fff; background: var(--blue); }
 .header .btn { flex: none; }
 /* botón del menú (móvil): relleno del rojo del logo para que se vea al primer golpe de vista */
-.burger { display: none; margin-left: auto; width: 44px; height: 44px; border: 1.5px solid var(--red-btn); background: var(--red-btn); border-radius: var(--r-leaf); cursor: pointer; box-shadow: 0 6px 14px -8px rgba(212, 42, 36, .8); }
+.burger { display: none; margin-left: auto; width: 44px; height: 44px; border: 1.5px solid var(--pink-btn); background: var(--pink-btn); border-radius: var(--r-leaf); cursor: pointer; }
 .burger span { display: block; width: 20px; height: 2.5px; border-radius: 2px; background: #fff; margin: 4px auto; transition: transform .3s, opacity .3s; }
 .header.is-open .burger span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
 .header.is-open .burger span:nth-child(2) { opacity: 0; }
@@ -192,16 +195,17 @@ a.tm {
   position: relative; display: inline-block; color: inherit; text-decoration: none; cursor: pointer;
   border-radius: 50%; transition: color .2s, transform .2s;
 }
+a.tm { font-size: 1.1em; font-weight: 800; }
 a.tm::after { content: ''; position: absolute; inset: -9px -7px; }   /* zona táctil más grande */
 a.tm:hover, a.tm:focus-visible { color: var(--red); transform: scale(1.25); }
 
 /* ---------- Botón de modo oscuro ---------- */
 .theme-btn {
   position: relative; flex: none; width: 40px; height: 40px; display: grid; place-items: center; padding: 0; overflow: hidden;
-  border: 1.5px solid var(--line); background: var(--card); color: var(--ink-2); border-radius: var(--r-leaf); cursor: pointer;
-  transition: border-color .2s, color .2s;
+  border: 1.5px solid var(--pink-btn); background: var(--pink-btn); color: #fff; border-radius: var(--r-leaf); cursor: pointer;
+  transition: border-color .2s, color .2s, background .2s;
 }
-.theme-btn:hover { border-color: var(--blue); color: var(--blue); }
+.theme-btn:hover { border-color: var(--pink-btn-hover); background: var(--pink-btn-hover); color: #fff; }
 .theme-btn .ico { grid-area: 1 / 1; width: 19px; height: 19px; transition: transform .5s cubic-bezier(.3, 1.4, .5, 1), opacity .3s; }
 .theme-btn .i-sun { transform: translateY(140%) rotate(-90deg); opacity: 0; }
 [data-theme="dark"] .theme-btn { color: #f3d27a; }
@@ -214,13 +218,19 @@ a.tm:hover, a.tm:focus-visible { color: var(--red); transform: scale(1.25); }
 .lang { position: relative; flex: none; }
 /* botón de idioma relleno del azul del logo, con el globo siempre a la vista (petición de la dueña) */
 .lang__btn {
-  display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; border: 1.5px solid var(--blue); background: var(--blue);
+  display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; border: 1.5px solid var(--pink-btn); background: var(--pink-btn);
   border-radius: var(--r-leaf); font-weight: 800; font-size: .88rem; letter-spacing: .04em; color: #fff; cursor: pointer;
-  box-shadow: 0 6px 14px -8px rgba(15, 112, 183, .8); transition: background .2s, border-color .2s;
+  transition: background .2s, border-color .2s;
 }
 .lang__btn .ico { width: 18px; height: 18px; }
-.lang__btn:hover, .lang.is-open .lang__btn { border-color: var(--blue-deep); background: var(--blue-deep); color: #fff; }
-[data-theme="dark"] .lang__btn:hover, [data-theme="dark"] .lang.is-open .lang__btn { color: #0d2236; }
+.lang__btn:hover, .lang.is-open .lang__btn { border-color: var(--pink-btn-hover); background: var(--pink-btn-hover); color: #fff; }
+/* idioma, día/noche y menú: rosa oscuro con un brillo suave que respira (petición de la dueña, dic. 2026) */
+.lang__btn, .theme-btn, .burger { animation: ph-glow 3.6s ease-in-out infinite; }
+@keyframes ph-glow {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(255, 255, 255, .5) inset, 0 0 8px 1px var(--pink-glow); }
+  50% { box-shadow: 0 0 0 1px rgba(255, 255, 255, .5) inset, 0 0 15px 3px var(--pink-glow); }
+}
+@media (prefers-reduced-motion: reduce) { .lang__btn, .theme-btn, .burger { animation: none; box-shadow: 0 0 10px 2px var(--pink-glow); } }
 .lang__menu {
   position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; min-width: 196px; list-style: none; margin: 0; padding: 6px;
   background: var(--card); border: 1px solid var(--line); border-radius: 6px 18px 6px 18px; box-shadow: var(--shadow-lg);
