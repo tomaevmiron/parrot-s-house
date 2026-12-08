@@ -87,7 +87,8 @@
         const next = (i + 1) % vids.length;
         setTimeout(() => load(vids[next]), 2500);   // el siguiente, ya en camino
         clearTimeout(timer);
-        timer = setTimeout(() => show(next), SCENE);
+        // data-dur: un clip más corto que los 8 s de siempre (p. ej. el spritz, 3,9 s) pasa antes al siguiente
+        timer = setTimeout(() => show(next), v.dataset.dur ? v.dataset.dur * 1000 - 400 : SCENE);
       });
     }
     // Solo se reproduce mientras la portada está a la vista y la pestaña activa
