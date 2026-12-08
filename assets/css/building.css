@@ -31,6 +31,14 @@ body {
 .bh__row { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; margin-top: 30px; }
 .btn { --b: var(--t-acc); }
 .btn--dark { --b: var(--black); --f: var(--on-black); }
+/* Reservar por WhatsApp (Madagascar, larga estancia): verde WhatsApp oscurecido para que el texto blanco se lea bien */
+.btn--wa { --b: #1a7f4b; --f: #fff; }
+.btn--wa:hover { --b: #146a3e; }
+.btn--wa .ico { width: 20px; height: 20px; }
+.btn--wa:hover .ico { transform: rotate(-8deg); }
+.bh__ls { display: flex; gap: 10px; align-items: flex-start; margin-top: 18px; max-width: 46ch; font-size: .95rem; color: var(--t-ink2); }
+.bh__ls .ico { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--t-acc); }
+.pd__ls { display: flex; gap: 8px; align-items: center; margin: 0 0 14px; font-weight: 700; font-size: .95rem; color: var(--t-acc); }
 .bh__from { font-size: .95rem; color: var(--t-ink2); }
 .bh__from b { color: var(--t-ink); }
 .bh__media { position: relative; aspect-ratio: 1 / .95; }

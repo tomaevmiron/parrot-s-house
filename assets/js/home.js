@@ -133,7 +133,8 @@
         <p class="bcard__tag">${b.tagline}</p>
         <ul class="bcard__perks">${b.perks.map((p) => `<li>${p}</li>`).join('')}</ul>
         <div class="bcard__foot">
-          <span>${t('u.from')} <b>${PH.eur(PH.minPrice(apts))}</b>${t('u.perNight')}</span>
+          ${b.longStay ? `<span class="bcard__ls">${t('u.longStay')}</span>`
+            : `<span>${t('u.from')} <b>${PH.eur(PH.minPrice(apts))}</b>${t('u.perNight')}</span>`}
           <span class="bcard__go">${t('card.see')} ${PH.icon('arrow')}</span>
         </div>
       </div>
@@ -228,7 +229,9 @@
   const st = { b: '', guests: 2, apt: null, in: null, out: null, month: new Date(today.getFullYear(), today.getMonth(), 1), step: 1, pm: 'card' };
   const MIN_N = 2;
 
-  const BLABEL = { '': t('bk.all'), breeze: 'Breeze', pareclaret: 'Pare Claret', fenals: 'Fenals', madagascar: 'Madagascar' };
+  // Madagascar no está aquí: es larga estancia (mín. 32 noches) y se reserva solo por WhatsApp
+  const BLABEL = { '': t('bk.all'), breeze: 'Breeze', pareclaret: 'Pare Claret', fenals: 'Fenals' };
+  const BOOKABLE = PH.APTS.filter(PH.bookable);
   $('#bk-bfilter').innerHTML = Object.entries(BLABEL).map(([k, v]) =>
     `<button type="button" data-b="${k}" aria-pressed="${k === st.b}">${v}</button>`).join('');
 
@@ -248,7 +251,7 @@
   $$('#bk-steps li').forEach((li, i) => li.addEventListener('click', () => { if (i + 1 < st.step && st.step < 4) goStep(i + 1); }));
 
   function renderApts() {
-    const list = PH.APTS.filter((a) => !st.b || a.b === st.b);
+    const list = BOOKABLE.filter((a) => !st.b || a.b === st.b);
     $('#bk-apts').innerHTML = list.map((a) => {
       const B = PH.BUILDINGS[a.b];
       const tooSmall = a.cap < st.guests;
@@ -282,7 +285,7 @@
     $$('#bk-bfilter button').forEach((x) => x.setAttribute('aria-pressed', x === b));
     renderApts();
   });
-  const MAX_G = Math.max(...PH.APTS.map((a) => a.cap)); // el piso más grande (Breeze N3) admite 6
+  const MAX_G = Math.max(...BOOKABLE.map((a) => a.cap)); // el piso más grande (Breeze N3) admite 6
   $$('.stepper button').forEach((b) => b.addEventListener('click', () => {
     st.guests = Math.min(MAX_G, Math.max(1, st.guests + Number(b.dataset.g)));
     $('#bk-guests').textContent = st.guests;
@@ -519,7 +522,7 @@
     requestAnimationFrame(() => document.getElementById('reserva').scrollIntoView());
   }
   const restore = () => {
-    if (!back || !PH.aptById(back.apt)) return false;
+    if (!back || !PH.bookable(PH.aptById(back.apt))) return false;
     st.apt = PH.aptById(back.apt);
     st.in = PH.parse(back.in); st.out = PH.parse(back.out); st.guests = back.guests;
     st.month = new Date(st.in.getFullYear(), st.in.getMonth(), 1);
@@ -545,7 +548,7 @@
     goStep(3);
     pay.email.value = back.email || ''; pay.name.value = back.name || ''; pay.tel.value = back.tel || '';
     say('pay.cancelled');
-  } else if (qp.get('apt') && PH.aptById(qp.get('apt'))) {
+  } else if (PH.bookable(PH.aptById(qp.get('apt')))) {
     st.apt = PH.aptById(qp.get('apt'));
     st.guests = Math.min(st.guests, st.apt.cap);
     $('#bk-guests').textContent = st.guests;

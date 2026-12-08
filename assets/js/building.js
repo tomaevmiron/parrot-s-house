@@ -35,7 +35,10 @@
   const noNote = bid !== 'fenals';
 
   /* ---------- HERO ---------- */
-  const min = PH.minPrice(apts);
+  // Larga estancia (Madagascar): sin precios ni reserva en la web; se reserva por WhatsApp (petición de la dueña, dic. 2026)
+  const LS = !!B.longStay;
+  const waBtn = (msg) => `<a class="btn btn--wa" href="${PH.waLink(msg)}" target="_blank" rel="noopener">${PH.icon('whatsapp')} ${t('wa.book')}</a>`;
+  const min = LS ? 0 : PH.minPrice(apts);
   // la dirección lleva directamente a Google Maps con la ruta («Cómo llegar») hasta la ficha que dio la dueña
   const mapUrl = B.route;
   // olas en lugar del sol (Breeze); cada línea se desplaza una longitud de onda (40) y vuelve a empezar sin saltos
@@ -56,10 +59,14 @@
         <h1 class="bh__name">${B.name}</h1>
         <p class="bh__about">${t('about.' + bid)}</p>
         <a class="bh__addr" href="${mapUrl}" target="_blank" rel="noopener" title="${t('loc.route')}">${PH.icon('pin')} <span>${B.address}</span> <b class="bh__route">${t('nav.reach')} ${PH.icon('arrow')}</b></a>
-        <div class="bh__row">
+        ${LS ? `<div class="bh__row">
+          ${waBtn(t('wa.msg'))}
+          <a class="btn btn--ghost bh__btn" href="#pisos">${t('bh.choose')} ${PH.icon('arrow')}</a>
+        </div>
+        <p class="bh__ls">${PH.icon('clock')} <span>${t('ls.note')}</span></p>` : `<div class="bh__row">
           <a class="btn bh__btn" href="#pisos">${t('bh.choose')} ${PH.icon('arrow')}</a>
           <span class="bh__from">${t('u.from')} <b>${PH.eur(min)}</b>${t('u.perNight')}</span>
-        </div>
+        </div>`}
       </div>
       <div class="bh__media">
         ${media}
@@ -79,7 +86,7 @@
         <span class="pitem__no">${a.code || (bid === 'madagascar' ? SUN(i + 1) : BLOOM)}</span>
         <span class="pitem__n">${a.name}</span>
         <span class="pitem__m">${PH.aptMeta(a)}</span>
-        <span class="pitem__p">${t('u.from')} ${PH.eur(a.base)}</span>
+        ${LS ? '' : `<span class="pitem__p">${t('u.from')} ${PH.eur(a.base)}</span>`}
       </button>`).join('')}</div>`;
   }
 
@@ -124,8 +131,10 @@
           <div>${PH.icon('users')}<dt>${t('q.guests')}</dt><dd>${a.cap}</dd></div>
         </dl>
         <ul class="pd__amen">${amenOf(a).map(([ic, label]) => `<li>${PH.icon(ic)}${label}</li>`).join('')}</ul>
+        ${LS ? `<p class="pd__ls">${PH.icon('clock')} ${t('u.longStay')}</p>` : ''}
         <div class="pd__ctas">
-          <a class="btn pd__book" href="index.html?apt=${a.id}#reserva" data-wing>${t('pd.book', { name: a.name })} ${PH.icon('arrow')}</a>
+          ${LS ? waBtn(t('wa.msgApt', { apt: a.name }))
+            : `<a class="btn pd__book" href="index.html?apt=${a.id}#reserva" data-wing>${t('pd.book', { name: a.name })} ${PH.icon('arrow')}</a>`}
         </div>
         ${apts.length > 2 ? `<div class="pd__nav">
           <button type="button" data-id="${prev.id}">${PH.icon('back')} ${prev.name}</button>
@@ -202,6 +211,15 @@
       <img src="${x.cover.replace('/01.jpg', '/01-s.jpg')}" alt="" loading="lazy">
       <span><small>${x.kind}</small><b>${x.name}</b></span>${PH.icon('arrow')}
     </a>`).join('');
+
+  /* ---------- Larga estancia: «Reservar» de la cabecera y WhatsApp flotante, con el mensaje ya escrito ---------- */
+  if (LS) {
+    const wa = PH.waLink(t('wa.msg'));
+    const hb = $('.header .btn');
+    if (hb) { hb.href = wa; hb.target = '_blank'; hb.rel = 'noopener'; hb.removeAttribute('data-wing'); }
+    const fl = $('a.wa');
+    if (fl) fl.href = wa;
+  }
 
   /* ---------- Arranque ---------- */
   const fromHash = (location.hash.match(/piso-(\d+)/) || [])[1];

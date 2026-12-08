@@ -54,9 +54,11 @@ PH.BUILDINGS = {
     maps: 'https://maps.app.goo.gl/YGCmZNdWjqw9GcPu9',
     route: PH.gRoute('Av. Passapera, 1, 17310 Lloret de Mar, Girona'),
   },
-  // Novedad (dic. 2026). Todavía sin fotos: en su lugar va una ilustración (assets/img/madagascar.svg)
+  // Novedad (dic. 2026). Todavía sin fotos: en su lugar va una ilustración (assets/img/madagascar.svg).
+  // longStay: alquiler de larga estancia (mínimo minNights noches), sin precios ni reserva en la web:
+  // se reserva solo por WhatsApp (petición de la dueña, dic. 2026)
   madagascar: {
-    id: 'madagascar', name: 'Madagascar', kind: 'Apartamentos junto al paseo', isNew: true,
+    id: 'madagascar', name: 'Madagascar', kind: 'Apartamentos junto al paseo', isNew: true, longStay: true, minNights: 32,
     page: 'madagascar.html', theme: 'madagascar',
     tagline: 'Apartamentos llenos de luz natural a solo unos pasos de las olas turquesa de la playa de Lloret.',
     address: 'Carrer dels Pescadors, 5 · Lloret de Mar',
@@ -118,19 +120,23 @@ PH.APTS = [
     note: 'Sofá rojo, comedor nórdico y gran balcón sobre el jardín y la piscina.', photos: 10 },
   // Madagascar (Carrer dels Pescadors, 5), según la dueña (dic. 2026). Sin fotos todavía (photos: 0).
   // beds: 0 = estudio. amen = lo que tiene cada piso (claves de AMENITY en building.js).
-  // ⚠️ Precios SIN CONFIRMAR: la dueña no los ha dado; son una simulación como los del resto
-  { id: 20, b: 'madagascar', name: 'Estudio 1', nameKey: 'apt.studio', no: 1, m2: 20, beds: 0, cap: 2, base: 45, photos: 0,
+  // Sin precio (base): es larga estancia y se reserva por WhatsApp, no con el widget de reserva
+  { id: 20, b: 'madagascar', name: 'Estudio 1', nameKey: 'apt.studio', no: 1, m2: 20, beds: 0, cap: 2, photos: 0,
     amen: ['wifi', 'kitchenB', 'linen', 'nosmoke', 'couples'] },
-  { id: 21, b: 'madagascar', name: 'Estudio 2', nameKey: 'apt.studio', no: 2, m2: 28, beds: 0, cap: 3, base: 50, photos: 0,
+  { id: 21, b: 'madagascar', name: 'Estudio 2', nameKey: 'apt.studio', no: 2, m2: 28, beds: 0, cap: 3, photos: 0,
     amen: ['wifi', 'kitchenB', 'linen', 'nosmoke'] },
-  { id: 22, b: 'madagascar', name: 'Apartamento de 2 habitaciones', nameKey: 'apt.twobed', m2: 44, beds: 2, cap: 6, base: 70, photos: 0,
+  { id: 22, b: 'madagascar', name: 'Apartamento de 2 habitaciones', nameKey: 'apt.twobed', m2: 44, beds: 2, cap: 6, photos: 0,
     amen: ['wifi', 'kitchen', 'tv', 'linen', 'kids', 'nosmoke'] },
-  { id: 23, b: 'madagascar', name: 'Apartamento con solárium', nameKey: 'apt.solarium', m2: 44, beds: 2, cap: 6, base: 75, photos: 0,
+  { id: 23, b: 'madagascar', name: 'Apartamento con solárium', nameKey: 'apt.solarium', m2: 44, beds: 2, cap: 6, photos: 0,
     amen: ['solarium', 'wifi', 'kitchen', 'tv', 'linen', 'kids', 'nosmoke'] },
 ];
 
 PH.aptById = (id) => PH.APTS.find((a) => a.id === Number(id));
 PH.aptsOf = (b) => PH.APTS.filter((a) => a.b === b);
+// Se pueden reservar y pagar en la web (Madagascar no: larga estancia, solo por WhatsApp)
+PH.bookable = (a) => !!a && !PH.BUILDINGS[a.b].longStay;
+// Enlace de WhatsApp con el mensaje ya escrito
+PH.waLink = (text) => `https://api.whatsapp.com/send?phone=${PH.CONTACT.phoneRaw}${text ? '&text=' + encodeURIComponent(text) : ''}`;
 // Pisos sin fotos (Madagascar, por ahora): la ilustración de su edificio
 PH.photo = (a, n, small) => (a.photos
   ? `assets/img/apt/${a.id}/${String(n).padStart(2, '0')}${small ? '-s' : ''}.jpg`

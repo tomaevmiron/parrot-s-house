@@ -131,6 +131,7 @@ html.intro-pending body { overflow: hidden; }
 .bcard__tag { font-size: 1.02rem; }
 .bcard__perks { list-style: none; padding: 0; margin: 4px 0 8px; display: flex; flex-wrap: wrap; gap: 6px; }
 .bcard__perks li { font-size: .8rem; font-weight: 600; padding: 5px 10px; }
+.bcard__ls { font-weight: 700; }
 .bcard__foot { margin-top: auto; padding-top: 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: .92rem; border-top: 1px solid; border-color: inherit; }
 .bcard__go { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
 .bcard__go .ico { transition: transform .3s; }
