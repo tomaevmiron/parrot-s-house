@@ -162,16 +162,31 @@ html.intro-pending body { overflow: hidden; }
 .bcard--fenals .bcard__perks li { background: #cdeee9; color: #0f5e54; border-radius: 10px 2px; }
 .bcard--fenals .bcard__foot { border-color: #c4e5df; }
 /* pinos y vientecillo en la esquina de abajo (como los rayos de sol de Madagascar): translúcidos y lentos */
-.bc-pines { position: absolute; right: -10px; bottom: -4px; width: 175px; z-index: -1; opacity: .3; overflow: visible; }
+.bc-pines { position: absolute; right: -10px; bottom: -4px; width: 205px; z-index: -1; opacity: .3; overflow: visible; }
 .bc-pine { fill: #1a9a8a; }
-.bc-pine__sway { transform-box: fill-box; transform-origin: 50% 100%; animation: fn-sway 5.5s ease-in-out infinite; animation-delay: calc(var(--i) * -1.7s); }
+.bc-pine__sway { transform-box: fill-box; transform-origin: 50% 100%; animation: fn-sway 5.5s ease-in-out infinite; }
 .bc-wind path { fill: none; stroke: #0f6e62; stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: 46 160; animation: fn-wind 4.8s linear infinite; }
-.bc-wind path:nth-child(2) { animation-delay: -1.6s; }
-.bc-wind path:nth-child(3) { animation-delay: -3.2s; }
 @keyframes fn-sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(3deg); } }
 @keyframes fn-wind { from { stroke-dashoffset: 206; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .bc-pine__sway, .bc-wind path { animation: none; } }
 [data-theme="dark"] .bc-pines { opacity: .22; }
+/* Breeze y Pare Claret: franja de abajo con su escena animada (mar / campo de flores), sin tapar el texto */
+.bcard--breeze .bcard__body, .bcard--pareclaret .bcard__body { padding-bottom: 76px; }
+.bc-sea, .bc-field { position: absolute; left: 0; bottom: 0; width: 100%; height: 66px; z-index: -1; pointer-events: none; }
+.bc-wave { animation: bz-wave linear infinite; }
+.bc-wave--3 { fill: #bcd3ea; opacity: .55; }
+.bc-wave--2 { fill: #7fb0e0; opacity: .45; animation-direction: reverse; }
+.bc-wave--1 { fill: #3b7fc4; opacity: .35; }
+.bc-bob { animation: bz-bob 4.5s ease-in-out infinite; }
+@keyframes bz-wave { to { transform: translateX(calc(var(--p) * -1)); } }
+@keyframes bz-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+.bc-field { opacity: .9; }
+.bc-field__hill { fill: #ecc9a2; opacity: .55; }
+.bc-fl { transform-box: fill-box; transform-origin: 50% 100%; animation: pc-sway 4s ease-in-out infinite; }
+.bc-fl__stem { fill: none; stroke: #7f8f45; stroke-width: 1.6; stroke-linecap: round; }
+.bc-fl__leaf { fill: #93a656; }
+@keyframes pc-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@media (prefers-reduced-motion: reduce) { .bc-wave, .bc-bob, .bc-fl { animation: none; } }
 
 /* Madagascar — la novedad: tarjeta a todo el ancho, ilustración a la izquierda y texto a la derecha.
    Luz de día: vainilla, sol, ciruela de baobab (mientras no hay fotos, assets/img/madagascar.svg) */
@@ -558,6 +573,9 @@ html.intro-pending body { overflow: hidden; }
 [data-theme="dark"] .bcard--pareclaret .bcard__perks li { background: #3a2a22; color: #f3c6a6; }
 [data-theme="dark"] .bcard--pareclaret .bcard__foot { border-color: #3a2c26; }
 [data-theme="dark"] .bc-blob { opacity: .12; }
+[data-theme="dark"] .bc-sea { opacity: .6; }
+[data-theme="dark"] .bc-field { opacity: .6; }
+[data-theme="dark"] .bc-field__hill { fill: #5a3d2c; }
 [data-theme="dark"] .bcard--fenals {
   background: var(--pine) 0 0 / 120px 120px, #0f2a2e; color: #d7efeb;
 }

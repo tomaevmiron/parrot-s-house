@@ -115,14 +115,40 @@
      ===================================================== */
   // Madagascar, la novedad (dic. 2026), va primero y a todo el ancho; debajo, las otras tres
   const order = ['madagascar', 'breeze', 'pareclaret', 'fenals'];
+  // Animaciones de las placas, al estilo del sol de Madagascar (petición de la dueña, dic. 2026)
+  // Breeze: el mar en movimiento — tres capas de olas que se desplazan a distinto ritmo
+  const wave = (p, amp, y) => {
+    let d = `M0 ${y}Q${p / 4} ${y - amp} ${p / 2} ${y}`;
+    for (let x = p / 2; x < 600 + 2 * p; x += p / 2) d += `T${x + p / 2} ${y}`;
+    return d + 'V70H0Z';
+  };
+  const sea = '<svg class="bc-sea" viewBox="0 0 600 70" preserveAspectRatio="xMinYMax slice" aria-hidden="true">' +
+    [[160, 6, 26, 13, 'bc-wave--3'], [120, 5, 38, 9, 'bc-wave--2'], [200, 7, 50, 7, 'bc-wave--1']].map(([p, amp, y, s, c], i) =>
+      `<g class="bc-bob" style="animation-delay:${-i * 1.3}s"><path class="bc-wave ${c}" style="--p:${p}px;animation-duration:${s}s" d="${wave(p, amp, y)}"/></g>`).join('') +
+    '</svg>';
+  // Pare Claret: un campo de flores que se mecen (amapolas, margaritas, flores terracota)
+  const FL = [['#d42a24', '#2a1b20'], ['#fffaf2', '#f2b33d'], ['#e07a3f', '#7a3f1e'], ['#f2b33d', '#b5532b'], ['#ef8f86', '#f6d36b']];
+  const flower = (k) => {
+    const x = 12 + k * 25 + ((k * 37) % 11), h = 24 + ((k * 53) % 22), r = 3.6 + ((k * 13) % 3) * .7, [pet, mid] = FL[(k * 7) % 5];
+    const petals = [0, 72, 144, 216, 288].map((a) => `<ellipse cx="0" cy="${-r}" rx="${r * .62}" ry="${r}" transform="rotate(${a})"/>`).join('');
+    return `<g transform="translate(${x} 70)"><g class="bc-fl" style="animation-delay:${-((k * 0.7) % 4).toFixed(2)}s">` +
+      `<path class="bc-fl__stem" d="M0 0q${k % 2 ? 3 : -3} ${-h / 2} 0 ${-h}"/><ellipse class="bc-fl__leaf" cx="${k % 2 ? 4 : -4}" cy="${-h * .35}" rx="4" ry="1.8" transform="rotate(${k % 2 ? -30 : 30} ${k % 2 ? 4 : -4} ${-h * .35})"/>` +
+      `<g transform="translate(0 ${-h})" fill="${pet}">${petals}<circle r="${r * .55}" fill="${mid}"/></g></g></g>`;
+  };
+  const field = '<svg class="bc-field" viewBox="0 0 600 70" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' +
+    '<path class="bc-field__hill" d="M0 70V56Q150 44 300 55T600 54V70Z"/>' +
+    Array.from({ length: 24 }, (_, k) => flower(k)).join('') + '</svg>';
   const deco = {
-    breeze: '',   // el sol de la foto se quitó a petición de la dueña (dic. 2026)
-    pareclaret: '<span class="bc-blob" aria-hidden="true"></span>',
-    // pinos que se mecen y ráfagas de viento, en la esquina, al estilo del sol de Madagascar
-    fenals: '<svg class="bc-pines" viewBox="0 0 220 170" aria-hidden="true">' +
-      '<g class="bc-wind"><path d="M6 46c26-10 44 8 70-2s40-10 58 0"/><path d="M30 74c22-8 36 6 58-2"/><path d="M0 102c30-10 50 6 76-4"/></g>' +
-      [[150, 168, 1], [192, 168, .8], [114, 168, .62]].map(([x, y, s], i) =>
-        `<g class="bc-pine" style="--i:${i}" transform="translate(${x} ${y}) scale(${s})"><g class="bc-pine__sway">` +
+    breeze: sea,   // (el sol de la foto se quitó a petición de la dueña)
+    pareclaret: '<span class="bc-blob" aria-hidden="true"></span>' + field,
+    // Fenals: pinos que se mecen y ráfagas de viento en la esquina
+    fenals: '<svg class="bc-pines" viewBox="0 0 260 170" aria-hidden="true">' +
+      '<g class="bc-wind">' + [
+        ['M6 46c26-10 44 8 70-2s40-10 58 0', 0], ['M30 74c22-8 36 6 58-2', 1.6], ['M0 102c30-10 50 6 76-4', 3.2],
+        ['M58 22c20-8 34 5 54-1', .8], ['M0 132c24-8 40 6 62-2', 2.4], ['M84 92c16-6 26 4 40-1', 4],
+      ].map(([d, dl]) => `<path d="${d}" style="animation-delay:${-dl}s"/>`).join('') + '</g>' +
+      [[66, .42], [234, .55], [104, .62], [192, .8], [150, 1]].map(([x, s], i) =>
+        `<g class="bc-pine" transform="translate(${x} 168) scale(${s})"><g class="bc-pine__sway" style="animation-delay:${-i * 1.7}s">` +
         '<rect x="-4" y="-22" width="8" height="22" rx="2"/><path d="M0-150l-26 44h14l-30 42h18l-36 46h120l-36-46h18l-30-42h14z"/></g></g>').join('') +
       '</svg>',
     madagascar: '<span class="bc-rays" aria-hidden="true"></span>',
