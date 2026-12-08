@@ -170,14 +170,18 @@ html.intro-pending body { overflow: hidden; }
 @keyframes fn-wind { from { stroke-dashoffset: 206; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .bc-pine__sway, .bc-wind path { animation: none; } }
 [data-theme="dark"] .bc-pines { opacity: .22; }
-/* Breeze y Pare Claret: franja de abajo con su escena animada (mar / campo de flores), sin tapar el texto */
-.bcard--breeze .bcard__body { padding-bottom: 76px; }
-.bcard--pareclaret .bcard__body { padding-bottom: 86px; }
-.bc-sea, .bc-field { position: absolute; left: 0; bottom: 0; width: 100%; height: 66px; z-index: -1; pointer-events: none; }
+/* Breeze, Pare Claret y Fenals: franja de abajo con su escena animada (mar / flores / pinos), sin tapar el texto.
+   El mismo hueco en las tres para que la línea de «desde … €/noche · Ver pisos» quede a la misma altura en todas;
+   Breeze tiene 1 px de borde, por eso 1 px menos de relleno. */
+.bcard--pareclaret .bcard__body, .bcard--fenals .bcard__body { padding-bottom: 86px; }
+.bcard--breeze .bcard__body { padding-bottom: 85px; }
+.bc-sea, .bc-field { position: absolute; left: 0; bottom: 0; width: 100%; height: 80px; z-index: -1; pointer-events: none; }
 .bc-wave { animation: bz-wave linear infinite; }
-.bc-wave--3 { fill: #bcd3ea; opacity: .55; }
-.bc-wave--2 { fill: #7fb0e0; opacity: .45; animation-direction: reverse; }
-.bc-wave--1 { fill: #3b7fc4; opacity: .35; }
+.bc-wave--1 { fill: #dbe8f5; opacity: .75; }
+.bc-wave--2 { fill: #bcd3ea; opacity: .6; animation-direction: reverse; }
+.bc-wave--3 { fill: #9cc0e6; opacity: .5; }
+.bc-wave--4 { fill: #6fa3da; opacity: .42; animation-direction: reverse; }
+.bc-wave--5 { fill: #3b7fc4; opacity: .38; }
 .bc-bob { animation: bz-bob 4.5s ease-in-out infinite; }
 @keyframes bz-wave { to { transform: translateX(calc(var(--p) * -1)); } }
 @keyframes bz-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
@@ -573,7 +577,12 @@ html.intro-pending body { overflow: hidden; }
 [data-theme="dark"] .bcard--pareclaret .bcard__perks li { background: #3a2a22; color: #f3c6a6; }
 [data-theme="dark"] .bcard--pareclaret .bcard__foot { border-color: #3a2c26; }
 [data-theme="dark"] .bc-blob { opacity: .12; }
-[data-theme="dark"] .bc-sea { opacity: .6; }
+[data-theme="dark"] .bc-sea { opacity: .8; }
+[data-theme="dark"] .bc-wave--1 { fill: #1d3d63; opacity: .9; }
+[data-theme="dark"] .bc-wave--2 { fill: #24507e; opacity: .8; }
+[data-theme="dark"] .bc-wave--3 { fill: #2d6399; opacity: .7; }
+[data-theme="dark"] .bc-wave--4 { fill: #3a77b3; opacity: .6; }
+[data-theme="dark"] .bc-wave--5 { fill: #4d8ccc; opacity: .55; }
 [data-theme="dark"] .bc-field { color: #f0956a; opacity: .4; }
 [data-theme="dark"] .bcard--fenals {
   background: var(--pine) 0 0 / 120px 120px, #0f2a2e; color: #d7efeb;

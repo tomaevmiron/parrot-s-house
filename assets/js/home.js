@@ -116,15 +116,16 @@
   // Madagascar, la novedad (dic. 2026), va primero y a todo el ancho; debajo, las otras tres
   const order = ['madagascar', 'breeze', 'pareclaret', 'fenals'];
   // Animaciones de las placas, al estilo del sol de Madagascar (petición de la dueña, dic. 2026)
-  // Breeze: el mar en movimiento — tres capas de olas que se desplazan a distinto ritmo
+  // Breeze: el mar en movimiento — cinco capas de olas (de la más lejana y clara a la más cercana)
+  // que se desplazan a distinto ritmo, alternando la dirección
   const wave = (p, amp, y) => {
     let d = `M0 ${y}Q${p / 4} ${y - amp} ${p / 2} ${y}`;
     for (let x = p / 2; x < 600 + 2 * p; x += p / 2) d += `T${x + p / 2} ${y}`;
-    return d + 'V70H0Z';
+    return d + 'V80H0Z';
   };
-  const sea = '<svg class="bc-sea" viewBox="0 0 600 70" preserveAspectRatio="xMinYMax slice" aria-hidden="true">' +
-    [[160, 6, 26, 13, 'bc-wave--3'], [120, 5, 38, 9, 'bc-wave--2'], [200, 7, 50, 7, 'bc-wave--1']].map(([p, amp, y, s, c], i) =>
-      `<g class="bc-bob" style="animation-delay:${-i * 1.3}s"><path class="bc-wave ${c}" style="--p:${p}px;animation-duration:${s}s" d="${wave(p, amp, y)}"/></g>`).join('') +
+  const sea = '<svg class="bc-sea" viewBox="0 0 600 80" preserveAspectRatio="xMinYMax slice" aria-hidden="true">' +
+    [[140, 4, 14, 14], [110, 5, 26, 11], [170, 6, 38, 9], [120, 5, 50, 7.5], [200, 7, 62, 6]].map(([p, amp, y, s], i) =>
+      `<g class="bc-bob" style="animation-delay:${-i * 1.1}s"><path class="bc-wave bc-wave--${i + 1}" style="--p:${p}px;animation-duration:${s}s" d="${wave(p, amp, y)}"/></g>`).join('') +
     '</svg>';
   // Pare Claret: campo de flores en silueta botánica, de un solo tono terracota y translúcido.
   // Solo flores (amapolas, tulipanes, margaritas, campanillas), en dos filas para que se vea poblado;
