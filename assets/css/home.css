@@ -375,7 +375,7 @@ html.intro-pending body { overflow: hidden; }
 .paym input { position: absolute; opacity: 0; }
 .paym span { display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border: 1.5px solid var(--line); border-radius: var(--r-leaf); font-weight: 600; transition: .2s; }
 .paym input:checked + span { border-color: var(--blue); background: var(--blue-soft); color: var(--blue-deep); }
-.paym input:focus-visible + span { outline: 3px solid var(--blue-soft); }
+.kbd .paym input:focus-visible + span { outline: 3px solid var(--blue-soft); }
 .bz { font-family: var(--font-display); font-weight: 800; color: #05a6bd; letter-spacing: -.02em; }
 .pm-pane { display: none; }
 .pm-pane.is-on { display: block; }

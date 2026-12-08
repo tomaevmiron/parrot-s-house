@@ -3,6 +3,12 @@
   const PH = window.PH;
   const t = PH.t, tn = PH.tn;
 
+  /* ---------- Recuadro de foco solo con teclado ----------
+     Tab o flechas → html.kbd (se ve el recuadro azul de foco); tocar o hacer clic → se quita. */
+  const html = document.documentElement;
+  addEventListener('keydown', (e) => { if (/^(Tab|Arrow)/.test(e.key)) html.classList.add('kbd'); }, true);
+  addEventListener('pointerdown', () => html.classList.remove('kbd'), true);
+
   PH.fillIcons = (root = document) => {
     root.querySelectorAll('i[data-ico]').forEach((i) => {
       i.outerHTML = PH.icon(i.dataset.ico);
