@@ -280,8 +280,9 @@
   (function taste() {
     const reel = $('#taste');
     if (!reel) return;
+    // sin «tapas en la terraza»: salía gente con la cara a la vista (la dueña no quiere caras, 9-12-2026)
     const CLIPS = [['cruasan', 'taste.cruasan'], ['pasteles', 'taste.pasteles'], ['paella', 'taste.paella'],
-      ['terraza-tapas', 'taste.tapas'], ['churros', 'taste.churros'], ['cocteles', 'taste.cocteles']];
+      ['churros', 'taste.churros'], ['cocteles', 'taste.cocteles']];
     reel.innerHTML = CLIPS.map(([n, k]) => `
       <li class="taste__item">
         <video muted loop playsinline preload="none" poster="assets/video/sabor-${n}.jpg" data-src="assets/video/sabor-${n}.mp4" aria-hidden="true"></video>

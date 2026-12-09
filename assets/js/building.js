@@ -13,13 +13,15 @@
     breeze: [['beach', t('am.beach')]],
     pareclaret: [['parking', t('am.parking')], ['elevator', t('am.elevator')], ['beach', t('am.beach2')]],
     fenals: [['beach', t('am.beach200')], ['pool', t('am.pool')], ['parking', t('am.parking')], ['elevator', t('am.elevator')], ['family', t('perk.family')]],
-    madagascar: [['beach', t('am.beach70')], ['paw', t('am.pets')], ['key', t('am.private')], ['crib', t('am.kidbeds')]],
+    madagascar: [['beach', t('am.beach70')], ['paw', t('am.pets')], ['key', t('am.private')]],
   };
   // Lo propio de cada piso (Madagascar: la dueña dio la lista piso a piso, PH.APTS[].amen)
   const AMENITY = {
     wifi: ['wifi', 'perk.wifi'], kitchenB: ['kitchen', 'am.kitchenB'], kitchen: ['kitchen', 'am.kitchen'], tv: ['tv', 'am.tv'],
     linen: ['towel', 'perk.linen'], nosmoke: ['nosmoke', 'am.nosmoke'], couples: ['heart', 'am.couples'],
     kids: ['family', 'am.kids'], solarium: ['sun', 'am.solarium'],
+    // Camas infantiles: solo en los estudios (la dueña la quitó de los pisos de 2 habitaciones y del ático, 9-12-2026)
+    kidbeds: ['crib', 'am.kidbeds'],
   };
   const amenOf = (a) => (a.amen
     ? [...a.amen.map((k) => [AMENITY[k][0], t(AMENITY[k][1])]), ...AMEN[bid]]

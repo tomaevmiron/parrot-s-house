@@ -10,8 +10,10 @@ PH.CONTACT = {
   email: 'parrotshouse.eu@gmail.com',
 };
 
-/* Certificado de registro de la marca: se abre al pulsar cualquier ® junto al nombre */
-PH.TRADEMARK_URL = 'https://parrotshouse.eu/static/files/%D0%A0%D0%B0%D0%B7%D1%80%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BE%20%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D0%B8.pdf';
+/* Certificado de registro de la marca: se abre al pulsar cualquier ® junto al nombre.
+   Solo los dos títulos españoles de la OEPM (páginas 4-7 del PDF de parrotshouse.eu, sin el certificado ruso:
+   petición de la dueña, 9-12-2026) */
+PH.TRADEMARK_URL = 'assets/docs/registro-marca.pdf';
 
 /* «Cómo llegar»: ruta de Google Maps hasta la ficha exacta de cada casa. La dueña pasó sus enlaces (dic. 2026)
    porque con las coordenadas la ruta no llegaba bien: destination es el texto de su enlace y destination_place_id,
@@ -119,17 +121,18 @@ PH.APTS = [
   // Sin precio (base): es larga estancia y se reserva por WhatsApp, no con el widget de reserva.
   // Los dos estudios comparten las mismas fotos (photoDir); la principal es «студия общий» de la dueña.
   { id: 20, b: 'madagascar', name: 'Estudio 1', nameKey: 'apt.studio', no: 1, m2: 20, beds: 0, cap: 2, photos: 12, photoDir: 'mg-estudio',
-    amen: ['wifi', 'kitchenB', 'linen', 'nosmoke', 'couples'] },
+    amen: ['wifi', 'kitchenB', 'linen', 'nosmoke', 'couples', 'kidbeds'] },
   { id: 21, b: 'madagascar', name: 'Estudio 2', nameKey: 'apt.studio', no: 2, m2: 28, beds: 0, cap: 3, photos: 12, photoDir: 'mg-estudio',
-    amen: ['wifi', 'kitchenB', 'linen', 'nosmoke'] },
+    amen: ['wifi', 'kitchenB', 'linen', 'nosmoke', 'kidbeds'] },
   // Dos pisos de 2 habitaciones iguales (misma información), cada uno con sus fotos
   { id: 22, b: 'madagascar', name: 'Apartamento 1 · 2 habitaciones', nameKey: 'apt.twobed', no: 1, m2: 44, beds: 2, cap: 6, photos: 14,
     amen: ['wifi', 'kitchen', 'tv', 'linen', 'kids', 'nosmoke'] },
   { id: 24, b: 'madagascar', name: 'Apartamento 2 · 2 habitaciones', nameKey: 'apt.twobed', no: 2, m2: 44, beds: 2, cap: 6, photos: 12,
     amen: ['wifi', 'kitchen', 'tv', 'linen', 'kids', 'nosmoke'] },
-  // Ático con terraza (corrección del 8-12-2026: no es un piso de 2 habitaciones): 47 m², 1 habitación, hasta 4
+  // Ático con terraza (corrección del 8-12-2026: no es un piso de 2 habitaciones): 47 m², 1 habitación, hasta 4.
+  // Sin «ideal para familias» ni camas infantiles (la dueña, 9-12-2026)
   { id: 23, b: 'madagascar', name: 'Ático con terraza', nameKey: 'apt.attic', m2: 47, beds: 1, cap: 4, photos: 10,
-    amen: ['solarium', 'wifi', 'kitchen', 'tv', 'linen', 'kids', 'nosmoke'] },
+    amen: ['solarium', 'wifi', 'kitchen', 'tv', 'linen', 'nosmoke'] },
 ];
 
 /* Total de apartamentos que se anuncia en la portada (20 entre los cuatro edificios, como dice la dueña) */

@@ -173,6 +173,11 @@ p { margin: 0; }
 }
 .nav a:hover, .nav a.is-active { color: #fff; background: var(--blue); }
 .header .btn { flex: none; }
+/* Ruso: con «Бронирование» (antes «Бронь») el menú no cabía y cortaba el botón de idioma: algo más apretado */
+@media (min-width: 1241px) {
+  html[lang="ru"] .header .wrap { gap: 14px; }
+  html[lang="ru"] .nav a { padding: 8px 9px; }
+}
 /* botón del menú (móvil): relleno del rojo del logo para que se vea al primer golpe de vista */
 .burger { display: none; margin-left: auto; width: 44px; height: 44px; border: 1.5px solid var(--pink-btn); background: var(--pink-btn); border-radius: var(--r-leaf); cursor: pointer; }
 .burger span { display: block; width: 20px; height: 2.5px; border-radius: 2px; background: #fff; margin: 4px auto; transition: transform .3s, opacity .3s; }
@@ -199,7 +204,9 @@ a.tm {
   position: relative; display: inline-block; color: inherit; text-decoration: none; cursor: pointer;
   border-radius: 50%; transition: color .2s, transform .2s;
 }
-a.tm { font-size: 1.1em; font-weight: 800; }
+/* aún más grande (la dueña, 9-12-2026: antes 1.1em); line-height 0 para que no separe las líneas */
+a.tm { font-size: 1.45em; font-weight: 800; line-height: 1; }
+sup:has(> a.tm) { line-height: 0; }
 a.tm::after { content: ''; position: absolute; inset: -9px -7px; }   /* zona táctil más grande */
 a.tm:hover, a.tm:focus-visible { color: var(--red); transform: scale(1.25); }
 

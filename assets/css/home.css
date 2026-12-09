@@ -283,7 +283,7 @@ html.intro-pending body { overflow: hidden; }
 .taste__head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px 40px; flex-wrap: wrap; margin-bottom: 24px; }
 .taste__title { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
 .taste__lead { margin: 0; max-width: 40rem; color: var(--ink-2); }
-.taste__reel { list-style: none; margin: 0; padding: 0 0 28px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.taste__reel { list-style: none; margin: 0; padding: 0 0 28px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
 .taste__item { position: relative; overflow: hidden; aspect-ratio: 9 / 16; border-radius: var(--r-card); background: var(--blue-soft); transform: translateZ(0); }
 .taste__item:nth-child(even) { transform: translate3d(0, 28px, 0); }
 .taste__item video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
