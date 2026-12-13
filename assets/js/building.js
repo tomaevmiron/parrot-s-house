@@ -98,14 +98,13 @@
 
   /* ---------- SELECTOR ---------- */
   // Breeze y Pare Claret: las mismas tarjetas en dos columnas, cada casa con su estilo.
-  // A la izquierda, el número del piso (Breeze), su flor (Pare Claret; luego irá ahí la foto del piso)
-  // o un sol con su número (Madagascar: los pisos llenos de luz)
-  const BLOOM = '<span class="flower__bloom" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></span>';
+  // A la izquierda, el número del piso (Breeze) o un sol con su número (Madagascar: los pisos llenos de luz).
+  // Pare Claret, solo el nombre: sin las flores de antes (petición de la dueña, 13-12-2026)
   const SUN = (n) => `<span class="sunno" aria-hidden="true"><b>${n}</b></span>`;
   function listHTML() {
     return `<div class="plist">${apts.map((a, i) => `
-      <button type="button" class="pitem" data-id="${a.id}"${a.swatch ? ` style="--sw:${a.swatch}"` : ''}>
-        <span class="pitem__no">${a.code || (bid === 'madagascar' ? SUN(i + 1) : BLOOM)}</span>
+      <button type="button" class="pitem" data-id="${a.id}">
+        ${bid === 'pareclaret' ? '' : `<span class="pitem__no">${a.code || SUN(i + 1)}</span>`}
         <span class="pitem__n">${a.name}</span>
         <span class="pitem__m">${PH.aptMeta(a)}</span>
         ${LS ? '' : `<span class="pitem__p">${t('u.from')} ${PH.eur(a.base)}</span>`}

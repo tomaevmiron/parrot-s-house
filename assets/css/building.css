@@ -74,18 +74,6 @@ body {
 .pitem__m { grid-area: m; color: var(--t-ink2); font-size: .9rem; }
 .pitem__p { grid-area: p; font-weight: 700; }
 
-/* flor de cada piso (Pare Claret); hasta que lleguen las fotos de los pisos */
-.flower__bloom { position: relative; display: block; width: 70px; height: 70px; --fs: .82; transform: scale(var(--fs)); transition: transform .7s cubic-bezier(.3, 1.5, .5, 1); }
-.flower__bloom i {
-  position: absolute; left: 50%; top: 50%; width: 26px; height: 34px; margin: -34px 0 0 -13px; background: var(--sw);
-  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; transform-origin: 50% 100%; border: 1px solid rgba(74, 41, 26, .14);
-}
-.flower__bloom i:nth-child(2) { transform: rotate(72deg); } .flower__bloom i:nth-child(3) { transform: rotate(144deg); }
-.flower__bloom i:nth-child(4) { transform: rotate(216deg); } .flower__bloom i:nth-child(5) { transform: rotate(288deg); }
-.flower__bloom b { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px; border-radius: 50%; background: #8a4b26; box-shadow: inset 0 0 0 3px #b8693a; }
-.pitem:hover .flower__bloom { transform: rotate(36deg) scale(calc(var(--fs) + .06)); }
-.pitem.is-sel .flower__bloom { transform: rotate(72deg) scale(calc(var(--fs) + .08)); }
-
 /* tarjetas de los pisos (Fenals) */
 .lanes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .lane {
@@ -236,10 +224,10 @@ body[data-b="pareclaret"] {
 [data-b="pareclaret"] .bh__deco { right: 22%; bottom: 8%; width: 46%; aspect-ratio: 1; border-radius: 50%; background: #f0b27a; opacity: .35; z-index: -1; }
 [data-b="pareclaret"] .bh__media { isolation: isolate; }
 [data-b="pareclaret"] .pd__name, [data-b="pareclaret"] .near-title { font-style: italic; }
-[data-b="pareclaret"] .pitem { padding: 12px 24px 12px 12px; transition: border-color .3s, box-shadow .3s, transform .35s cubic-bezier(.3, 1.4, .5, 1); }
+/* solo nombre, datos y precio: sin la columna de la izquierda */
+[data-b="pareclaret"] .pitem { grid-template-columns: 1fr auto; grid-template-areas: "n p" "m p"; padding: 18px 24px; transition: border-color .3s, box-shadow .3s, transform .35s cubic-bezier(.3, 1.4, .5, 1); }
 [data-b="pareclaret"] .pitem:hover { transform: translateY(-3px); }
 [data-b="pareclaret"] .pitem.is-sel { box-shadow: 0 0 0 3px var(--t-soft), 0 18px 34px -20px rgba(196, 98, 47, .6); }
-[data-b="pareclaret"] .pitem__no { min-width: 0; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: var(--t-soft); }
 [data-b="pareclaret"] .pitem__n { font-family: var(--t-head); font-style: italic; font-size: 1.3rem; }
 [data-b="pareclaret"] .pitem__p { color: var(--t-title); }
 [data-b="pareclaret"] .near__min { font-style: italic; }
@@ -363,9 +351,7 @@ body[data-b="madagascar"] {
   .pitem { grid-template-areas: "no n" "no m" "no p"; grid-template-columns: auto 1fr; padding: 14px 16px; }
   .pitem__no { min-width: 54px; font-size: 1.4rem; }
   .plist { grid-template-columns: 1fr; }
-  [data-b="pareclaret"] .pitem { padding: 10px 16px 10px 10px; }
-  [data-b="pareclaret"] .pitem__no { width: 64px; height: 64px; }
-  [data-b="pareclaret"] .flower__bloom { --fs: .68; }
+  [data-b="pareclaret"] .pitem { padding: 16px 18px; }
   [data-b="fenals"] .bh__deco { width: 80px; height: 80px; left: -2%; }
   [data-b="madagascar"] .pitem { padding: 10px 16px 10px 10px; }
   .sunno { width: 56px; height: 56px; }
@@ -395,7 +381,6 @@ body[data-b="madagascar"] {
 }
 [data-theme="dark"] [data-b="pareclaret"] .bh { background: radial-gradient(circle at 85% 20%, rgba(240, 149, 106, .16) 0, transparent 45%), #0f1925; }
 [data-theme="dark"] [data-b="pareclaret"] .bh__deco { opacity: .14; }
-[data-theme="dark"] .flower__bloom b { background: #c7773f; box-shadow: inset 0 0 0 3px #e29a63; }
 
 /* Fenals: piscina iluminada de noche */
 [data-theme="dark"] body[data-b="fenals"] {
