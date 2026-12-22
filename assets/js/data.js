@@ -7,7 +7,7 @@ window.PH = window.PH || {};
 PH.CONTACT = {
   phone: '+34 628 254 672',
   phoneRaw: '34628254672',
-  email: 'parrotshouse.eu@gmail.com',
+  email: 'reservation@parrotshouse.es',
 };
 
 /* Certificado de registro de la marca: se abre al pulsar cualquier ® junto al nombre.
