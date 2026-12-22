@@ -493,6 +493,7 @@
   const btnLabel = () => t(st.pm === 'card' && live ? 'bk.toStripe' : st.pm === 'arrival' ? 'bk.confirmBtn' : 'bk.payBtn');
   const say = (key) => { payMsg.textContent = key ? t(key) : ''; payMsg.hidden = !key; };
   $('#stripe-test').textContent = t(live ? 'pm.stripeTest' : 'pm.stripeSoon');
+  $('[data-i18n="pm.stripeText"]').hidden = !live;   // sin cobro no se va a la página de Stripe: no se anuncia
   payBtn.textContent = btnLabel();
   $('#paym').addEventListener('change', (e) => {
     st.pm = e.target.value;

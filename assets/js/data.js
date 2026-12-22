@@ -164,9 +164,10 @@ PH.TOURIST_TAX = 1.1; // € por adulto y noche (orientativo)
 
 /* Pago con tarjeta: dirección de la función de cobro en Cloudflare (cloudflare/pagos/worker.js).
    La función recalcula el precio y abre Stripe Checkout por el importe exacto (modo prueba).
-   Vacío = la opción "Tarjeta" funciona como simulación, sin cobrar.
+   Vacío = la opción "Tarjeta" funciona como simulación, sin cobrar. Vacío desde el 22-12-2026 (se cierra la cuenta de Stripe
+   de prueba); el cobro real irá por Beds24. La función era https://parrots-house-pagos.parrotshouse.workers.dev
    ⚠️ Si cambian los precios de aquí arriba, hay que cambiarlos también en la función. */
-PH.PAY_API = 'https://parrots-house-pagos.parrotshouse.workers.dev';
+PH.PAY_API = '';
 
 /* Reseñas de Google. Las trae cada día .github/workflows/resenas.yml (tools/resenas/actualizar.mjs) y las guarda
    en la rama «resenas» del repositorio, para no mezclarse con los cambios de la web. Solo 4–5 estrellas, las 10 más recientes. */
