@@ -81,8 +81,8 @@ PH.LOCATIONS = [
 ];
 
 /* Pisos. base = precio/noche en temporada baja (simulación). clean = limpieza por estancia (la dueña, 22-12-2026).
-   lic = licencia turística (la dueña, 22-12-2026). Sin poner, a la espera de que ella lo aclare: Look Down y Lotus
-   (dio el mismo número, HUTG-003379), Poppy Field (HUTG-003376, el mismo que Magnolia) y Blue Lagoon (no lo dio). */
+   lic = licencia turística (la dueña, 22-12-2026). Lotus y Look Down comparten número, igual que
+   Poppy Field y Magnolia (confirmado por la dueña). Falta el de Blue Lagoon: no lo ha dado. */
 PH.APTS = [
   // Breeze (4 pisos, N1–N4). Según la dueña: todos hasta 4 huéspedes; el de 2 habitaciones (N3), hasta 6
   { id: 18, b: 'breeze', name: 'Apartamento N1', code: 'N1', m2: 39, beds: 1, cap: 4, base: 50, clean: 75, lic: 'ATG-000190-74',
@@ -103,13 +103,13 @@ PH.APTS = [
     note: 'Cálido y luminoso, con sofá cama para una tercera persona.', photos: 10 },
   { id: 8, b: 'pareclaret', name: 'Red Wine', m2: 57, beds: 1, cap: 4, base: 40, clean: 70, lic: 'HUTG-003364',
     note: 'Tonos vino y madera, terraza y sofá cama para una tercera persona.', photos: 10 },
-  { id: 2, b: 'pareclaret', name: 'Look Down', m2: 55, beds: 1, cap: 4, base: 40, clean: 70,
+  { id: 2, b: 'pareclaret', name: 'Look Down', m2: 55, beds: 1, cap: 4, base: 40, clean: 70, lic: 'HUTG-003379',
     note: 'Terraza alta con vistas sobre los tejados de Lloret.', photos: 10 },
-  { id: 5, b: 'pareclaret', name: 'Poppy Field', m2: 55, beds: 1, cap: 4, base: 40, clean: 70,
+  { id: 5, b: 'pareclaret', name: 'Poppy Field', m2: 55, beds: 1, cap: 4, base: 40, clean: 70, lic: 'HUTG-003376',
     note: 'Inspirado en un campo de amapolas; sofá cama y terraza.', photos: 10 },
   { id: 6, b: 'pareclaret', name: 'Blue Lagoon', m2: 55, beds: 1, cap: 4, base: 40, clean: 70,
     note: 'Turquesas suaves, mesa de cristal y balcón corrido.', photos: 10 },
-  { id: 10, b: 'pareclaret', name: 'Lotus', m2: 55, beds: 1, cap: 4, base: 40, clean: 70,
+  { id: 10, b: 'pareclaret', name: 'Lotus', m2: 55, beds: 1, cap: 4, base: 40, clean: 70, lic: 'HUTG-003379',
     note: 'Sereno y cuidado, con cocina abierta y terraza.', photos: 10 },
   { id: 9, b: 'pareclaret', name: 'Sun Day', m2: 51, beds: 1, cap: 4, base: 40, clean: 70, lic: 'HUTG-003362',
     note: 'Sillas de colores, sofá rojo y terraza con mesa de mimbre.', photos: 10 },
