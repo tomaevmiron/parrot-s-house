@@ -224,7 +224,7 @@
               <label class="field"><span data-i18n="f.email">Email</span><input name="email" type="email" required autocomplete="email"></label>
               <label class="field"><span data-i18n="f.tel">Teléfono</span><input name="tel" type="tel" required autocomplete="tel"></label>
               <label class="field"><span data-i18n="f.eta">Hora de llegada aprox.</span>
-                <select name="eta"><option>14:00 – 16:00</option><option selected>16:00 – 19:00</option><option>19:00 – 22:00</option><option data-i18n="f.after22">Después de las 22:00</option></select></label>
+                <select name="eta"><option>15:00 – 17:00</option><option selected>17:00 – 19:00</option><option>19:00 – 22:00</option><option data-i18n="f.after22">Después de las 22:00</option></select></label>
               <label class="field field--full"><span data-i18n="f.notes">Peticiones (opcional)</span><textarea name="notes" rows="2" data-i18n-attr="placeholder:f.notesPh" placeholder="Cuna, trona, traslado desde el aeropuerto…"></textarea></label>
             </div>
           </fieldset>
@@ -233,7 +233,6 @@
             <div class="paym" id="paym">
               <label><input type="radio" name="pm" value="card" checked><span><i data-ico="card"></i> <span data-i18n="pm.card">Tarjeta</span></span></label>
               <label><input type="radio" name="pm" value="bizum"><span><b class="bz">bizum</b> Bizum</span></label>
-              <label><input type="radio" name="pm" value="arrival"><span><i data-ico="clock"></i> <span data-i18n="pm.arrival">Pagar al llegar</span></span></label>
             </div>
             <div class="pm-pane is-on" data-pm="card">
               <!-- La tarjeta se paga en la página segura de Stripe: la web nunca ve los datos de la tarjeta -->
@@ -244,7 +243,6 @@
               </div>
             </div>
             <div class="pm-pane" data-pm="bizum"><p data-i18n="pm.bizumText">Te enviaremos una solicitud de pago Bizum al teléfono indicado al confirmar.</p></div>
-            <div class="pm-pane" data-pm="arrival"><p data-i18n="pm.arrivalText">Pagas el total al llegar, en efectivo o con tarjeta. Guardamos tu reserva 48 h sin cargo.</p></div>
           </fieldset>
           <label class="check"><input type="checkbox" name="ok" required> <span data-i18n="f.terms">Acepto las condiciones de reserva y la política de cancelación.</span></label>
           <p class="pay-msg" id="pay-msg" role="alert" hidden></p>

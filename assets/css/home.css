@@ -419,13 +419,17 @@ html.intro-pending body { overflow: hidden; }
 .sum-b--breeze { color: #1b5fa6; } .sum-b--pareclaret { color: #b5532b; } .sum-b--fenals { color: #11786b; } .sum-b--madagascar { color: #a2560a; }
 .bk__sum h3 { font-size: 1.5rem; }
 .sum-meta { color: var(--ink-3); font-size: .88rem; margin: 4px 0 16px; }
+.sum-lic { white-space: nowrap; }
 .sum-dates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 14px; padding: 12px; background: var(--card); border-radius: 4px 16px; }
 .sum-dates dt { font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-3); }
 .sum-dates dd { margin: 0; font-weight: 700; font-size: .88rem; }
+.sum-dates dd small { display: block; margin-top: 2px; font-weight: 500; font-size: .74rem; color: var(--ink-3); }
 .sum-lines { list-style: none; margin: 0; padding: 0; }
 .sum-lines li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px dashed #c6d4e1; font-size: .95rem; }
 .sum-lines .sum-total { border-bottom: 0; padding-top: 14px; font-size: 1.2rem; }
 .sum-lines .sum-total b { font-family: var(--font-display); color: var(--blue-ink); }
+.sum-lines .sum-now { padding: 9px 12px; border: 0; border-radius: 4px 16px; background: var(--card); font-weight: 700; }
+.sum-lines .sum-now + li { border-bottom: 0; padding-inline: 12px; color: var(--ink-3); }
 .sum-note { font-size: .85rem; color: var(--ink-3); margin-top: 10px; }
 
 /* ---------- RESEÑAS ---------- */

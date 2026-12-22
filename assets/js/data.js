@@ -80,41 +80,43 @@ PH.LOCATIONS = [
   { id: 'madagascar', title: "Parrot's House Madagascar", buildings: ['madagascar'], lat: 41.69978, lng: 2.84984, address: 'Carrer dels Pescadors, 5, 17310 Lloret de Mar' },
 ];
 
-/* Pisos. base = precio/noche en temporada baja (simulación). */
+/* Pisos. base = precio/noche en temporada baja (simulación). clean = limpieza por estancia (la dueña, 22-12-2026).
+   lic = licencia turística (la dueña, 22-12-2026). Sin poner, a la espera de que ella lo aclare: Look Down y Lotus
+   (dio el mismo número, HUTG-003379), Poppy Field (HUTG-003376, el mismo que Magnolia) y Blue Lagoon (no lo dio). */
 PH.APTS = [
   // Breeze (4 pisos, N1–N4). Según la dueña: todos hasta 4 huéspedes; el de 2 habitaciones (N3), hasta 6
-  { id: 18, b: 'breeze', name: 'Apartamento N1', code: 'N1', m2: 39, beds: 1, cap: 4, base: 50,
+  { id: 18, b: 'breeze', name: 'Apartamento N1', code: 'N1', m2: 39, beds: 1, cap: 4, base: 50, clean: 75, lic: 'ATG-000190-74',
     note: 'Rayas arena y azul marino, sofá de terciopelo y cocina abierta con frente de azulejo azul.', photos: 9 },
-  { id: 17, b: 'breeze', name: 'Apartamento N2', code: 'N2', m2: 43, beds: 1, cap: 4, base: 50,
+  { id: 17, b: 'breeze', name: 'Apartamento N2', code: 'N2', m2: 43, beds: 1, cap: 4, base: 50, clean: 75, lic: 'ATG-000190-74',
     note: 'Papel pintado de azulejo azul, cocina negra mate y salón luminoso con balcón a la calle.', photos: 10 },
-  { id: 19, b: 'breeze', name: 'Apartamento N3', code: 'N3', m2: 59, beds: 2, cap: 6, base: 70,
+  { id: 19, b: 'breeze', name: 'Apartamento N3', code: 'N3', m2: 59, beds: 2, cap: 6, base: 70, clean: 95, lic: 'ATG-000190-74',
     note: 'Dos dormitorios con cabeceros de ratán, salón con sofá azul y suelo hidráulico geométrico.', photos: 10 },
-  { id: 16, b: 'breeze', name: 'Apartamento N4', code: 'N4', m2: 43, beds: 1, cap: 4, base: 50,
+  { id: 16, b: 'breeze', name: 'Apartamento N4', code: 'N4', m2: 43, beds: 1, cap: 4, base: 50, clean: 75, lic: 'ATG-000190-74',
     note: 'Mesa redonda, sofá azul y baño de azulejo metro con detalles marineros.', photos: 9 },
   // Pare Claret (9 pisos; Magnolia ya no está). Según la dueña: desde 40 €/noche; todos hasta 4 huéspedes,
   // White Orchid hasta 6 y Beige Rose hasta 5
-  { id: 3, b: 'pareclaret', name: 'White Orchid', m2: 75, beds: 2, cap: 6, base: 40,
+  { id: 3, b: 'pareclaret', name: 'White Orchid', m2: 75, beds: 2, cap: 6, base: 40, clean: 90, lic: 'HUTG-003388',
     note: 'El más amplio: dos dormitorios, salón con sofá cama y terraza con toldo.', photos: 10 },
-  { id: 4, b: 'pareclaret', name: 'Beige Rose', m2: 63, beds: 1, cap: 5, base: 40,
+  { id: 4, b: 'pareclaret', name: 'Beige Rose', m2: 63, beds: 1, cap: 5, base: 40, clean: 70, lic: 'HUTG-003374',
     note: 'Gran terraza naranja con sofá de exterior y dormitorio de madera maciza.', photos: 10 },
-  { id: 7, b: 'pareclaret', name: 'Sunflower', m2: 57, beds: 1, cap: 4, base: 40,
+  { id: 7, b: 'pareclaret', name: 'Sunflower', m2: 57, beds: 1, cap: 4, base: 40, clean: 70, lic: 'HUTG-003372',
     note: 'Cálido y luminoso, con sofá cama para una tercera persona.', photos: 10 },
-  { id: 8, b: 'pareclaret', name: 'Red Wine', m2: 57, beds: 1, cap: 4, base: 40,
+  { id: 8, b: 'pareclaret', name: 'Red Wine', m2: 57, beds: 1, cap: 4, base: 40, clean: 70, lic: 'HUTG-003364',
     note: 'Tonos vino y madera, terraza y sofá cama para una tercera persona.', photos: 10 },
-  { id: 2, b: 'pareclaret', name: 'Look Down', m2: 55, beds: 1, cap: 4, base: 40,
+  { id: 2, b: 'pareclaret', name: 'Look Down', m2: 55, beds: 1, cap: 4, base: 40, clean: 70,
     note: 'Terraza alta con vistas sobre los tejados de Lloret.', photos: 10 },
-  { id: 5, b: 'pareclaret', name: 'Poppy Field', m2: 55, beds: 1, cap: 4, base: 40,
+  { id: 5, b: 'pareclaret', name: 'Poppy Field', m2: 55, beds: 1, cap: 4, base: 40, clean: 70,
     note: 'Inspirado en un campo de amapolas; sofá cama y terraza.', photos: 10 },
-  { id: 6, b: 'pareclaret', name: 'Blue Lagoon', m2: 55, beds: 1, cap: 4, base: 40,
+  { id: 6, b: 'pareclaret', name: 'Blue Lagoon', m2: 55, beds: 1, cap: 4, base: 40, clean: 70,
     note: 'Turquesas suaves, mesa de cristal y balcón corrido.', photos: 10 },
-  { id: 10, b: 'pareclaret', name: 'Lotus', m2: 55, beds: 1, cap: 4, base: 40,
+  { id: 10, b: 'pareclaret', name: 'Lotus', m2: 55, beds: 1, cap: 4, base: 40, clean: 70,
     note: 'Sereno y cuidado, con cocina abierta y terraza.', photos: 10 },
-  { id: 9, b: 'pareclaret', name: 'Sun Day', m2: 51, beds: 1, cap: 4, base: 40,
+  { id: 9, b: 'pareclaret', name: 'Sun Day', m2: 51, beds: 1, cap: 4, base: 40, clean: 70, lic: 'HUTG-003362',
     note: 'Sillas de colores, sofá rojo y terraza con mesa de mimbre.', photos: 10 },
   // Fenals (desde 50 €/noche; los dos hasta 4 huéspedes)
-  { id: 11, b: 'fenals', name: 'LUX 1', m2: 51, beds: 1, cap: 4, base: 50,
+  { id: 11, b: 'fenals', name: 'LUX 1', m2: 51, beds: 1, cap: 4, base: 50, clean: 75, lic: 'HUTG-004298',
     note: 'Salón gris con chaise longue, cocina abierta y terraza con vistas a los pinos.', photos: 10 },
-  { id: 15, b: 'fenals', name: 'LUX 2', m2: 51, beds: 1, cap: 4, base: 50,
+  { id: 15, b: 'fenals', name: 'LUX 2', m2: 51, beds: 1, cap: 4, base: 50, clean: 75, lic: 'HUTG-004298',
     note: 'Sofá rojo, comedor nórdico y gran balcón sobre el jardín y la piscina.', photos: 10 },
   // Madagascar (Carrer dels Pescadors, 5), según la dueña (dic. 2026): 5 pisos.
   // beds: 0 = estudio. amen = lo que tiene cada piso (claves de AMENITY en building.js).
@@ -159,13 +161,17 @@ PH.season = (d) => {
   return { k: 'Baja', f: 1 };
 };
 PH.nightPrice = (apt, d) => Math.round((apt.base * PH.season(d).f) / 5) * 5;
-PH.CLEANING = 40;
+// Limpieza: importe por estancia de cada piso, en PH.APTS (clean). Normas de la dueña del 22-12-2026:
+PH.DEPOSIT = 0.3;        // parte del total que se paga al reservar (mínimo 30 %)
+PH.CHECKIN = '15:00';    // entrada desde
+PH.CHECKOUT = '11:00';   // salida hasta
 PH.TOURIST_TAX = 1.1; // € por adulto y noche (orientativo)
 
 /* Pago con tarjeta: dirección de la función de cobro en Cloudflare (cloudflare/pagos/worker.js).
    La función recalcula el precio y abre Stripe Checkout por el importe exacto (modo prueba).
    Vacío = la opción "Tarjeta" funciona como simulación, sin cobrar. Vacío desde el 22-12-2026 (se cierra la cuenta de Stripe
    de prueba); el cobro real irá por Beds24. La función era https://parrots-house-pagos.parrotshouse.workers.dev
+   (cobra el total y la limpieza antigua de 40 €: no volver a activarla sin cambiarla).
    ⚠️ Si cambian los precios de aquí arriba, hay que cambiarlos también en la función. */
 PH.PAY_API = '';
 

@@ -450,7 +450,9 @@
     const a = st.apt, n = PH.nights(st.in, st.out);
     const stay = stayTotal(a, st.in, st.out);
     const tax = Math.round(PH.TOURIST_TAX * Math.min(n, 7) * st.guests * 100) / 100;
-    return { n, stay, tax, total: stay + PH.CLEANING + tax };
+    const total = stay + a.clean + tax;
+    const now = Math.round(total * PH.DEPOSIT * 100) / 100;   // lo que se paga al reservar
+    return { n, stay, tax, total, now, rest: total - now };
   }
   function renderSum() {
     const el = $('#bk-sum');
@@ -463,34 +465,36 @@
     if (st.in && st.out) {
       const c = calc();
       rows = `
-        <dl class="sum-dates"><div><dt>${t('q.in')}</dt><dd>${PH.fmtDate(st.in, { weekday: 'short', day: 'numeric', month: 'short' })}</dd></div>
-        <div><dt>${t('q.out')}</dt><dd>${PH.fmtDate(st.out, { weekday: 'short', day: 'numeric', month: 'short' })}</dd></div>
+        <dl class="sum-dates"><div><dt>${t('q.in')}</dt><dd>${PH.fmtDate(st.in, { weekday: 'short', day: 'numeric', month: 'short' })}<small>${t('sum.inFrom', { h: PH.CHECKIN })}</small></dd></div>
+        <div><dt>${t('q.out')}</dt><dd>${PH.fmtDate(st.out, { weekday: 'short', day: 'numeric', month: 'short' })}<small>${t('sum.outBy', { h: PH.CHECKOUT })}</small></dd></div>
         <div><dt>${t('q.guests')}</dt><dd>${st.guests}</dd></div></dl>
         <ul class="sum-lines">
           <li><span>${c.n} ${tn('u.nights', c.n)}</span><b>${PH.eur(c.stay)}</b></li>
-          <li><span>${t('sum.cleaning')}</span><b>${PH.eur(PH.CLEANING)}</b></li>
+          <li><span>${t('sum.cleaning')}</span><b>${PH.eur(a.clean)}</b></li>
           <li><span>${t('sum.tax')}</span><b>${PH.eur(c.tax, 2)}</b></li>
           <li class="sum-total"><span>${t('sum.total')}</span><b>${PH.eur(c.total, 2)}</b></li>
+          <li class="sum-now"><span>${t('sum.now', { n: PH.DEPOSIT * 100 })}</span><b>${PH.eur(c.now, 2)}</b></li>
+          <li><span>${t('sum.rest')}</span><b>${PH.eur(c.rest, 2)}</b></li>
         </ul>
-        <p class="sum-note">${st.pm === 'arrival' ? t('sum.payNothing') : t('sum.cancel')}</p>`;
+        <p class="sum-note">${t('sum.cancel')}</p>`;
     } else {
       rows = `<p class="sum-note">${t('sum.pickDates', { p: PH.eur(a.base) })}</p>`;
     }
     el.innerHTML = `
       <div class="sum-photo"><img src="${PH.photo(a, 1, true)}" alt=""><span class="sum-b sum-b--${a.b}">${B.name}</span></div>
       <h3>${a.name}</h3>
-      <p class="sum-meta">${PH.aptMeta(a, true)}</p>
+      <p class="sum-meta">${PH.aptMeta(a, true)}${a.lic ? `<br>${t('spec.lic')}: <span class="sum-lic">${a.lic}</span>` : ''}</p>
       ${rows}`;
   }
 
   // Pago
   // Tarjeta → función de cobro (Cloudflare) → Stripe Checkout por el importe exacto (modo prueba).
-  // Sin PH.PAY_API, o con Bizum / pagar al llegar, la reserva sigue siendo una simulación.
+  // Sin PH.PAY_API, o con Bizum, la reserva sigue siendo una simulación.
   const pay = $('#pay');
   const payBtn = $('#pay-btn');
   const payMsg = $('#pay-msg');
   const live = !!PH.PAY_API;
-  const btnLabel = () => t(st.pm === 'card' && live ? 'bk.toStripe' : st.pm === 'arrival' ? 'bk.confirmBtn' : 'bk.payBtn');
+  const btnLabel = () => t(st.pm === 'card' && live ? 'bk.toStripe' : 'bk.payBtn');
   const say = (key) => { payMsg.textContent = key ? t(key) : ''; payMsg.hidden = !key; };
   $('#stripe-test').textContent = t(live ? 'pm.stripeTest' : 'pm.stripeSoon');
   $('[data-i18n="pm.stripeText"]').hidden = !live;   // sin cobro no se va a la página de Stripe: no se anuncia

@@ -160,6 +160,7 @@
           <div>${PH.icon('users')}<dt>${t('q.guests')}</dt><dd>${a.cap}</dd></div>
         </dl>
         <ul class="pd__amen">${amenOf(a).map(([ic, label]) => `<li>${PH.icon(ic)}${label}</li>`).join('')}</ul>
+        ${a.lic ? `<p class="pd__lic">${t('spec.lic')}: <b>${a.lic}</b></p>` : ''}
         ${LS ? `<p class="pd__ls">${PH.icon('clock')} <span>${t('ls.note')}</span></p>`   // sin botón de WhatsApp: basta el flotante (petición de la dueña)
           : `<div class="pd__ctas"><a class="btn pd__book" href="index.html?apt=${a.id}#reserva" data-wing>${t('pd.book', { name: a.name })} ${PH.icon('arrow')}</a></div>`}
         ${apts.length > 2 ? `<div class="pd__nav">

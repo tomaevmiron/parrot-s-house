@@ -122,6 +122,8 @@ body {
 .pd__amen { list-style: none; padding: 0; margin: 0 0 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 9px 16px; }
 .pd__amen li { display: flex; gap: 10px; align-items: center; font-size: .93rem; }
 .pd__amen .ico { color: var(--t-acc); }
+.pd__lic { margin: 0 0 20px; font-size: .85rem; color: var(--t-ink2); }
+.pd__lic b { white-space: nowrap; }
 .pd__ctas { display: flex; gap: 10px; flex-wrap: wrap; }
 .pd__nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--t-line); }
 .pd__nav button { border: 0; background: none; display: inline-flex; gap: 8px; align-items: center; font-weight: 700; color: var(--t-acc); cursor: pointer; padding: 6px 0; }
