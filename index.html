@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="meta.title">Parrot's House · Apartamentos en Lloret de Mar</title>
-  <meta name="description" data-i18n-attr="content:meta.desc" content="Parrot's House: 20 apartamentos turísticos en Lloret de Mar, Costa Brava. Aparthotel Breeze junto a la playa, Pare Claret en el centro con parking, Fenals con piscina y Madagascar junto al paseo marítimo.">
+  <meta name="description" data-i18n-attr="content:meta.desc" content="Parrot's House: 19 apartamentos turísticos en Lloret de Mar, Costa Brava. Aparthotel Breeze junto a la playa, Pare Claret en el centro con parking, Fenals con piscina y Madagascar junto al paseo marítimo.">
   <link rel="icon" type="image/png" href="assets/img/logo-original.png">
   <meta name="theme-color" content="#fcefed">
   <script>
@@ -244,7 +244,8 @@
             </div>
             <div class="pm-pane" data-pm="bizum"><p data-i18n="pm.bizumText">Te enviaremos una solicitud de pago Bizum al teléfono indicado al confirmar.</p></div>
           </fieldset>
-          <label class="check"><input type="checkbox" name="ok" required> <span data-i18n="f.terms">Acepto las condiciones de reserva y la política de cancelación.</span></label>
+          <label class="check"><input type="checkbox" name="ok" required> <span data-i18n-html="f.terms">Acepto las <a href="condiciones.html" target="_blank">condiciones de reserva y cancelación</a>.</span></label>
+          <p class="privacy-note" data-i18n-html="f.privacy">Usamos tus datos para gestionar la reserva y cumplir la ley. Lo explicamos en la <a href="privacidad.html" target="_blank">política de privacidad</a>.</p>
           <p class="pay-msg" id="pay-msg" role="alert" hidden></p>
           <p class="sim"><i data-ico="lock"></i> <span data-i18n="f.sim">Simulación de pago: no se realiza ningún cargo real.</span></p>
           <div class="bk__nav">
@@ -346,6 +347,12 @@
       </div>
     </div>
     <div class="legal">
+      <nav class="legal-links" data-i18n-attr="aria-label:lg.nav" aria-label="Información legal">
+        <a href="aviso-legal.html" data-wing data-i18n="lg.aviso">Aviso legal</a>
+        <a href="privacidad.html" data-wing data-i18n="lg.privacidad">Política de privacidad</a>
+        <a href="cookies.html" data-wing data-i18n="lg.cookies">Política de cookies</a>
+        <a href="condiciones.html" data-wing data-i18n="lg.condiciones">Condiciones de reserva</a>
+      </nav>
       <span>© <span id="year">2026</span> Parrot's House<sup>®</sup>. <span data-i18n="foot.legal">Nombre y logotipo son marcas registradas.</span></span>
       <span>Lloret de Mar · Costa Brava · Catalunya</span>
     </div>

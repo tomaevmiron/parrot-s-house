@@ -34,7 +34,7 @@
   const D = {
     /* --- meta --- */
     'meta.title': ["Parrot's House · Apartamentos en Lloret de Mar", "Parrot's House · Apartments in Lloret de Mar", "Parrot's House · Appartements à Lloret de Mar", "Parrot's House · Ferienwohnungen in Lloret de Mar", "Parrot's House · Appartementen in Lloret de Mar", "Parrot's House · Апартаменты в Льорет-де-Мар"],
-    'meta.desc': ["Parrot's House: 20 apartamentos turísticos en Lloret de Mar, Costa Brava. Aparthotel Breeze junto a la playa, Pare Claret en el centro con parking, Fenals con piscina y Madagascar junto al paseo marítimo.", "Parrot's House: 20 holiday apartments in Lloret de Mar, Costa Brava. Aparthotel Breeze by the beach, Pare Claret in the centre with parking, Fenals with a pool and Madagascar by the seafront promenade.", "Parrot's House : 20 appartements de vacances à Lloret de Mar, Costa Brava. L'aparthotel Breeze près de la plage, Pare Claret au centre avec parking, Fenals avec piscine et Madagascar près de la promenade.", "Parrot's House: 20 Ferienwohnungen in Lloret de Mar, Costa Brava. Aparthotel Breeze am Strand, Pare Claret im Zentrum mit Parkplatz, Fenals mit Pool und Madagascar an der Strandpromenade.", "Parrot's House: 20 vakantieappartementen in Lloret de Mar, Costa Brava. Aparthotel Breeze bij het strand, Pare Claret in het centrum met parkeergarage, Fenals met zwembad en Madagascar bij de boulevard.", "Parrot's House: 20 апартаментов в Льорет-де-Мар, Коста-Брава. Апарт-отель Breeze у пляжа, Pare Claret в центре с паркингом, Fenals с бассейном и Madagascar у набережной."],
+    'meta.desc': ["Parrot's House: 19 apartamentos turísticos en Lloret de Mar, Costa Brava. Aparthotel Breeze junto a la playa, Pare Claret en el centro con parking, Fenals con piscina y Madagascar junto al paseo marítimo.", "Parrot's House: 19 holiday apartments in Lloret de Mar, Costa Brava. Aparthotel Breeze by the beach, Pare Claret in the centre with parking, Fenals with a pool and Madagascar by the seafront promenade.", "Parrot's House : 19 appartements de vacances à Lloret de Mar, Costa Brava. L'aparthotel Breeze près de la plage, Pare Claret au centre avec parking, Fenals avec piscine et Madagascar près de la promenade.", "Parrot's House: 19 Ferienwohnungen in Lloret de Mar, Costa Brava. Aparthotel Breeze am Strand, Pare Claret im Zentrum mit Parkplatz, Fenals mit Pool und Madagascar an der Strandpromenade.", "Parrot's House: 19 vakantieappartementen in Lloret de Mar, Costa Brava. Aparthotel Breeze bij het strand, Pare Claret in het centrum met parkeergarage, Fenals met zwembad en Madagascar bij de boulevard.", "Parrot's House: 19 апартаментов в Льорет-де-Мар, Коста-Брава. Апарт-отель Breeze у пляжа, Pare Claret в центре с паркингом, Fenals с бассейном и Madagascar у набережной."],
 
     /* --- cabecera / pie --- */
     'nav.home': ['Inicio', 'Home', 'Accueil', 'Start', 'Home', 'Главная'],
@@ -56,6 +56,11 @@
     'foot.buildings': ['Edificios', 'Buildings', 'Résidences', 'Häuser', 'Gebouwen', 'Здания'],
     'foot.addresses': ['Direcciones', 'Addresses', 'Adresses', 'Adressen', 'Adressen', 'Адреса'],
     'foot.contact': ['Contacto', 'Contact', 'Contact', 'Kontakt', 'Contact', 'Контакты'],
+    'lg.nav': ['Información legal', 'Legal information', 'Informations légales', 'Rechtliches', 'Juridische informatie', 'Правовая информация', 'Правова інформація', 'Informazioni legali', 'Informação legal'],
+    'lg.aviso': ['Aviso legal', 'Legal notice', 'Mentions légales', 'Impressum', 'Colofon', 'Сведения о владельце', 'Відомості про власника', 'Note legali', 'Aviso legal'],
+    'lg.privacidad': ['Política de privacidad', 'Privacy policy', 'Politique de confidentialité', 'Datenschutzerklärung', 'Privacybeleid', 'Политика конфиденциальности', 'Політика конфіденційності', 'Politica sulla privacy', 'Política de privacidade'],
+    'lg.cookies': ['Política de cookies', 'Cookie policy', 'Politique de cookies', 'Cookie-Richtlinie', 'Cookiebeleid', 'Политика cookie', 'Політика cookie', 'Politica sui cookie', 'Política de cookies'],
+    'lg.condiciones': ['Condiciones de reserva', 'Booking terms', 'Conditions de réservation', 'Buchungsbedingungen', 'Boekingsvoorwaarden', 'Условия бронирования', 'Умови бронювання', 'Condizioni di prenotazione', 'Condições de reserva'],
     'foot.legal': ['Nombre y logotipo son marcas registradas.', 'Name and logo are registered trademarks.', 'Le nom et le logo sont des marques déposées.', 'Name und Logo sind eingetragene Marken.', 'Naam en logo zijn geregistreerde handelsmerken.', 'Название и логотип — зарегистрированные товарные знаки.'],
     'theme.toDark': ['Activar modo oscuro', 'Switch to dark mode', 'Activer le mode sombre', 'Dunkelmodus aktivieren', 'Donkere modus aanzetten', 'Включить тёмную тему'],
     'theme.toLight': ['Activar modo claro', 'Switch to light mode', 'Activer le mode clair', 'Hellmodus aktivieren', 'Lichte modus aanzetten', 'Включить светлую тему'],
@@ -225,7 +230,8 @@
     'bk.redirecting': ['Abriendo Stripe…', 'Opening Stripe…', 'Ouverture de Stripe…', 'Stripe wird geöffnet…', 'Stripe wordt geopend…', 'Открываем Stripe…'],
     'done.fineStripe': ['(Prueba: el pago se ha hecho en el modo de prueba de Stripe; no se ha cobrado dinero real ni enviado ningún email.)', '(Test: the payment was made in Stripe test mode; no real money was charged and no email was sent.)', '(Test : le paiement a été effectué en mode test Stripe ; aucun argent réel débité, aucun e-mail envoyé.)', '(Test: Die Zahlung erfolgte im Stripe-Testmodus; es wurde kein echtes Geld belastet und keine E-Mail gesendet.)', '(Test: de betaling is gedaan in de testmodus van Stripe; er is geen echt geld afgeschreven en geen e-mail verstuurd.)', '(Тест: оплата прошла в тестовом режиме Stripe; реальные деньги не списаны, письмо не отправлено.)'],
     'pm.arrivalText': ['Pagas el total al llegar, en efectivo o con tarjeta. Guardamos tu reserva 48 h sin cargo.', 'You pay the full amount on arrival, in cash or by card. We hold your booking for 48 h free of charge.', 'Vous payez le total à l’arrivée, en espèces ou par carte. Nous gardons votre réservation 48 h sans frais.', 'Sie zahlen den Gesamtbetrag bei Ankunft, bar oder mit Karte. Wir halten Ihre Buchung 48 Std. kostenlos.', 'Je betaalt het totaal bij aankomst, contant of met kaart. We houden je boeking 48 uur gratis vast.', 'Вы оплачиваете всю сумму при заезде наличными или картой. Мы бесплатно сохраняем бронирование 48 часов.'],
-    'f.terms': ['Acepto las condiciones de reserva y la política de cancelación.', 'I accept the booking terms and the cancellation policy.', "J'accepte les conditions de réservation et la politique d'annulation.", 'Ich akzeptiere die Buchungs- und Stornierungsbedingungen.', 'Ik ga akkoord met de boekingsvoorwaarden en het annuleringsbeleid.', 'Я принимаю условия бронирования и правила отмены.'],
+    'f.terms': ['Acepto las <a href="condiciones.html" target="_blank">condiciones de reserva y cancelación</a>.', 'I accept the <a href="condiciones.html" target="_blank">booking and cancellation terms</a>.', "J'accepte les <a href=\"condiciones.html\" target=\"_blank\">conditions de réservation et d'annulation</a>.", 'Ich akzeptiere die <a href="condiciones.html" target="_blank">Buchungs- und Stornierungsbedingungen</a>.', 'Ik ga akkoord met de <a href="condiciones.html" target="_blank">boekings- en annuleringsvoorwaarden</a>.', 'Я принимаю <a href="condiciones.html" target="_blank">условия бронирования и отмены</a>.', 'Я приймаю <a href="condiciones.html" target="_blank">умови бронювання та скасування</a>.', 'Accetto le <a href="condiciones.html" target="_blank">condizioni di prenotazione e cancellazione</a>.', 'Aceito as <a href="condiciones.html" target="_blank">condições de reserva e cancelamento</a>.'],
+    'f.privacy': ['Usamos tus datos para gestionar la reserva y cumplir la ley. Lo explicamos en la <a href="privacidad.html" target="_blank">política de privacidad</a>.', 'We use your details to manage your booking and comply with the law. See our <a href="privacidad.html" target="_blank">privacy policy</a>.', 'Nous utilisons vos données pour gérer la réservation et respecter la loi. Voir notre <a href="privacidad.html" target="_blank">politique de confidentialité</a>.', 'Wir nutzen Ihre Daten für die Buchung und um gesetzliche Pflichten zu erfüllen. Mehr dazu in der <a href="privacidad.html" target="_blank">Datenschutzerklärung</a>.', 'We gebruiken je gegevens om de boeking te regelen en de wet na te leven. Lees ons <a href="privacidad.html" target="_blank">privacybeleid</a>.', 'Мы используем ваши данные, чтобы оформить бронирование и выполнить требования закона. Подробнее в <a href="privacidad.html" target="_blank">политике конфиденциальности</a>.', 'Ми використовуємо ваші дані, щоб оформити бронювання й виконати вимоги закону. Докладніше в <a href="privacidad.html" target="_blank">політиці конфіденційності</a>.', 'Usiamo i tuoi dati per gestire la prenotazione e rispettare la legge. Lo spieghiamo nella <a href="privacidad.html" target="_blank">politica sulla privacy</a>.', 'Usamos os seus dados para gerir a reserva e cumprir a lei. Explicamos tudo na <a href="privacidad.html" target="_blank">política de privacidade</a>.'],
     'f.sim': ['Simulación de pago: no se realiza ningún cargo real.', 'Payment simulation: no real charge is made.', "Paiement simulé : aucun débit réel n'est effectué.", 'Zahlungssimulation: Es wird nichts belastet.', 'Betaalsimulatie: er wordt niets afgeschreven.', 'Симуляция оплаты: реальное списание не производится.'],
     'bk.payBtn': ['Confirmar y pagar', 'Confirm and pay', 'Confirmer et payer', 'Bestätigen und bezahlen', 'Bevestigen en betalen', 'Подтвердить и оплатить'],
     'bk.confirmBtn': ['Confirmar reserva', 'Confirm booking', 'Confirmer la réservation', 'Buchung bestätigen', 'Boeking bevestigen', 'Подтвердить бронирование'],
@@ -350,7 +356,6 @@
     8: ['Tonos vino y madera, terraza y sofá cama para una tercera persona.', 'Wine and wood tones, a terrace and a sofa bed for a third guest.', 'Tons lie-de-vin et bois, terrasse et canapé-lit pour une troisième personne.', 'Weinrot und Holz, Terrasse und Schlafsofa für eine dritte Person.', 'Wijnrode en houttinten, terras en slaapbank voor een derde gast.', 'Винные и древесные оттенки, терраса и диван-кровать для третьего гостя.'],
     2: ['Terraza alta con vistas sobre los tejados de Lloret.', 'High terrace overlooking the rooftops of Lloret.', 'Terrasse en hauteur avec vue sur les toits de Lloret.', 'Hoch gelegene Terrasse mit Blick über die Dächer von Lloret.', 'Hoog terras met uitzicht over de daken van Lloret.', 'Высокая терраса с видом на крыши Льорета.'],
     5: ['Inspirado en un campo de amapolas; sofá cama y terraza.', 'Inspired by a poppy field; sofa bed and terrace.', "Inspiré d'un champ de coquelicots ; canapé-lit et terrasse.", 'Inspiriert von einem Mohnfeld; Schlafsofa und Terrasse.', 'Geïnspireerd op een klaprozenveld; slaapbank en terras.', 'Вдохновлены маковым полем; диван-кровать и терраса.'],
-    6: ['Turquesas suaves, mesa de cristal y balcón corrido.', 'Soft turquoises, a glass table and a long balcony.', 'Turquoises doux, table en verre et long balcon.', 'Sanfte Türkistöne, Glastisch und durchgehender Balkon.', 'Zacht turquoise, glazen tafel en een lang balkon.', 'Мягкие бирюзовые тона, стеклянный стол и длинный балкон.'],
     10: ['Sereno y cuidado, con cocina abierta y terraza.', 'Calm and well kept, with an open kitchen and terrace.', 'Serein et soigné, avec cuisine ouverte et terrasse.', 'Ruhig und gepflegt, mit offener Küche und Terrasse.', 'Sereen en verzorgd, met open keuken en terras.', 'Спокойные и ухоженные, с открытой кухней и террасой.'],
     9: ['Sillas de colores, sofá rojo y terraza con mesa de mimbre.', 'Colourful chairs, a red sofa and a terrace with a wicker table.', 'Chaises colorées, canapé rouge et terrasse avec table en osier.', 'Bunte Stühle, rotes Sofa und Terrasse mit Korbtisch.', 'Kleurrijke stoelen, rode bank en terras met rieten tafel.', 'Яркие стулья, красный диван и терраса с плетёным столиком.'],
     11: ['Salón gris con chaise longue, cocina abierta y terraza con vistas a los pinos.', 'Grey living room with a chaise longue, open kitchen and a terrace overlooking the pines.', 'Salon gris avec méridienne, cuisine ouverte et terrasse avec vue sur les pins.', 'Graues Wohnzimmer mit Chaiselongue, offene Küche und Terrasse mit Blick auf die Pinien.', 'Grijze woonkamer met chaise longue, open keuken en terras met uitzicht op de dennen.', 'Серая гостиная с шезлонгом, открытая кухня и терраса с видом на сосны.'],
@@ -388,7 +393,7 @@
   /* ---------- Українська (uk) — se añade como 7.ª columna ---------- */
   const UK = {
     'meta.title': "Parrot's House · Апартаменти в Льорет-де-Мар",
-    'meta.desc': "Parrot's House: 20 апартаментів у Льорет-де-Мар, Коста-Брава. Апарт-готель Breeze біля пляжу, Pare Claret у центрі з парковкою, Fenals із басейном і Madagascar біля набережної.",
+    'meta.desc': "Parrot's House: 19 апартаментів у Льорет-де-Мар, Коста-Брава. Апарт-готель Breeze біля пляжу, Pare Claret у центрі з парковкою, Fenals із басейном і Madagascar біля набережної.",
     'nav.home': 'Головна', 'nav.apts': 'Апартаменти', 'nav.around': 'Околиці', 'nav.book': 'Бронювання', 'nav.reviews': 'Відгуки', 'nav.reach': 'Як дістатися',
     'cta.bookNow': 'Забронювати', 'cta.book': 'Забронювати',
     'aria.menu': 'Відкрити меню', 'aria.wa': 'Напишіть нам у WhatsApp', 'aria.lang': 'Мова',
@@ -454,7 +459,7 @@
     'bk.toStripe': 'Перейти до оплати', 'bk.redirecting': 'Відкриваємо Stripe…',
     'done.fineStripe': '(Тест: оплата пройшла в тестовому режимі Stripe; реальні гроші не списано, листа не надіслано.)',
     'pm.arrivalText': 'Ви сплачуєте всю суму під час заїзду готівкою або карткою. Ми безкоштовно тримаємо бронювання 48 годин.',
-    'f.terms': 'Я приймаю умови бронювання та правила скасування.', 'f.sim': 'Симуляція оплати: реальне списання не здійснюється.',
+    'f.sim': 'Симуляція оплати: реальне списання не здійснюється.',
     'bk.payBtn': 'Підтвердити й оплатити', 'bk.confirmBtn': 'Підтвердити бронювання', 'bk.processing': 'Обробка…',
     'done.title': 'Бронювання підтверджено!', 'done.code': 'Код бронювання', 'done.sent': 'Ми надіслали деталі на',
     'done.fine': '(Симуляція: лист не надіслано, оплату не списано.)', 'done.again': 'Нове бронювання',
@@ -503,7 +508,6 @@
     8: 'Винні та дерев’яні відтінки, тераса й диван-ліжко для третього гостя.',
     2: 'Висока тераса з видом на дахи Льорета.',
     5: 'Натхненні маковим полем; диван-ліжко й тераса.',
-    6: 'М’які бірюзові тони, скляний стіл і довгий балкон.',
     10: 'Спокійні й доглянуті, з відкритою кухнею та терасою.',
     9: 'Яскраві стільці, червоний диван і тераса з плетеним столиком.',
     11: 'Сіра вітальня з шезлонгом, відкрита кухня й тераса з видом на сосни.',
@@ -543,7 +547,7 @@
   /* ---------- Italiano (it) ---------- */
   const IT = {
     'meta.title': "Parrot's House · Appartamenti a Lloret de Mar",
-    'meta.desc': "Parrot's House: 20 appartamenti per vacanze a Lloret de Mar, Costa Brava. L'aparthotel Breeze vicino alla spiaggia, Pare Claret in centro con parcheggio, Fenals con piscina e Madagascar sul lungomare.",
+    'meta.desc': "Parrot's House: 19 appartamenti per vacanze a Lloret de Mar, Costa Brava. L'aparthotel Breeze vicino alla spiaggia, Pare Claret in centro con parcheggio, Fenals con piscina e Madagascar sul lungomare.",
     'nav.home': 'Home', 'nav.apts': 'Appartamenti', 'nav.around': 'Dintorni', 'nav.book': 'Prenota', 'nav.reviews': 'Recensioni', 'nav.reach': 'Come arrivare',
     'cta.bookNow': 'Prenota ora', 'cta.book': 'Prenota',
     'aria.menu': 'Apri il menu', 'aria.wa': 'Scrivici su WhatsApp', 'aria.lang': 'Lingua',
@@ -608,7 +612,7 @@
     'bk.toStripe': 'Vai al pagamento sicuro', 'bk.redirecting': 'Apertura di Stripe…',
     'done.fineStripe': '(Test: il pagamento è avvenuto in modalità test di Stripe; nessun addebito reale e nessuna email inviata.)',
     'pm.arrivalText': "Paghi l'intero importo all'arrivo, in contanti o con carta. Teniamo la tua prenotazione per 48 ore senza costi.",
-    'f.terms': 'Accetto le condizioni di prenotazione e la politica di cancellazione.', 'f.sim': 'Pagamento simulato: non viene effettuato alcun addebito reale.',
+    'f.sim': 'Pagamento simulato: non viene effettuato alcun addebito reale.',
     'bk.payBtn': 'Conferma e paga', 'bk.confirmBtn': 'Conferma la prenotazione', 'bk.processing': 'Elaborazione…',
     'done.title': 'Prenotazione confermata!', 'done.code': 'Codice di prenotazione', 'done.sent': 'Abbiamo inviato i dettagli a',
     'done.fine': '(Simulazione: nessuna email inviata e nessun addebito effettuato.)', 'done.again': "Fai un'altra prenotazione",
@@ -657,7 +661,6 @@
     8: 'Toni vinaccia e legno, terrazza e divano letto per una terza persona.',
     2: 'Terrazza in alto con vista sui tetti di Lloret.',
     5: 'Ispirato a un campo di papaveri; divano letto e terrazza.',
-    6: 'Turchesi tenui, tavolo in vetro e lungo balcone.',
     10: 'Sereno e curato, con cucina a vista e terrazza.',
     9: 'Sedie colorate, divano rosso e terrazza con tavolino in vimini.',
     11: 'Soggiorno grigio con chaise longue, cucina a vista e terrazza con vista sui pini.',
@@ -693,7 +696,7 @@
   /* ---------- Português europeu (pt) ---------- */
   const PT = {
     'meta.title': "Parrot's House · Apartamentos em Lloret de Mar",
-    'meta.desc': "Parrot's House: 20 apartamentos de férias em Lloret de Mar, Costa Brava. O aparthotel Breeze junto à praia, Pare Claret no centro com estacionamento, Fenals com piscina e Madagascar junto ao passeio marítimo.",
+    'meta.desc': "Parrot's House: 19 apartamentos de férias em Lloret de Mar, Costa Brava. O aparthotel Breeze junto à praia, Pare Claret no centro com estacionamento, Fenals com piscina e Madagascar junto ao passeio marítimo.",
     'nav.home': 'Início', 'nav.apts': 'Apartamentos', 'nav.around': 'Arredores', 'nav.book': 'Reservar', 'nav.reviews': 'Avaliações', 'nav.reach': 'Como chegar',
     'cta.bookNow': 'Reservar agora', 'cta.book': 'Reservar',
     'aria.menu': 'Abrir menu', 'aria.wa': 'Escreva-nos pelo WhatsApp', 'aria.lang': 'Idioma',
@@ -758,7 +761,7 @@
     'bk.toStripe': 'Ir para o pagamento seguro', 'bk.redirecting': 'A abrir a Stripe…',
     'done.fineStripe': '(Teste: o pagamento foi feito no modo de teste da Stripe; não foi cobrado dinheiro real nem enviado nenhum email.)',
     'pm.arrivalText': 'Paga o total à chegada, em numerário ou com cartão. Guardamos a sua reserva 48 h sem custos.',
-    'f.terms': 'Aceito as condições de reserva e a política de cancelamento.', 'f.sim': 'Pagamento simulado: não é feita nenhuma cobrança real.',
+    'f.sim': 'Pagamento simulado: não é feita nenhuma cobrança real.',
     'bk.payBtn': 'Confirmar e pagar', 'bk.confirmBtn': 'Confirmar reserva', 'bk.processing': 'A processar…',
     'done.title': 'Reserva confirmada!', 'done.code': 'Código de reserva', 'done.sent': 'Enviámos os detalhes para',
     'done.fine': '(Simulação: não foi enviado nenhum email nem feita nenhuma cobrança.)', 'done.again': 'Fazer outra reserva',
@@ -807,7 +810,6 @@
     8: 'Tons de vinho e madeira, terraço e sofá-cama para uma terceira pessoa.',
     2: 'Terraço alto com vista sobre os telhados de Lloret.',
     5: 'Inspirado num campo de papoilas; sofá-cama e terraço.',
-    6: 'Turquesas suaves, mesa de vidro e varanda corrida.',
     10: 'Sereno e cuidado, com cozinha aberta e terraço.',
     9: 'Cadeiras coloridas, sofá vermelho e terraço com mesa de vime.',
     11: 'Sala cinzenta com chaise longue, cozinha aberta e terraço com vista para os pinheiros.',

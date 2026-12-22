@@ -101,7 +101,7 @@
   })();
 
   /* =====================================================
-     2 · SERVICIOS (con las cifras clave como iconos: 20 apartamentos, 4 ubicaciones…)
+     2 · SERVICIOS (con las cifras clave como iconos: 19 apartamentos, 4 ubicaciones…)
      ===================================================== */
   const PERKS = [
     ['home', 'fact.apts', String(PH.TOTAL_APTS)], ['pin', 'fact.locs', String(PH.LOCATIONS.length)], ['beach', 'fact.beach', '2'], ['clock', 'fact.care', '24/7'],

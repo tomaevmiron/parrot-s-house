@@ -15,6 +15,20 @@ PH.CONTACT = {
    petición de la dueña, 9-12-2026) */
 PH.TRADEMARK_URL = 'assets/docs/registro-marca.pdf';
 
+/* Páginas legales. Lo que está en null se ve en la web como «pendiente»: rellénalo cuando lo dé la dueña.
+   rest y late van por idioma: { es: '…', en: '…', fr: '…', de: '…', nl: '…', ru: '…', uk: '…', it: '…', pt: '…' }.
+   Con todo completo y la web abierta a reservas reales, pon draft en false para quitar el aviso de arriba. */
+PH.LEGAL = {
+  draft: true,
+  updated: '2026-12-22',
+  company: null,    // nombre exacto de la S.L.
+  nif: null,        // B…
+  address: null,    // domicilio social
+  registry: null,   // Registro Mercantil: provincia, tomo, folio y hoja
+  rest: null,       // cuándo se paga el 70 % restante
+  late: null,       // qué pasa si se cancela con menos de 7 días
+};
+
 /* «Cómo llegar»: ruta de Google Maps hasta la ficha exacta de cada casa. La dueña pasó sus enlaces (dic. 2026)
    porque con las coordenadas la ruta no llegaba bien: destination es el texto de su enlace y destination_place_id,
    la ficha de Google (Fenals no tiene ficha propia: su enlace es solo la dirección). */
@@ -82,7 +96,7 @@ PH.LOCATIONS = [
 
 /* Pisos. base = precio/noche en temporada baja (simulación). clean = limpieza por estancia (la dueña, 22-12-2026).
    lic = licencia turística (la dueña, 22-12-2026). Lotus y Look Down comparten número, igual que
-   Poppy Field y Magnolia (confirmado por la dueña). Falta el de Blue Lagoon: no lo ha dado. */
+   Poppy Field y Magnolia, que ya no está (confirmado por la dueña). */
 PH.APTS = [
   // Breeze (4 pisos, N1–N4). Según la dueña: todos hasta 4 huéspedes; el de 2 habitaciones (N3), hasta 6
   { id: 18, b: 'breeze', name: 'Apartamento N1', code: 'N1', m2: 39, beds: 1, cap: 4, base: 50, clean: 75, lic: 'ATG-000190-74',
@@ -93,7 +107,7 @@ PH.APTS = [
     note: 'Dos dormitorios con cabeceros de ratán, salón con sofá azul y suelo hidráulico geométrico.', photos: 10 },
   { id: 16, b: 'breeze', name: 'Apartamento N4', code: 'N4', m2: 43, beds: 1, cap: 4, base: 50, clean: 75, lic: 'ATG-000190-74',
     note: 'Mesa redonda, sofá azul y baño de azulejo metro con detalles marineros.', photos: 9 },
-  // Pare Claret (9 pisos; Magnolia ya no está). Según la dueña: desde 40 €/noche; todos hasta 4 huéspedes,
+  // Pare Claret (8 pisos; Magnolia y el antiguo id 6, vendido en dic. 2026, ya no están). Según la dueña: desde 40 €/noche; todos hasta 4 huéspedes,
   // White Orchid hasta 6 y Beige Rose hasta 5
   { id: 3, b: 'pareclaret', name: 'White Orchid', m2: 75, beds: 2, cap: 6, base: 40, clean: 90, lic: 'HUTG-003388',
     note: 'El más amplio: dos dormitorios, salón con sofá cama y terraza con toldo.', photos: 10 },
@@ -107,8 +121,6 @@ PH.APTS = [
     note: 'Terraza alta con vistas sobre los tejados de Lloret.', photos: 10 },
   { id: 5, b: 'pareclaret', name: 'Poppy Field', m2: 55, beds: 1, cap: 4, base: 40, clean: 70, lic: 'HUTG-003376',
     note: 'Inspirado en un campo de amapolas; sofá cama y terraza.', photos: 10 },
-  { id: 6, b: 'pareclaret', name: 'Blue Lagoon', m2: 55, beds: 1, cap: 4, base: 40, clean: 70,
-    note: 'Turquesas suaves, mesa de cristal y balcón corrido.', photos: 10 },
   { id: 10, b: 'pareclaret', name: 'Lotus', m2: 55, beds: 1, cap: 4, base: 40, clean: 70, lic: 'HUTG-003379',
     note: 'Sereno y cuidado, con cocina abierta y terraza.', photos: 10 },
   { id: 9, b: 'pareclaret', name: 'Sun Day', m2: 51, beds: 1, cap: 4, base: 40, clean: 70, lic: 'HUTG-003362',

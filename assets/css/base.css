@@ -281,6 +281,7 @@ a.tm:hover, a.tm:focus-visible { color: var(--red); transform: scale(1.25); }
 .footer .brand small { color: #d9b3b8; }
 .footer p.about { margin-top: 16px; max-width: 34ch; color: #dcbfc3; font-size: .95rem; }
 .footer .legal { margin-top: 50px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .14); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: .85rem; color: #c9a7ac; }
+.footer .legal-links { flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: .92rem; }
 .footer .contact-line { display: flex; align-items: center; gap: 10px; }
 @media (max-width: 860px) { .footer .grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .footer .grid { grid-template-columns: 1fr; } }

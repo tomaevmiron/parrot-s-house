@@ -400,6 +400,8 @@ html.intro-pending body { overflow: hidden; }
 .done-paid { margin-top: 6px; font-weight: 700; color: var(--blue-deep); }
 .check { display: flex; gap: 10px; align-items: flex-start; font-size: .92rem; cursor: pointer; }
 .check input { margin-top: 5px; accent-color: var(--blue); }
+.check a, .privacy-note a { color: var(--blue-deep); text-underline-offset: 3px; }
+.privacy-note { margin-top: 10px; font-size: .88rem; color: var(--ink-2); }
 .check.is-bad { color: var(--red-deep); }
 .sim { display: flex; gap: 8px; align-items: center; font-size: .85rem; color: var(--ink-3); margin-top: 12px; }
 .bk__done { text-align: center; padding: 34px 0 10px; }
