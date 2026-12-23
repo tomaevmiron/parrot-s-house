@@ -31,6 +31,7 @@ const APTS = {
   8: { name: 'Red Wine', b: 'Pare Claret', cap: 4, base: 40 },
   2: { name: 'Look Down', b: 'Pare Claret', cap: 4, base: 40 },
   5: { name: 'Poppy Field', b: 'Pare Claret', cap: 4, base: 40 },
+  6: { name: 'Blue Lagoon', b: 'Pare Claret', cap: 4, base: 40 },
   10: { name: 'Lotus', b: 'Pare Claret', cap: 4, base: 40 },
   9: { name: 'Sun Day', b: 'Pare Claret', cap: 4, base: 40 },
   11: { name: 'LUX 1', b: 'Fenals', cap: 4, base: 50 },

@@ -34,7 +34,7 @@
   const D = {
     /* --- meta --- */
     'meta.title': ["Parrot's House · Apartamentos en Lloret de Mar", "Parrot's House · Apartments in Lloret de Mar", "Parrot's House · Appartements à Lloret de Mar", "Parrot's House · Ferienwohnungen in Lloret de Mar", "Parrot's House · Appartementen in Lloret de Mar", "Parrot's House · Апартаменты в Льорет-де-Мар"],
-    'meta.desc': ["Parrot's House: 19 apartamentos turísticos en Lloret de Mar, Costa Brava. Aparthotel Breeze junto a la playa, Pare Claret en el centro con parking, Fenals con piscina y Madagascar junto al paseo marítimo.", "Parrot's House: 19 holiday apartments in Lloret de Mar, Costa Brava. Aparthotel Breeze by the beach, Pare Claret in the centre with parking, Fenals with a pool and Madagascar by the seafront promenade.", "Parrot's House : 19 appartements de vacances à Lloret de Mar, Costa Brava. L'aparthotel Breeze près de la plage, Pare Claret au centre avec parking, Fenals avec piscine et Madagascar près de la promenade.", "Parrot's House: 19 Ferienwohnungen in Lloret de Mar, Costa Brava. Aparthotel Breeze am Strand, Pare Claret im Zentrum mit Parkplatz, Fenals mit Pool und Madagascar an der Strandpromenade.", "Parrot's House: 19 vakantieappartementen in Lloret de Mar, Costa Brava. Aparthotel Breeze bij het strand, Pare Claret in het centrum met parkeergarage, Fenals met zwembad en Madagascar bij de boulevard.", "Parrot's House: 19 апартаментов в Льорет-де-Мар, Коста-Брава. Апарт-отель Breeze у пляжа, Pare Claret в центре с паркингом, Fenals с бассейном и Madagascar у набережной."],
+    'meta.desc': ["Parrot's House: 20 apartamentos turísticos en Lloret de Mar, Costa Brava. Aparthotel Breeze junto a la playa, Pare Claret en el centro con parking, Fenals con piscina y Madagascar junto al paseo marítimo.", "Parrot's House: 20 holiday apartments in Lloret de Mar, Costa Brava. Aparthotel Breeze by the beach, Pare Claret in the centre with parking, Fenals with a pool and Madagascar by the seafront promenade.", "Parrot's House : 20 appartements de vacances à Lloret de Mar, Costa Brava. L'aparthotel Breeze près de la plage, Pare Claret au centre avec parking, Fenals avec piscine et Madagascar près de la promenade.", "Parrot's House: 20 Ferienwohnungen in Lloret de Mar, Costa Brava. Aparthotel Breeze am Strand, Pare Claret im Zentrum mit Parkplatz, Fenals mit Pool und Madagascar an der Strandpromenade.", "Parrot's House: 20 vakantieappartementen in Lloret de Mar, Costa Brava. Aparthotel Breeze bij het strand, Pare Claret in het centrum met parkeergarage, Fenals met zwembad en Madagascar bij de boulevard.", "Parrot's House: 20 апартаментов в Льорет-де-Мар, Коста-Брава. Апарт-отель Breeze у пляжа, Pare Claret в центре с паркингом, Fenals с бассейном и Madagascar у набережной."],
 
     /* --- cabecera / pie --- */
     'nav.home': ['Inicio', 'Home', 'Accueil', 'Start', 'Home', 'Главная'],
@@ -356,6 +356,7 @@
     8: ['Tonos vino y madera, terraza y sofá cama para una tercera persona.', 'Wine and wood tones, a terrace and a sofa bed for a third guest.', 'Tons lie-de-vin et bois, terrasse et canapé-lit pour une troisième personne.', 'Weinrot und Holz, Terrasse und Schlafsofa für eine dritte Person.', 'Wijnrode en houttinten, terras en slaapbank voor een derde gast.', 'Винные и древесные оттенки, терраса и диван-кровать для третьего гостя.'],
     2: ['Terraza alta con vistas sobre los tejados de Lloret.', 'High terrace overlooking the rooftops of Lloret.', 'Terrasse en hauteur avec vue sur les toits de Lloret.', 'Hoch gelegene Terrasse mit Blick über die Dächer von Lloret.', 'Hoog terras met uitzicht over de daken van Lloret.', 'Высокая терраса с видом на крыши Льорета.'],
     5: ['Inspirado en un campo de amapolas; sofá cama y terraza.', 'Inspired by a poppy field; sofa bed and terrace.', "Inspiré d'un champ de coquelicots ; canapé-lit et terrasse.", 'Inspiriert von einem Mohnfeld; Schlafsofa und Terrasse.', 'Geïnspireerd op een klaprozenveld; slaapbank en terras.', 'Вдохновлены маковым полем; диван-кровать и терраса.'],
+    6: ['Turquesas suaves, mesa de cristal y balcón corrido.', 'Soft turquoises, a glass table and a long balcony.', 'Turquoises doux, table en verre et long balcon.', 'Sanfte Türkistöne, Glastisch und durchgehender Balkon.', 'Zacht turquoise, glazen tafel en een lang balkon.', 'Мягкие бирюзовые тона, стеклянный стол и длинный балкон.'],
     10: ['Sereno y cuidado, con cocina abierta y terraza.', 'Calm and well kept, with an open kitchen and terrace.', 'Serein et soigné, avec cuisine ouverte et terrasse.', 'Ruhig und gepflegt, mit offener Küche und Terrasse.', 'Sereen en verzorgd, met open keuken en terras.', 'Спокойные и ухоженные, с открытой кухней и террасой.'],
     9: ['Sillas de colores, sofá rojo y terraza con mesa de mimbre.', 'Colourful chairs, a red sofa and a terrace with a wicker table.', 'Chaises colorées, canapé rouge et terrasse avec table en osier.', 'Bunte Stühle, rotes Sofa und Terrasse mit Korbtisch.', 'Kleurrijke stoelen, rode bank en terras met rieten tafel.', 'Яркие стулья, красный диван и терраса с плетёным столиком.'],
     11: ['Salón gris con chaise longue, cocina abierta y terraza con vistas a los pinos.', 'Grey living room with a chaise longue, open kitchen and a terrace overlooking the pines.', 'Salon gris avec méridienne, cuisine ouverte et terrasse avec vue sur les pins.', 'Graues Wohnzimmer mit Chaiselongue, offene Küche und Terrasse mit Blick auf die Pinien.', 'Grijze woonkamer met chaise longue, open keuken en terras met uitzicht op de dennen.', 'Серая гостиная с шезлонгом, открытая кухня и терраса с видом на сосны.'],
@@ -393,7 +394,7 @@
   /* ---------- Українська (uk) — se añade como 7.ª columna ---------- */
   const UK = {
     'meta.title': "Parrot's House · Апартаменти в Льорет-де-Мар",
-    'meta.desc': "Parrot's House: 19 апартаментів у Льорет-де-Мар, Коста-Брава. Апарт-готель Breeze біля пляжу, Pare Claret у центрі з парковкою, Fenals із басейном і Madagascar біля набережної.",
+    'meta.desc': "Parrot's House: 20 апартаментів у Льорет-де-Мар, Коста-Брава. Апарт-готель Breeze біля пляжу, Pare Claret у центрі з парковкою, Fenals із басейном і Madagascar біля набережної.",
     'nav.home': 'Головна', 'nav.apts': 'Апартаменти', 'nav.around': 'Околиці', 'nav.book': 'Бронювання', 'nav.reviews': 'Відгуки', 'nav.reach': 'Як дістатися',
     'cta.bookNow': 'Забронювати', 'cta.book': 'Забронювати',
     'aria.menu': 'Відкрити меню', 'aria.wa': 'Напишіть нам у WhatsApp', 'aria.lang': 'Мова',
@@ -508,6 +509,7 @@
     8: 'Винні та дерев’яні відтінки, тераса й диван-ліжко для третього гостя.',
     2: 'Висока тераса з видом на дахи Льорета.',
     5: 'Натхненні маковим полем; диван-ліжко й тераса.',
+    6: 'М’які бірюзові тони, скляний стіл і довгий балкон.',
     10: 'Спокійні й доглянуті, з відкритою кухнею та терасою.',
     9: 'Яскраві стільці, червоний диван і тераса з плетеним столиком.',
     11: 'Сіра вітальня з шезлонгом, відкрита кухня й тераса з видом на сосни.',
@@ -547,7 +549,7 @@
   /* ---------- Italiano (it) ---------- */
   const IT = {
     'meta.title': "Parrot's House · Appartamenti a Lloret de Mar",
-    'meta.desc': "Parrot's House: 19 appartamenti per vacanze a Lloret de Mar, Costa Brava. L'aparthotel Breeze vicino alla spiaggia, Pare Claret in centro con parcheggio, Fenals con piscina e Madagascar sul lungomare.",
+    'meta.desc': "Parrot's House: 20 appartamenti per vacanze a Lloret de Mar, Costa Brava. L'aparthotel Breeze vicino alla spiaggia, Pare Claret in centro con parcheggio, Fenals con piscina e Madagascar sul lungomare.",
     'nav.home': 'Home', 'nav.apts': 'Appartamenti', 'nav.around': 'Dintorni', 'nav.book': 'Prenota', 'nav.reviews': 'Recensioni', 'nav.reach': 'Come arrivare',
     'cta.bookNow': 'Prenota ora', 'cta.book': 'Prenota',
     'aria.menu': 'Apri il menu', 'aria.wa': 'Scrivici su WhatsApp', 'aria.lang': 'Lingua',
@@ -661,6 +663,7 @@
     8: 'Toni vinaccia e legno, terrazza e divano letto per una terza persona.',
     2: 'Terrazza in alto con vista sui tetti di Lloret.',
     5: 'Ispirato a un campo di papaveri; divano letto e terrazza.',
+    6: 'Turchesi tenui, tavolo in vetro e lungo balcone.',
     10: 'Sereno e curato, con cucina a vista e terrazza.',
     9: 'Sedie colorate, divano rosso e terrazza con tavolino in vimini.',
     11: 'Soggiorno grigio con chaise longue, cucina a vista e terrazza con vista sui pini.',
@@ -696,7 +699,7 @@
   /* ---------- Português europeu (pt) ---------- */
   const PT = {
     'meta.title': "Parrot's House · Apartamentos em Lloret de Mar",
-    'meta.desc': "Parrot's House: 19 apartamentos de férias em Lloret de Mar, Costa Brava. O aparthotel Breeze junto à praia, Pare Claret no centro com estacionamento, Fenals com piscina e Madagascar junto ao passeio marítimo.",
+    'meta.desc': "Parrot's House: 20 apartamentos de férias em Lloret de Mar, Costa Brava. O aparthotel Breeze junto à praia, Pare Claret no centro com estacionamento, Fenals com piscina e Madagascar junto ao passeio marítimo.",
     'nav.home': 'Início', 'nav.apts': 'Apartamentos', 'nav.around': 'Arredores', 'nav.book': 'Reservar', 'nav.reviews': 'Avaliações', 'nav.reach': 'Como chegar',
     'cta.bookNow': 'Reservar agora', 'cta.book': 'Reservar',
     'aria.menu': 'Abrir menu', 'aria.wa': 'Escreva-nos pelo WhatsApp', 'aria.lang': 'Idioma',
@@ -810,6 +813,7 @@
     8: 'Tons de vinho e madeira, terraço e sofá-cama para uma terceira pessoa.',
     2: 'Terraço alto com vista sobre os telhados de Lloret.',
     5: 'Inspirado num campo de papoilas; sofá-cama e terraço.',
+    6: 'Turquesas suaves, mesa de vidro e varanda corrida.',
     10: 'Sereno e cuidado, com cozinha aberta e terraço.',
     9: 'Cadeiras coloridas, sofá vermelho e terraço com mesa de vime.',
     11: 'Sala cinzenta com chaise longue, cozinha aberta e terraço com vista para os pinheiros.',
